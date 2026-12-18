@@ -25,6 +25,10 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = SingleHistoricalPullStatistics.Builder.class)
 public final class SingleHistoricalPullStatistics {
+    private final Optional<String> completedRangeStart;
+
+    private final Optional<String> completedRangeEnd;
+
     private final HistoricalPullStatus status;
 
     private final Optional<OffsetDateTime> rangeStart;
@@ -44,6 +48,8 @@ public final class SingleHistoricalPullStatistics {
     private final Map<String, Object> additionalProperties;
 
     private SingleHistoricalPullStatistics(
+            Optional<String> completedRangeStart,
+            Optional<String> completedRangeEnd,
             HistoricalPullStatus status,
             Optional<OffsetDateTime> rangeStart,
             Optional<OffsetDateTime> rangeEnd,
@@ -53,6 +59,8 @@ public final class SingleHistoricalPullStatistics {
             Optional<String> traceId,
             Optional<SingleHistoricalPullStatisticsErrorDetails> errorDetails,
             Map<String, Object> additionalProperties) {
+        this.completedRangeStart = completedRangeStart;
+        this.completedRangeEnd = completedRangeEnd;
         this.status = status;
         this.rangeStart = rangeStart;
         this.rangeEnd = rangeEnd;
@@ -62,6 +70,22 @@ public final class SingleHistoricalPullStatistics {
         this.traceId = traceId;
         this.errorDetails = errorDetails;
         this.additionalProperties = additionalProperties;
+    }
+
+    @JsonIgnore
+    public Optional<String> getCompletedRangeStart() {
+        if (completedRangeStart == null) {
+            return Optional.empty();
+        }
+        return completedRangeStart;
+    }
+
+    @JsonIgnore
+    public Optional<String> getCompletedRangeEnd() {
+        if (completedRangeEnd == null) {
+            return Optional.empty();
+        }
+        return completedRangeEnd;
     }
 
     /**
@@ -123,6 +147,18 @@ public final class SingleHistoricalPullStatistics {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("completed_range_start")
+    private Optional<String> _getCompletedRangeStart() {
+        return completedRangeStart;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("completed_range_end")
+    private Optional<String> _getCompletedRangeEnd() {
+        return completedRangeEnd;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("range_start")
     private Optional<OffsetDateTime> _getRangeStart() {
         return rangeStart;
@@ -158,7 +194,9 @@ public final class SingleHistoricalPullStatistics {
     }
 
     private boolean equalTo(SingleHistoricalPullStatistics other) {
-        return status.equals(other.status)
+        return completedRangeStart.equals(other.completedRangeStart)
+                && completedRangeEnd.equals(other.completedRangeEnd)
+                && status.equals(other.status)
                 && rangeStart.equals(other.rangeStart)
                 && rangeEnd.equals(other.rangeEnd)
                 && timeline.equals(other.timeline)
@@ -171,6 +209,8 @@ public final class SingleHistoricalPullStatistics {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.completedRangeStart,
+                this.completedRangeEnd,
                 this.status,
                 this.rangeStart,
                 this.rangeEnd,
@@ -213,6 +253,18 @@ public final class SingleHistoricalPullStatistics {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage completedRangeStart(Optional<String> completedRangeStart);
+
+        _FinalStage completedRangeStart(String completedRangeStart);
+
+        _FinalStage completedRangeStart(Nullable<String> completedRangeStart);
+
+        _FinalStage completedRangeEnd(Optional<String> completedRangeEnd);
+
+        _FinalStage completedRangeEnd(String completedRangeEnd);
+
+        _FinalStage completedRangeEnd(Nullable<String> completedRangeEnd);
 
         _FinalStage rangeStart(Optional<OffsetDateTime> rangeStart);
 
@@ -264,6 +316,10 @@ public final class SingleHistoricalPullStatistics {
 
         private Optional<OffsetDateTime> rangeStart = Optional.empty();
 
+        private Optional<String> completedRangeEnd = Optional.empty();
+
+        private Optional<String> completedRangeStart = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -271,6 +327,8 @@ public final class SingleHistoricalPullStatistics {
 
         @java.lang.Override
         public Builder from(SingleHistoricalPullStatistics other) {
+            completedRangeStart(other.getCompletedRangeStart());
+            completedRangeEnd(other.getCompletedRangeEnd());
             status(other.getStatus());
             rangeStart(other.getRangeStart());
             rangeEnd(other.getRangeEnd());
@@ -432,8 +490,60 @@ public final class SingleHistoricalPullStatistics {
         }
 
         @java.lang.Override
+        public _FinalStage completedRangeEnd(Nullable<String> completedRangeEnd) {
+            if (completedRangeEnd.isNull()) {
+                this.completedRangeEnd = null;
+            } else if (completedRangeEnd.isEmpty()) {
+                this.completedRangeEnd = Optional.empty();
+            } else {
+                this.completedRangeEnd = Optional.of(completedRangeEnd.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage completedRangeEnd(String completedRangeEnd) {
+            this.completedRangeEnd = Optional.ofNullable(completedRangeEnd);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "completed_range_end", nulls = Nulls.SKIP)
+        public _FinalStage completedRangeEnd(Optional<String> completedRangeEnd) {
+            this.completedRangeEnd = completedRangeEnd;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage completedRangeStart(Nullable<String> completedRangeStart) {
+            if (completedRangeStart.isNull()) {
+                this.completedRangeStart = null;
+            } else if (completedRangeStart.isEmpty()) {
+                this.completedRangeStart = Optional.empty();
+            } else {
+                this.completedRangeStart = Optional.of(completedRangeStart.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage completedRangeStart(String completedRangeStart) {
+            this.completedRangeStart = Optional.ofNullable(completedRangeStart);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "completed_range_start", nulls = Nulls.SKIP)
+        public _FinalStage completedRangeStart(Optional<String> completedRangeStart) {
+            this.completedRangeStart = completedRangeStart;
+            return this;
+        }
+
+        @java.lang.Override
         public SingleHistoricalPullStatistics build() {
             return new SingleHistoricalPullStatistics(
+                    completedRangeStart,
+                    completedRangeEnd,
                     status,
                     rangeStart,
                     rangeEnd,

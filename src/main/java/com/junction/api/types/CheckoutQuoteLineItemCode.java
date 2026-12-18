@@ -7,10 +7,17 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class CheckoutQuoteLineItemCode {
-    public static final CheckoutQuoteLineItemCode DRAW_FEE = new CheckoutQuoteLineItemCode(Value.DRAW_FEE, "draw_fee");
+    public static final CheckoutQuoteLineItemCode PRIORITY = new CheckoutQuoteLineItemCode(Value.PRIORITY, "priority");
 
-    public static final CheckoutQuoteLineItemCode LAB_TEST_FEE =
-            new CheckoutQuoteLineItemCode(Value.LAB_TEST_FEE, "lab_test_fee");
+    public static final CheckoutQuoteLineItemCode ORDER = new CheckoutQuoteLineItemCode(Value.ORDER, "order");
+
+    public static final CheckoutQuoteLineItemCode LAB = new CheckoutQuoteLineItemCode(Value.LAB, "lab");
+
+    public static final CheckoutQuoteLineItemCode PHLEBOTOMY =
+            new CheckoutQuoteLineItemCode(Value.PHLEBOTOMY, "phlebotomy");
+
+    public static final CheckoutQuoteLineItemCode PHYSICIAN =
+            new CheckoutQuoteLineItemCode(Value.PHYSICIAN, "physician");
 
     private final Value value;
 
@@ -45,10 +52,16 @@ public final class CheckoutQuoteLineItemCode {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case DRAW_FEE:
-                return visitor.visitDrawFee();
-            case LAB_TEST_FEE:
-                return visitor.visitLabTestFee();
+            case PRIORITY:
+                return visitor.visitPriority();
+            case ORDER:
+                return visitor.visitOrder();
+            case LAB:
+                return visitor.visitLab();
+            case PHLEBOTOMY:
+                return visitor.visitPhlebotomy();
+            case PHYSICIAN:
+                return visitor.visitPhysician();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -58,27 +71,45 @@ public final class CheckoutQuoteLineItemCode {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static CheckoutQuoteLineItemCode valueOf(String value) {
         switch (value) {
-            case "draw_fee":
-                return DRAW_FEE;
-            case "lab_test_fee":
-                return LAB_TEST_FEE;
+            case "priority":
+                return PRIORITY;
+            case "order":
+                return ORDER;
+            case "lab":
+                return LAB;
+            case "phlebotomy":
+                return PHLEBOTOMY;
+            case "physician":
+                return PHYSICIAN;
             default:
                 return new CheckoutQuoteLineItemCode(Value.UNKNOWN, value);
         }
     }
 
     public enum Value {
-        LAB_TEST_FEE,
+        ORDER,
 
-        DRAW_FEE,
+        LAB,
+
+        PHLEBOTOMY,
+
+        PRIORITY,
+
+        PHYSICIAN,
 
         UNKNOWN
     }
 
     public interface Visitor<T> {
-        T visitLabTestFee();
+        T visitOrder();
 
-        T visitDrawFee();
+        T visitLab();
+
+        T visitPhlebotomy();
+
+        T visitPriority();
+
+        T visitPhysician();
 
         T visitUnknown(String unknownType);
     }

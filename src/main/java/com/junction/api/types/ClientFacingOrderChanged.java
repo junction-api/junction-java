@@ -3,72 +3,41 @@
  */
 package com.junction.api.types;
 
-import com.fasterxml.jackson.annotation.JsonAnyGetter;
-import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.JsonValue;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import com.junction.api.core.ObjectMappers;
-import java.util.HashMap;
+import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
-import org.jetbrains.annotations.NotNull;
 
-@JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = ClientFacingOrderChanged.Builder.class)
+@JsonDeserialize(using = ClientFacingOrderChanged.Deserializer.class)
 public final class ClientFacingOrderChanged {
-    private final ClientFacingOrderChangedEventType eventType;
+    private final Object value;
 
-    private final String userId;
+    private final int type;
 
-    private final String clientUserId;
-
-    private final String teamId;
-
-    private final ClientFacingOrder data;
-
-    private final Map<String, Object> additionalProperties;
-
-    private ClientFacingOrderChanged(
-            ClientFacingOrderChangedEventType eventType,
-            String userId,
-            String clientUserId,
-            String teamId,
-            ClientFacingOrder data,
-            Map<String, Object> additionalProperties) {
-        this.eventType = eventType;
-        this.userId = userId;
-        this.clientUserId = clientUserId;
-        this.teamId = teamId;
-        this.data = data;
-        this.additionalProperties = additionalProperties;
+    private ClientFacingOrderChanged(Object value, int type) {
+        this.value = value;
+        this.type = type;
     }
 
-    @JsonProperty("event_type")
-    public ClientFacingOrderChangedEventType getEventType() {
-        return eventType;
+    @JsonValue
+    public Object get() {
+        return this.value;
     }
 
-    @JsonProperty("user_id")
-    public String getUserId() {
-        return userId;
-    }
-
-    @JsonProperty("client_user_id")
-    public String getClientUserId() {
-        return clientUserId;
-    }
-
-    @JsonProperty("team_id")
-    public String getTeamId() {
-        return teamId;
-    }
-
-    @JsonProperty("data")
-    public ClientFacingOrder getData() {
-        return data;
+    @SuppressWarnings("unchecked")
+    public <T> T visit(Visitor<T> visitor) {
+        if (this.type == 0) {
+            return visitor.visit((ClientFacingAssignedOrderChanged) this.value);
+        } else if (this.type == 1) {
+            return visitor.visit((ClientFacingUnassignedOrderChanged) this.value);
+        }
+        throw new IllegalStateException("Failed to visit value. This should never happen.");
     }
 
     @java.lang.Override
@@ -77,141 +46,63 @@ public final class ClientFacingOrderChanged {
         return other instanceof ClientFacingOrderChanged && equalTo((ClientFacingOrderChanged) other);
     }
 
-    @JsonAnyGetter
-    public Map<String, Object> getAdditionalProperties() {
-        return this.additionalProperties;
-    }
-
     private boolean equalTo(ClientFacingOrderChanged other) {
-        return eventType.equals(other.eventType)
-                && userId.equals(other.userId)
-                && clientUserId.equals(other.clientUserId)
-                && teamId.equals(other.teamId)
-                && data.equals(other.data);
+        return value.equals(other.value);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.eventType, this.userId, this.clientUserId, this.teamId, this.data);
+        return Objects.hash(this.value);
     }
 
     @java.lang.Override
     public String toString() {
-        return ObjectMappers.stringify(this);
+        return this.value.toString();
     }
 
-    public static EventTypeStage builder() {
-        return new Builder();
+    public static ClientFacingOrderChanged of(ClientFacingAssignedOrderChanged value) {
+        return new ClientFacingOrderChanged(value, 0);
     }
 
-    public interface EventTypeStage {
-        UserIdStage eventType(@NotNull ClientFacingOrderChangedEventType eventType);
-
-        Builder from(ClientFacingOrderChanged other);
+    public static ClientFacingOrderChanged of(ClientFacingUnassignedOrderChanged value) {
+        return new ClientFacingOrderChanged(value, 1);
     }
 
-    public interface UserIdStage {
-        ClientUserIdStage userId(@NotNull String userId);
+    public interface Visitor<T> {
+        T visit(ClientFacingAssignedOrderChanged value);
+
+        T visit(ClientFacingUnassignedOrderChanged value);
     }
 
-    public interface ClientUserIdStage {
-        TeamIdStage clientUserId(@NotNull String clientUserId);
-    }
-
-    public interface TeamIdStage {
-        DataStage teamId(@NotNull String teamId);
-    }
-
-    public interface DataStage {
-        _FinalStage data(@NotNull ClientFacingOrder data);
-    }
-
-    public interface _FinalStage {
-        ClientFacingOrderChanged build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-    }
-
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder
-            implements EventTypeStage, UserIdStage, ClientUserIdStage, TeamIdStage, DataStage, _FinalStage {
-        private ClientFacingOrderChangedEventType eventType;
-
-        private String userId;
-
-        private String clientUserId;
-
-        private String teamId;
-
-        private ClientFacingOrder data;
-
-        @JsonAnySetter
-        private Map<String, Object> additionalProperties = new HashMap<>();
-
-        private Builder() {}
-
-        @java.lang.Override
-        public Builder from(ClientFacingOrderChanged other) {
-            eventType(other.getEventType());
-            userId(other.getUserId());
-            clientUserId(other.getClientUserId());
-            teamId(other.getTeamId());
-            data(other.getData());
-            return this;
+    static final class Deserializer extends StdDeserializer<ClientFacingOrderChanged> {
+        Deserializer() {
+            super(ClientFacingOrderChanged.class);
         }
 
         @java.lang.Override
-        @JsonSetter("event_type")
-        public UserIdStage eventType(@NotNull ClientFacingOrderChangedEventType eventType) {
-            this.eventType = Objects.requireNonNull(eventType, "eventType must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("user_id")
-        public ClientUserIdStage userId(@NotNull String userId) {
-            this.userId = Objects.requireNonNull(userId, "userId must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("client_user_id")
-        public TeamIdStage clientUserId(@NotNull String clientUserId) {
-            this.clientUserId = Objects.requireNonNull(clientUserId, "clientUserId must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("team_id")
-        public DataStage teamId(@NotNull String teamId) {
-            this.teamId = Objects.requireNonNull(teamId, "teamId must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("data")
-        public _FinalStage data(@NotNull ClientFacingOrder data) {
-            this.data = Objects.requireNonNull(data, "data must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        public ClientFacingOrderChanged build() {
-            return new ClientFacingOrderChanged(eventType, userId, clientUserId, teamId, data, additionalProperties);
-        }
-
-        @java.lang.Override
-        public Builder additionalProperty(String key, Object value) {
-            this.additionalProperties.put(key, value);
-            return this;
-        }
-
-        @java.lang.Override
-        public Builder additionalProperties(Map<String, Object> additionalProperties) {
-            this.additionalProperties.putAll(additionalProperties);
-            return this;
+        public ClientFacingOrderChanged deserialize(JsonParser p, DeserializationContext context) throws IOException {
+            Object value = p.readValueAs(Object.class);
+            if (value instanceof Map<?, ?>
+                    && ((Map<?, ?>) value).containsKey("event_type")
+                    && ((Map<?, ?>) value).containsKey("user_id")
+                    && ((Map<?, ?>) value).containsKey("client_user_id")
+                    && ((Map<?, ?>) value).containsKey("team_id")
+                    && ((Map<?, ?>) value).containsKey("data")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, ClientFacingAssignedOrderChanged.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            if (value instanceof Map<?, ?>
+                    && ((Map<?, ?>) value).containsKey("event_type")
+                    && ((Map<?, ?>) value).containsKey("team_id")
+                    && ((Map<?, ?>) value).containsKey("data")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, ClientFacingUnassignedOrderChanged.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            throw new JsonParseException(p, "Failed to deserialize");
         }
     }
 }

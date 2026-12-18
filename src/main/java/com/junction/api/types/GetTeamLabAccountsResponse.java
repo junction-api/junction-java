@@ -5,35 +5,79 @@ package com.junction.api.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.junction.api.core.Nullable;
+import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = GetTeamLabAccountsResponse.Builder.class)
 public final class GetTeamLabAccountsResponse {
     private final Optional<List<ClientFacingLabAccount>> data;
 
+    private final Optional<List<ClientFacingLabAccount>> customerAccounts;
+
+    private final LabAccountSelectionState selectionState;
+
+    private final Optional<String> selectedAccountId;
+
     private final Map<String, Object> additionalProperties;
 
     private GetTeamLabAccountsResponse(
-            Optional<List<ClientFacingLabAccount>> data, Map<String, Object> additionalProperties) {
+            Optional<List<ClientFacingLabAccount>> data,
+            Optional<List<ClientFacingLabAccount>> customerAccounts,
+            LabAccountSelectionState selectionState,
+            Optional<String> selectedAccountId,
+            Map<String, Object> additionalProperties) {
         this.data = data;
+        this.customerAccounts = customerAccounts;
+        this.selectionState = selectionState;
+        this.selectedAccountId = selectedAccountId;
         this.additionalProperties = additionalProperties;
     }
 
     @JsonProperty("data")
     public Optional<List<ClientFacingLabAccount>> getData() {
         return data;
+    }
+
+    @JsonProperty("customer_accounts")
+    public Optional<List<ClientFacingLabAccount>> getCustomerAccounts() {
+        return customerAccounts;
+    }
+
+    /**
+     * @return ℹ️ This enum is non-exhaustive.
+     */
+    @JsonProperty("selection_state")
+    public LabAccountSelectionState getSelectionState() {
+        return selectionState;
+    }
+
+    @JsonIgnore
+    public Optional<String> getSelectedAccountId() {
+        if (selectedAccountId == null) {
+            return Optional.empty();
+        }
+        return selectedAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("selected_account_id")
+    private Optional<String> _getSelectedAccountId() {
+        return selectedAccountId;
     }
 
     @java.lang.Override
@@ -48,12 +92,15 @@ public final class GetTeamLabAccountsResponse {
     }
 
     private boolean equalTo(GetTeamLabAccountsResponse other) {
-        return data.equals(other.data);
+        return data.equals(other.data)
+                && customerAccounts.equals(other.customerAccounts)
+                && selectionState.equals(other.selectionState)
+                && selectedAccountId.equals(other.selectedAccountId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.data);
+        return Objects.hash(this.data, this.customerAccounts, this.selectionState, this.selectedAccountId);
     }
 
     @java.lang.Override
@@ -61,12 +108,49 @@ public final class GetTeamLabAccountsResponse {
         return ObjectMappers.stringify(this);
     }
 
-    public static Builder builder() {
+    public static SelectionStateStage builder() {
         return new Builder();
     }
 
+    public interface SelectionStateStage {
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage selectionState(@NotNull LabAccountSelectionState selectionState);
+
+        Builder from(GetTeamLabAccountsResponse other);
+    }
+
+    public interface _FinalStage {
+        GetTeamLabAccountsResponse build();
+
+        _FinalStage additionalProperty(String key, Object value);
+
+        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage data(Optional<List<ClientFacingLabAccount>> data);
+
+        _FinalStage data(List<ClientFacingLabAccount> data);
+
+        _FinalStage customerAccounts(Optional<List<ClientFacingLabAccount>> customerAccounts);
+
+        _FinalStage customerAccounts(List<ClientFacingLabAccount> customerAccounts);
+
+        _FinalStage selectedAccountId(Optional<String> selectedAccountId);
+
+        _FinalStage selectedAccountId(String selectedAccountId);
+
+        _FinalStage selectedAccountId(Nullable<String> selectedAccountId);
+    }
+
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder {
+    public static final class Builder implements SelectionStateStage, _FinalStage {
+        private LabAccountSelectionState selectionState;
+
+        private Optional<String> selectedAccountId = Optional.empty();
+
+        private Optional<List<ClientFacingLabAccount>> customerAccounts = Optional.empty();
+
         private Optional<List<ClientFacingLabAccount>> data = Optional.empty();
 
         @JsonAnySetter
@@ -74,31 +158,90 @@ public final class GetTeamLabAccountsResponse {
 
         private Builder() {}
 
+        @java.lang.Override
         public Builder from(GetTeamLabAccountsResponse other) {
             data(other.getData());
+            customerAccounts(other.getCustomerAccounts());
+            selectionState(other.getSelectionState());
+            selectedAccountId(other.getSelectedAccountId());
             return this;
         }
 
-        @JsonSetter(value = "data", nulls = Nulls.SKIP)
-        public Builder data(Optional<List<ClientFacingLabAccount>> data) {
-            this.data = data;
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("selection_state")
+        public _FinalStage selectionState(@NotNull LabAccountSelectionState selectionState) {
+            this.selectionState = Objects.requireNonNull(selectionState, "selectionState must not be null");
             return this;
         }
 
-        public Builder data(List<ClientFacingLabAccount> data) {
+        @java.lang.Override
+        public _FinalStage selectedAccountId(Nullable<String> selectedAccountId) {
+            if (selectedAccountId.isNull()) {
+                this.selectedAccountId = null;
+            } else if (selectedAccountId.isEmpty()) {
+                this.selectedAccountId = Optional.empty();
+            } else {
+                this.selectedAccountId = Optional.of(selectedAccountId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage selectedAccountId(String selectedAccountId) {
+            this.selectedAccountId = Optional.ofNullable(selectedAccountId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "selected_account_id", nulls = Nulls.SKIP)
+        public _FinalStage selectedAccountId(Optional<String> selectedAccountId) {
+            this.selectedAccountId = selectedAccountId;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage customerAccounts(List<ClientFacingLabAccount> customerAccounts) {
+            this.customerAccounts = Optional.ofNullable(customerAccounts);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "customer_accounts", nulls = Nulls.SKIP)
+        public _FinalStage customerAccounts(Optional<List<ClientFacingLabAccount>> customerAccounts) {
+            this.customerAccounts = customerAccounts;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage data(List<ClientFacingLabAccount> data) {
             this.data = Optional.ofNullable(data);
             return this;
         }
 
-        public GetTeamLabAccountsResponse build() {
-            return new GetTeamLabAccountsResponse(data, additionalProperties);
+        @java.lang.Override
+        @JsonSetter(value = "data", nulls = Nulls.SKIP)
+        public _FinalStage data(Optional<List<ClientFacingLabAccount>> data) {
+            this.data = data;
+            return this;
         }
 
+        @java.lang.Override
+        public GetTeamLabAccountsResponse build() {
+            return new GetTeamLabAccountsResponse(
+                    data, customerAccounts, selectionState, selectedAccountId, additionalProperties);
+        }
+
+        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
+        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

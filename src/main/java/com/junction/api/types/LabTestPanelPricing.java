@@ -16,6 +16,7 @@ import com.junction.api.core.Nullable;
 import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -28,14 +29,18 @@ public final class LabTestPanelPricing {
 
     private final Optional<Map<String, Optional<LabTestPanelPricingMarkerBreakdownValue>>> markerBreakdown;
 
+    private final Optional<List<LabTestPanelPricingComponentsItem>> components;
+
     private final Map<String, Object> additionalProperties;
 
     private LabTestPanelPricing(
             LabTestPanelPricingPricing pricing,
             Optional<Map<String, Optional<LabTestPanelPricingMarkerBreakdownValue>>> markerBreakdown,
+            Optional<List<LabTestPanelPricingComponentsItem>> components,
             Map<String, Object> additionalProperties) {
         this.pricing = pricing;
         this.markerBreakdown = markerBreakdown;
+        this.components = components;
         this.additionalProperties = additionalProperties;
     }
 
@@ -52,10 +57,24 @@ public final class LabTestPanelPricing {
         return markerBreakdown;
     }
 
+    @JsonIgnore
+    public Optional<List<LabTestPanelPricingComponentsItem>> getComponents() {
+        if (components == null) {
+            return Optional.empty();
+        }
+        return components;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("marker_breakdown")
     private Optional<Map<String, Optional<LabTestPanelPricingMarkerBreakdownValue>>> _getMarkerBreakdown() {
         return markerBreakdown;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("components")
+    private Optional<List<LabTestPanelPricingComponentsItem>> _getComponents() {
+        return components;
     }
 
     @java.lang.Override
@@ -70,12 +89,14 @@ public final class LabTestPanelPricing {
     }
 
     private boolean equalTo(LabTestPanelPricing other) {
-        return pricing.equals(other.pricing) && markerBreakdown.equals(other.markerBreakdown);
+        return pricing.equals(other.pricing)
+                && markerBreakdown.equals(other.markerBreakdown)
+                && components.equals(other.components);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.pricing, this.markerBreakdown);
+        return Objects.hash(this.pricing, this.markerBreakdown, this.components);
     }
 
     @java.lang.Override
@@ -107,11 +128,19 @@ public final class LabTestPanelPricing {
 
         _FinalStage markerBreakdown(
                 Nullable<Map<String, Optional<LabTestPanelPricingMarkerBreakdownValue>>> markerBreakdown);
+
+        _FinalStage components(Optional<List<LabTestPanelPricingComponentsItem>> components);
+
+        _FinalStage components(List<LabTestPanelPricingComponentsItem> components);
+
+        _FinalStage components(Nullable<List<LabTestPanelPricingComponentsItem>> components);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements PricingStage, _FinalStage {
         private LabTestPanelPricingPricing pricing;
+
+        private Optional<List<LabTestPanelPricingComponentsItem>> components = Optional.empty();
 
         private Optional<Map<String, Optional<LabTestPanelPricingMarkerBreakdownValue>>> markerBreakdown =
                 Optional.empty();
@@ -125,6 +154,7 @@ public final class LabTestPanelPricing {
         public Builder from(LabTestPanelPricing other) {
             pricing(other.getPricing());
             markerBreakdown(other.getMarkerBreakdown());
+            components(other.getComponents());
             return this;
         }
 
@@ -132,6 +162,31 @@ public final class LabTestPanelPricing {
         @JsonSetter("pricing")
         public _FinalStage pricing(@NotNull LabTestPanelPricingPricing pricing) {
             this.pricing = Objects.requireNonNull(pricing, "pricing must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage components(Nullable<List<LabTestPanelPricingComponentsItem>> components) {
+            if (components.isNull()) {
+                this.components = null;
+            } else if (components.isEmpty()) {
+                this.components = Optional.empty();
+            } else {
+                this.components = Optional.of(components.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage components(List<LabTestPanelPricingComponentsItem> components) {
+            this.components = Optional.ofNullable(components);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "components", nulls = Nulls.SKIP)
+        public _FinalStage components(Optional<List<LabTestPanelPricingComponentsItem>> components) {
+            this.components = components;
             return this;
         }
 
@@ -165,7 +220,7 @@ public final class LabTestPanelPricing {
 
         @java.lang.Override
         public LabTestPanelPricing build() {
-            return new LabTestPanelPricing(pricing, markerBreakdown, additionalProperties);
+            return new LabTestPanelPricing(pricing, markerBreakdown, components, additionalProperties);
         }
 
         @java.lang.Override

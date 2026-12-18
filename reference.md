@@ -123,7 +123,7 @@ Whether or not the endpoint should wait for the Bulk Op to complete before respo
 When `wait_for_completion` is enabled, the endpoint may respond 200 OK if the Bulk Op takes less than 20 seconds to complete.
 
 Otherwise, the endpoint always responds with 202 Created once the submitted data have been enqueued successfully. You can use
-the [List Bulk Ops](https://docs.tryvital.io/api-reference/link/list-bulk-ops) endpoint to inspect the progress of the Bulk Op.
+the [List Bulk Ops](https://docs.junction.com/api-reference/link/list-bulk-ops) endpoint to inspect the progress of the Bulk Op.
     
 </dd>
 </dl>
@@ -195,7 +195,7 @@ Whether or not the endpoint should wait for the Bulk Op to complete before respo
 When `wait_for_completion` is enabled, the endpoint may respond 200 OK if the Bulk Op takes less than 20 seconds to complete.
 
 Otherwise, the endpoint always responds with 202 Created once the submitted data have been enqueued successfully. You can use
-the [List Bulk Ops](https://docs.tryvital.io/api-reference/link/list-bulk-ops) endpoint to inspect the progress of the Bulk Op.
+the [List Bulk Ops](https://docs.junction.com/api-reference/link/list-bulk-ops) endpoint to inspect the progress of the Bulk Op.
     
 </dd>
 </dl>
@@ -336,9 +336,9 @@ client.link().bulkPause(
 <dl>
 <dd>
 
-Endpoint to generate a user link token, to be used throughout the vital
-link process. The vital link token is a one time use token, that
-expires after 10 minutes. If you would like vital-link widget to launch
+Endpoint to generate a user link token, to be used throughout the Junction
+link process. The Junction link token is a one time use token, that
+expires after 10 minutes. If you would like Junction Link widget to launch
 with a specific provider, pass in a provider in the body. If you would
 like to redirect to a custom url after successful or error connection,
 pass in your own custom redirect_url parameter.
@@ -376,7 +376,7 @@ client.link().token(
 <dl>
 <dd>
 
-**userId:** `String` — User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.
+**userId:** `String` — User id returned by Junction create user request. This id should be stored in your database against the user and used for all interactions with the Junction API.
     
 </dd>
 </dl>
@@ -402,10 +402,10 @@ client.link().token(
 
 **filterOnProviders:** `Optional<List<Providers>>` 
 
-An allowlist of providers dictating what Vital Link Widget should show to the end user.
+An allowlist of providers dictating what Junction Link Widget should show to the end user.
 If unspecified, all linkable providers are shown.
 
-This has no effect on programmatic Vital Link API usage.
+This has no effect on programmatic Junction Link API usage.
     
 </dd>
 </dl>
@@ -415,13 +415,13 @@ This has no effect on programmatic Vital Link API usage.
 
 **onError:** `Optional<String>` 
 
-By default, Vital Link Widget input forms for password and email providers have in-built error handling.
+By default, Junction Link Widget input forms for password and email providers have in-built error handling.
 
-Specifying `on_error=redirect` disables this Vital Link Widget UI behaviour — it would
+Specifying `on_error=redirect` disables this Junction Link Widget UI behaviour — it would
 instead redirect to your `redirect_url`, with Link Error parameters injected.
 
 This has no effect on OAuth providers — they always redirect to your `redirect_url`. This also has
-no effect on programmatic Vital Link API usage.
+no effect on programmatic Junction Link API usage.
     
 </dd>
 </dl>
@@ -431,12 +431,12 @@ no effect on programmatic Vital Link API usage.
 
 **onClose:** `Optional<String>` 
 
-By default, Vital Link Widget closes the window or tab when the user taps the Close button.
+By default, Junction Link Widget closes the window or tab when the user taps the Close button.
 
 Specifying `on_close=redirect` would change the Close button behaviour to redirect to your `redirect_url`
 with the `user_cancelled` error specified.
 
-This has no effect on programmatic Vital Link API usage.
+This has no effect on programmatic Junction Link API usage.
     
 </dd>
 </dl>
@@ -460,7 +460,7 @@ This has no effect on programmatic Vital Link API usage.
 <dl>
 <dd>
 
-Generate a token to invite a user of Vital mobile app to your team
+Generate a token to invite a user of Junction mobile app to your team
 </dd>
 </dl>
 </dd>
@@ -914,7 +914,7 @@ client.link().getAllProviders(
 <dl>
 <dd>
 
-POST Connect the given Vital user to a demo provider.
+POST Connect the given Junction user to a demo provider.
 </dd>
 </dl>
 </dd>
@@ -950,7 +950,7 @@ client.link().connectDemoProvider(
 <dl>
 <dd>
 
-**userId:** `String` — Vital user ID
+**userId:** `String` — Junction user ID
     
 </dd>
 </dl>
@@ -958,7 +958,7 @@ client.link().connectDemoProvider(
 <dl>
 <dd>
 
-**provider:** `DemoProviders` — Demo provider. For more information, please check out our docs (https://docs.tryvital.io/wearables/providers/test_data) ℹ️ This enum is non-exhaustive.
+**provider:** `DemoProviders` — Demo provider. For more information, please check out our docs (https://docs.junction.com/wearables/providers/test_data) ℹ️ This enum is non-exhaustive.
     
 </dd>
 </dl>
@@ -1729,7 +1729,7 @@ client.workouts().getByWorkoutId(
 <dl>
 <dd>
 
-**workoutId:** `String` — The Vital ID for the workout
+**workoutId:** `String` — The Junction ID for the workout
     
 </dd>
 </dl>
@@ -1961,7 +1961,7 @@ client.sleep().getStreamBySleepId(
 <dl>
 <dd>
 
-**sleepId:** `String` — The Vital Sleep ID
+**sleepId:** `String` — The Junction Sleep ID
     
 </dd>
 </dl>
@@ -6888,7 +6888,7 @@ client.user().getAll(
 <dl>
 <dd>
 
-POST Create a Vital user given a client_user_id and returns the user_id.
+POST Create a Junction user given a client_user_id and returns the user_id.
 </dd>
 </dl>
 </dd>
@@ -6952,7 +6952,7 @@ client.user().create(
 <dl>
 <dd>
 
-**ingestionStart:** `Optional<String>` — Starting bound for user [data ingestion bounds](https://docs.tryvital.io/wearables/providers/data-ingestion-bounds).
+**ingestionStart:** `Optional<String>` — Starting bound for user [data ingestion bounds](https://docs.junction.com/wearables/providers/data-ingestion-bounds).
     
 </dd>
 </dl>
@@ -6960,7 +6960,15 @@ client.user().create(
 <dl>
 <dd>
 
-**ingestionEnd:** `Optional<String>` — Ending bound for user [data ingestion bounds](https://docs.tryvital.io/wearables/providers/data-ingestion-bounds).
+**ingestionEnd:** `Optional<String>` — Ending bound for user [data ingestion bounds](https://docs.junction.com/wearables/providers/data-ingestion-bounds).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**preferredLanguage:** `Optional<PreferredLanguage>` — Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.
     
 </dd>
 </dl>
@@ -7716,7 +7724,7 @@ client.user().patch(
 <dl>
 <dd>
 
-**ingestionStart:** `Optional<String>` — Starting bound for user [data ingestion bounds](https://docs.tryvital.io/wearables/providers/data-ingestion-bounds).
+**ingestionStart:** `Optional<String>` — Starting bound for user [data ingestion bounds](https://docs.junction.com/wearables/providers/data-ingestion-bounds).
     
 </dd>
 </dl>
@@ -7724,7 +7732,7 @@ client.user().patch(
 <dl>
 <dd>
 
-**ingestionEnd:** `Optional<String>` — Ending bound for user [data ingestion bounds](https://docs.tryvital.io/wearables/providers/data-ingestion-bounds).
+**ingestionEnd:** `Optional<String>` — Ending bound for user [data ingestion bounds](https://docs.junction.com/wearables/providers/data-ingestion-bounds).
     
 </dd>
 </dl>
@@ -7733,6 +7741,14 @@ client.user().patch(
 <dd>
 
 **clientUserId:** `Optional<String>` — A unique ID representing the end user. Typically this will be a user ID from your application. Personally identifiable information, such as an email address or phone number, should not be used in the client_user_id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**preferredLanguage:** `Optional<PreferredLanguage>` — Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.
     
 </dd>
 </dl>
@@ -8650,7 +8666,7 @@ client.labTests().get(
 <dl>
 <dd>
 
-**generationMethod:** `Optional<LabTestGenerationMethodFilter>` — Filter on whether auto-generated lab tests created by Vital, manually created lab tests, or all lab tests should be returned.
+**generationMethod:** `Optional<LabTestGenerationMethodFilter>` — Filter on whether auto-generated lab tests created by Junction, manually created lab tests, or all lab tests should be returned.
     
 </dd>
 </dl>
@@ -8860,6 +8876,7 @@ client.labTests().getById(
     "lab_test_id",
     GetByIdLabTestsRequest
         .builder()
+        .version(1)
         .labAccountId("lab_account_id")
         .build()
 );
@@ -8878,6 +8895,14 @@ client.labTests().getById(
 <dd>
 
 **labTestId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**version:** `Optional<Integer>` — Immutable marker-set version. Omit to read the latest version.
     
 </dd>
 </dl>
@@ -8950,6 +8975,30 @@ client.labTests().updateLabTest(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**labAccountId:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**markerIds:** `Optional<List<Integer>>` — Complete marker membership for the panel. A changed set creates the new default version used by all subsequent orders.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**providerIds:** `Optional<List<String>>` — Complete provider-code membership for the panel. A changed set creates the new default version used by all subsequent orders.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -8995,6 +9044,7 @@ client.labTests().getMarkers(
         .name("name")
         .aLaCarteEnabled(true)
         .includePricing(true)
+        .pricing("platform")
         .labAccountId("lab_account_id")
         .page(1)
         .size(1)
@@ -9014,7 +9064,7 @@ client.labTests().getMarkers(
 <dl>
 <dd>
 
-**labId:** `Optional<Integer>` — The identifier Vital assigned to a lab partner.
+**labId:** `Optional<Integer>` — The identifier Junction assigned to a lab partner.
     
 </dd>
 </dl>
@@ -9047,6 +9097,14 @@ client.labTests().getMarkers(
 <dd>
 
 **includePricing:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pricing:** `Optional<String>` 
     
 </dd>
 </dl>
@@ -9180,6 +9238,7 @@ client.labTests().getMarkersForLabTest(
     "lab_test_id",
     GetMarkersForLabTestLabTestsRequest
         .builder()
+        .version(1)
         .labAccountId("lab_account_id")
         .page(1)
         .size(1)
@@ -9200,6 +9259,14 @@ client.labTests().getMarkersForLabTest(
 <dd>
 
 **labTestId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**version:** `Optional<Integer>` — Immutable marker-set version. Omit to read the latest version.
     
 </dd>
 </dl>
@@ -9351,6 +9418,175 @@ client.labTests().getLabs();
 </dl>
 </details>
 
+<details><summary><code>client.labTests.getVersionHistory(labTestId) -> GetLabTestVersionHistoryResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List immutable marker-set versions under the established lab-tests resource.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().getVersionHistory(
+    "lab_test_id",
+    GetVersionHistoryLabTestsRequest
+        .builder()
+        .nextCursor("next_cursor")
+        .size(1)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**labTestId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**nextCursor:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**size:** `Optional<Integer>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.listPromotions() -> List&amp;lt;LabTestPromotion&amp;gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().listPromotions(
+    ListPromotionsLabTestsRequest
+        .builder()
+        .sourceSandboxLabTestIds(
+            Arrays.asList("source_sandbox_lab_test_ids")
+        )
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sourceSandboxLabTestIds:** `Optional<String>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.resolveOrgTemplateLabTest(templateId) -> ResolveLabTestTemplateResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().resolveOrgTemplateLabTest(
+    "template_id",
+    ResolveOrgTemplateLabTestLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**templateId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.labTests.estimateOrderSetPricing(request) -> EstimateOrderSetPricingResponse</code></summary>
 <dl>
 <dd>
@@ -9467,7 +9703,9 @@ client.labTests().getPaginated(
         .labTestLimit(1)
         .nextCursor("next_cursor")
         .includePricing(true)
+        .pricing("platform")
         .labAccountId("lab_account_id")
+        .visibility(GetPaginatedLabTestsRequestVisibility.TEAM)
         .generationMethod(LabTestGenerationMethodFilter.AUTO)
         .labSlug("lab_slug")
         .collectionMethod(LabTestCollectionMethod.TESTKIT)
@@ -9515,6 +9753,14 @@ client.labTests().getPaginated(
 <dl>
 <dd>
 
+**pricing:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **labAccountId:** `Optional<String>` — The lab account ID. This lab account is used to determine the availability of markers and lab tests.
     
 </dd>
@@ -9523,7 +9769,15 @@ client.labTests().getPaginated(
 <dl>
 <dd>
 
-**generationMethod:** `Optional<LabTestGenerationMethodFilter>` — Filter on whether auto-generated lab tests created by Vital, manually created lab tests, or all lab tests should be returned.
+**visibility:** `Optional<GetPaginatedLabTestsRequestVisibility>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**generationMethod:** `Optional<LabTestGenerationMethodFilter>` — Filter on whether auto-generated lab tests created by Junction, manually created lab tests, or all lab tests should be returned.
     
 </dd>
 </dl>
@@ -9599,9 +9853,85 @@ client.labTests().getPaginated(
 </dl>
 </details>
 
+<details><summary><code>client.labTests.getLabTestCollectionInstructions(labTestId) -> GetLabTestCollectionInstructionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the tube count for an at-home phlebotomy lab test.
+
+Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+account. Other labs may also generate and store a collection-instructions PDF.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().getLabTestCollectionInstructions(
+    "lab_test_id",
+    GetLabTestCollectionInstructionsLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**labTestId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.labTests.getLabTestCollectionInstructionPdf(labTestId) -> InputStream</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+GET collection instructions for a lab test. Deprecated: use `POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url`.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -9615,6 +9945,110 @@ client.labTests().getPaginated(
 client.labTests().getLabTestCollectionInstructionPdf(
     "lab_test_id",
     GetLabTestCollectionInstructionPdfLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**labTestId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.createLabTestCollectionInstructionUrl(labTestId) -> CreateFileUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a short-lived download URL for a lab test's collection instructions PDF.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().createLabTestCollectionInstructionUrl(
+    "lab_test_id",
+    CreateLabTestCollectionInstructionUrlLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**labTestId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.getPromotionSource(labTestId) -> LabTestPromotionSource</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().getPromotionSource(
+    "lab_test_id",
+    GetPromotionSourceLabTestsRequest
         .builder()
         .build()
 );
@@ -9686,6 +10120,12 @@ client.labTests().getOrders(
         .orderIds(
             Arrays.asList("order_ids")
         )
+        .labIds(
+            Arrays.asList(1)
+        )
+        .labTestIds(
+            Arrays.asList("lab_test_ids")
+        )
         .searchInput("search_input")
         .startDate(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
         .endDate(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
@@ -9698,6 +10138,7 @@ client.labTests().getOrders(
         .userId("user_id")
         .patientName("patient_name")
         .shippingRecipientName("shipping_recipient_name")
+        .labAccountId("lab_account_id")
         .orderTransactionId("order_transaction_id")
         .page(1)
         .size(1)
@@ -9838,6 +10279,30 @@ client.labTests().getOrders(
 <dd>
 
 **orderIds:** `Optional<String>` — Filter by order ids.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**labIds:** `Optional<Integer>` — Filter by lab partner IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**labAccountId:** `Optional<String>` — Filter by lab account ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**labTestIds:** `Optional<String>` — Filter by lab test IDs.
     
 </dd>
 </dl>
@@ -10220,7 +10685,6 @@ client.labTests().cancelPhlebotomyAppointment(
     "order_id",
     ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest
         .builder()
-        .cancellationReasonId("cancellation_reason_id")
         .build()
 );
 ```
@@ -10245,7 +10709,15 @@ client.labTests().cancelPhlebotomyAppointment(
 <dl>
 <dd>
 
-**cancellationReasonId:** `String` 
+**cancellationReason:** `Optional<PhlebotomyAppointmentCancellationReasonCode>` — Why the appointment is being cancelled: a `code` from the order's cancellation reasons. Unrelated to the `cancellation_reason` of a cancelled appointment event, which has its own values. ℹ️ This enum is non-exhaustive.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cancellationReasonId:** `Optional<String>` — Deprecated. Use `cancellation_reason` instead. Mutually exclusive with `cancellation_reason`.
     
 </dd>
 </dl>
@@ -10277,7 +10749,9 @@ client.labTests().cancelPhlebotomyAppointment(
 <dl>
 <dd>
 
-Get the list of reasons for cancelling an at-home phlebotomy appointment.
+Get the list of reasons for cancelling an at-home phlebotomy appointment booked with GetLabs.
+
+Use the order's cancellation reasons instead, which are the ones its appointment accepts.
 </dd>
 </dl>
 </dd>
@@ -10294,6 +10768,65 @@ Get the list of reasons for cancelling an at-home phlebotomy appointment.
 ```java
 client.labTests().getPhlebotomyAppointmentCancellationReason();
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.getPhlebotomyCancellationReasons(orderId) -> List&amp;lt;ClientFacingPhlebotomyAppointmentCancellationReason&amp;gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().getPhlebotomyCancellationReasons(
+    "order_id",
+    GetPhlebotomyCancellationReasonsLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` — Your Order ID.
+    
 </dd>
 </dl>
 </dd>
@@ -10624,7 +11157,7 @@ client.labTests().getOrderPscInfo(
 <dl>
 <dd>
 
-This endpoint returns the lab results for the order.
+This endpoint returns the lab results for the order. Deprecated: use `POST /v3/order/{order_id}/create_result_url`.
 </dd>
 </dl>
 </dd>
@@ -10642,6 +11175,65 @@ This endpoint returns the lab results for the order.
 client.labTests().getResultPdf(
     "order_id",
     GetResultPdfLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.createResultUrl(orderId) -> CreateFileUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a short-lived download URL for the order's result PDF.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().createResultUrl(
+    "order_id",
+    CreateResultUrlLabTestsRequest
         .builder()
         .build()
 );
@@ -10790,6 +11382,68 @@ client.labTests().getResultRaw(
 </dl>
 </details>
 
+<details><summary><code>client.labTests.getClinicalReport(orderId) -> GetOrderClinicalReportResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Return the current released Labcorp clinical report, including preliminary reports.
+
+The saved report preserves the lab's specimen, test, observation, and note
+structure. Lab times retain their source precision and have no inferred timezone.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().getClinicalReport(
+    "order_id",
+    GetClinicalReportLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.labTests.getLabelsPdf(orderId) -> InputStream</code></summary>
 <dl>
 <dd>
@@ -10802,7 +11456,7 @@ client.labTests().getResultRaw(
 <dl>
 <dd>
 
-This endpoint returns the printed labels for the order.
+This endpoint returns the printed labels for the order. Deprecated: use `POST /v3/order/{order_id}/create_labels_url`.
 </dd>
 </dl>
 </dd>
@@ -10822,6 +11476,83 @@ client.labTests().getLabelsPdf(
     GetLabelsPdfLabTestsRequest
         .builder()
         .collectionDate(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**numberOfLabels:** `Optional<Integer>` — Number of labels to generate
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**collectionDate:** `OffsetDateTime` — Collection date
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.createOrderLabelsUrl(orderId) -> CreateFileUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a short-lived download URL for the order's printed labels PDF.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().createOrderLabelsUrl(
+    "order_id",
+    CreateOrderLabelsUrlLabTestsRequest
+        .builder()
+        .collectionDate(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
+        .numberOfLabels(1)
         .build()
 );
 ```
@@ -10890,6 +11621,7 @@ client.labTests().getPscAppointmentAvailability(
         .zipCode("zip_code")
         .radius(AllowedRadius.TEN)
         .allowStale(true)
+        .orderId("order_id")
         .build()
 );
 ```
@@ -10946,7 +11678,15 @@ client.labTests().getPscAppointmentAvailability(
 <dl>
 <dd>
 
-**allowStale:** `Optional<Boolean>` — If true, allows cached availability data to be returned.
+**allowStale:** `Optional<Boolean>` — Defaults to cached availability when supported, otherwise live availability. Set to false to require fresh availability.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**orderId:** `Optional<String>` — Order the slots are for. Pass it for paid checkout orders or when searching to reschedule. A live appointment limits availability to its network; otherwise a paid checkout order's quote limits the eligible networks, since booking refuses sites outside them.
     
 </dd>
 </dl>
@@ -11005,7 +11745,7 @@ client.labTests().bookPscAppointment(
 <dl>
 <dd>
 
-**idempotencyKey:** `Optional<String>` — [!] This feature (Idempotency Key) is under closed beta. Idempotency Key support for booking PSC appointment.
+**idempotencyKey:** `Optional<String>` — Idempotency key for booking a PSC appointment.
     
 </dd>
 </dl>
@@ -11297,6 +12037,92 @@ client.labTests().getOrderTracking(
 </dl>
 </details>
 
+<details><summary><code>client.labTests.getOrderCommunications(orderId) -> GetOrderCommunicationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().getOrderCommunications(
+    "order_id",
+    GetOrderCommunicationsLabTestsRequest
+        .builder()
+        .channel(OrderCommunicationType.SMS)
+        .limit(1)
+        .nextCursor("next_cursor")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` — Your Order ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**channel:** `Optional<OrderCommunicationType>` — Return only messages on this channel.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` — The maximum number of messages to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**nextCursor:** `Optional<String>` — The cursor for fetching the next page, or `null` to fetch the first page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.labTests.getOrderCollectionInstructionPdf(orderId) -> InputStream</code></summary>
 <dl>
 <dd>
@@ -11309,7 +12135,7 @@ client.labTests().getOrderTracking(
 <dl>
 <dd>
 
-GET collection instructions for an order
+GET collection instructions for an order. Deprecated: use `POST /v3/order/{order_id}/create_collection_instruction_url`.
 </dd>
 </dl>
 </dd>
@@ -11356,6 +12182,65 @@ client.labTests().getOrderCollectionInstructionPdf(
 </dl>
 </details>
 
+<details><summary><code>client.labTests.createOrderCollectionInstructionUrl(orderId) -> CreateFileUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a short-lived download URL for an order's collection instructions PDF.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().createOrderCollectionInstructionUrl(
+    "order_id",
+    CreateOrderCollectionInstructionUrlLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` — Your Order ID.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.labTests.getOrderRequistionPdf(orderId) -> InputStream</code></summary>
 <dl>
 <dd>
@@ -11368,7 +12253,7 @@ client.labTests().getOrderCollectionInstructionPdf(
 <dl>
 <dd>
 
-GET requisition pdf for an order
+GET requisition pdf for an order. Deprecated: use `POST /v3/order/{order_id}/create_requisition_url`.
 </dd>
 </dl>
 </dd>
@@ -11415,6 +12300,65 @@ client.labTests().getOrderRequistionPdf(
 </dl>
 </details>
 
+<details><summary><code>client.labTests.createOrderRequisitionUrl(orderId) -> CreateFileUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a short-lived download URL for an order's requisition PDF.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().createOrderRequisitionUrl(
+    "order_id",
+    CreateOrderRequisitionUrlLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` — Your Order ID.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.labTests.getOrderAbnPdf(orderId) -> InputStream</code></summary>
 <dl>
 <dd>
@@ -11427,7 +12371,7 @@ client.labTests().getOrderRequistionPdf(
 <dl>
 <dd>
 
-GET ABN pdf for an order
+GET ABN pdf for an order. Deprecated: use `POST /v3/order/{order_id}/create_abn_url`.
 </dd>
 </dl>
 </dd>
@@ -11445,6 +12389,65 @@ GET ABN pdf for an order
 client.labTests().getOrderAbnPdf(
     "order_id",
     GetOrderAbnPdfLabTestsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` — Your Order ID.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.createOrderAbnUrl(orderId) -> CreateFileUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a short-lived download URL for an order's ABN PDF.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().createOrderAbnUrl(
+    "order_id",
+    CreateOrderAbnUrlLabTestsRequest
         .builder()
         .build()
 );
@@ -11795,6 +12798,14 @@ client.labTests().createOrder(
 <dl>
 <dd>
 
+**patientCommunicationOverride:** `Optional<PatientCommunicationOverride>` — Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **labAccountId:** `Optional<String>` 
     
 </dd>
@@ -11959,6 +12970,14 @@ client.labTests().importOrder(
 <dd>
 
 **labAccountId:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patientCommunicationOverride:** `Optional<PatientCommunicationOverride>` — Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.
     
 </dd>
 </dl>
@@ -12176,6 +13195,60 @@ client.labTests().updateOnSiteCollectionOrderDrawCompleted(
 </dl>
 </details>
 
+<details><summary><code>client.labTests.listUnmatchedResultPhysicians() -> ListUnmatchedResultPhysiciansResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().listUnmatchedResultPhysicians(
+    ListUnmatchedResultPhysiciansLabTestsRequest
+        .builder()
+        .limit(1)
+        .nextCursor("next_cursor")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**nextCursor:** `Optional<String>` — The cursor for fetching the next page, or `null` to fetch the first page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.labTests.listUnmatchedResultTestCases() -> ListUnmatchedResultTestCasesResponse</code></summary>
 <dl>
 <dd>
@@ -12365,6 +13438,12 @@ client.labTests().getUnmatchedResultTest(
 client.labTests().listUnmatchedResults(
     ListUnmatchedResultsLabTestsRequest
         .builder()
+        .physicianNpis(
+            Arrays.asList("physician_npis")
+        )
+        .excludePhysicianNpis(
+            Arrays.asList("exclude_physician_npis")
+        )
         .limit(1)
         .nextCursor("next_cursor")
         .decisionCode(MatchDecisionCode.MATCH_SAMPLE_ID)
@@ -12373,6 +13452,9 @@ client.labTests().listUnmatchedResults(
         .createdAtStart("created_at_start")
         .createdAtEnd("created_at_end")
         .searchInput("search_input")
+        .criticalOnly(true)
+        .physicianNpi("physician_npi")
+        .labAccountId("lab_account_id")
         .build()
 );
 ```
@@ -12421,7 +13503,7 @@ client.labTests().listUnmatchedResults(
 <dl>
 <dd>
 
-**status:** `Optional<MatchReviewStatusFilter>` — Filter by review status. `pending_customer_review` returns items awaiting your action; `pending_ops_review` returns items you have escalated for review.
+**status:** `Optional<MatchReviewStatusFilter>` — Filter by review status. `pending_customer_review` returns items awaiting your action; `pending_customer_review:in_progress` returns items your team is working on; `pending_ops_review` returns items you have escalated for review.
     
 </dd>
 </dl>
@@ -12445,7 +13527,47 @@ client.labTests().listUnmatchedResults(
 <dl>
 <dd>
 
-**searchInput:** `Optional<String>` — Search by patient first name, last name, or date of birth (e.g. `Alice`, `Smith`, or `1990-01-15`).
+**searchInput:** `Optional<String>` — Search by patient first name, last name, or date of birth (e.g. `Alice`, `Smith`, or `1990-01-15`), or by the raw result ID, order ID, or Junction user ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**criticalOnly:** `Optional<Boolean>` — Return only critical unmatched results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**physicianNpi:** `Optional<String>` — Filter by the NPI of the ordering physician reported by the lab on the result.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**physicianNpis:** `Optional<String>` — Filter by several lab-reported ordering physician NPIs; a result matches any of them. Repeat the parameter for each NPI.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludePhysicianNpis:** `Optional<String>` — Exclude results whose lab-reported ordering physician NPI is listed. Repeat the parameter for each NPI. Results without a reported physician are kept.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**labAccountId:** `Optional<String>` — Filter by the lab account reported on the result.
     
 </dd>
 </dl>
@@ -12457,7 +13579,7 @@ client.labTests().listUnmatchedResults(
 </dl>
 </details>
 
-<details><summary><code>client.labTests.getUnmatchedResult(rawResultId) -> GetUnmatchedResultResponse</code></summary>
+<details><summary><code>client.labTests.getUnmatchedResult(rawResultId) -> UnmatchedResult</code></summary>
 <dl>
 <dd>
 
@@ -12563,6 +13685,14 @@ client.labTests().acceptUnmatchedResult(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**useResultDemographics:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -12633,6 +13763,130 @@ client.labTests().resolveUnmatchedResult(
 </dl>
 </details>
 
+<details><summary><code>client.labTests.listUnmatchedResultUpdates(rawResultId) -> ListUnmatchedResultUpdatesResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().listUnmatchedResultUpdates(
+    "raw_result_id",
+    ListUnmatchedResultUpdatesLabTestsRequest
+        .builder()
+        .limit(1)
+        .nextCursor("next_cursor")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**rawResultId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**nextCursor:** `Optional<String>` — The cursor for fetching the next page, or `null` to fetch the first page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.labTests.createUnmatchedResultUpdate(rawResultId, request) -> UnmatchedResult</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.labTests().createUnmatchedResultUpdate(
+    "raw_result_id",
+    CreateUnmatchedResultUpdateBody
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**rawResultId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**note:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `Optional<UnmatchedResultUpdateStatus>` — ℹ️ This enum is non-exhaustive.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.labTests.validateIcdCodes(request) -> ValidateIcdCodesResponse</code></summary>
 <dl>
 <dd>
@@ -12669,6 +13923,303 @@ client.labTests().validateIcdCodes(
 <dd>
 
 **codes:** `List<String>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## TestkitFulfillment
+<details><summary><code>client.testkitFulfillment.cancel(testkitFulfillmentId) -> ClientFacingTestkitFulfillment</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.testkitFulfillment().cancel(
+    "testkit_fulfillment_id",
+    CancelTestkitFulfillmentRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**testkitFulfillmentId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.testkitFulfillment.getMany() -> ListTestkitFulfillmentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.testkitFulfillment().getMany(
+    GetManyTestkitFulfillmentRequest
+        .builder()
+        .nextCursor("next_cursor")
+        .limit(1)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**nextCursor:** `Optional<String>` — The cursor for fetching the next page, or `null` to fetch the first page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.testkitFulfillment.create(request) -> CreateTestkitFulfillmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.testkitFulfillment().create(
+    CreateTestkitFulfillmentBody
+        .builder()
+        .shippingDetails(
+            CreateTestkitFulfillmentShippingDetails
+                .builder()
+                .receiverName("receiver_name")
+                .firstLine("first_line")
+                .city("city")
+                .state("state")
+                .zip("zip")
+                .country("country")
+                .phoneNumber("phone_number")
+                .build()
+        )
+        .items(
+            Arrays.asList(
+                CreateTestkitFulfillmentItemBody
+                    .builder()
+                    .labTestId("lab_test_id")
+                    .quantity(1)
+                    .build()
+            )
+        )
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**idempotencyKey:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**idempotencyError:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**shippingDetails:** `CreateTestkitFulfillmentShippingDetails` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**items:** `List<CreateTestkitFulfillmentItemBody>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.testkitFulfillment.getOrders(testkitFulfillmentId) -> ListTestkitFulfillmentOrdersResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.testkitFulfillment().getOrders(
+    "testkit_fulfillment_id",
+    GetOrdersTestkitFulfillmentRequest
+        .builder()
+        .nextCursor("next_cursor")
+        .limit(1)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**testkitFulfillmentId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**nextCursor:** `Optional<String>` — The cursor for fetching the next page, or `null` to fetch the first page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.testkitFulfillment.get(testkitFulfillmentId) -> ClientFacingTestkitFulfillment</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.testkitFulfillment().get(
+    "testkit_fulfillment_id",
+    GetTestkitFulfillmentRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**testkitFulfillmentId:** `String` 
     
 </dd>
 </dl>
@@ -12899,6 +14450,14 @@ client.compendium().searchOrderableTests(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**labAccountId:** `Optional<String>` 
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -12926,6 +14485,7 @@ client.labAccount().getTeamLabAccounts(
         .builder()
         .labAccountId("lab_account_id")
         .status(LabAccountStatus.ACTIVE)
+        .labSlug(Labs.AYUMETRIX)
         .build()
 );
 ```
@@ -12951,6 +14511,14 @@ client.labAccount().getTeamLabAccounts(
 <dd>
 
 **status:** `Optional<LabAccountStatus>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**labSlug:** `Optional<Labs>` 
     
 </dd>
 </dl>
@@ -13057,6 +14625,20 @@ client.orderTransaction().getTransactionResult(
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deprecated: use `POST /v3/order_transaction/{transaction_id}/create_result_url`.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -13069,6 +14651,65 @@ client.orderTransaction().getTransactionResult(
 client.orderTransaction().getTransactionResultPdf(
     "transaction_id",
     GetTransactionResultPdfOrderTransactionRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**transactionId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.orderTransaction.createTransactionResultUrl(transactionId) -> CreateFileUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a short-lived download URL for the transaction's merged result PDF.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.orderTransaction().createTransactionResultUrl(
+    "transaction_id",
+    CreateTransactionResultUrlOrderTransactionRequest
         .builder()
         .build()
 );
@@ -13322,6 +14963,14 @@ client.testkit().createOrder(
 <dd>
 
 **labAccountId:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patientCommunicationOverride:** `Optional<PatientCommunicationOverride>` — Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.
     
 </dd>
 </dl>
@@ -13807,7 +15456,7 @@ client.checkout().createCheckoutSession(
         .payment(
             CheckoutSessionPayment
                 .builder()
-                .method(CheckoutSessionPaymentMethod.CHECKOUT_SESSION)
+                .flow(CheckoutSessionPaymentFlow.HOSTED_CHECKOUT)
                 .build()
         )
         .patientDetails(
@@ -13891,6 +15540,14 @@ client.checkout().createCheckoutSession(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**appointment:** `Optional<CheckoutSessionAppointment>` 
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -13933,6 +15590,80 @@ creation can 404 until the workflow's first persistence write commits.
 client.checkout().getCheckoutSession(
     "checkout_session_id",
     GetCheckoutSessionCheckoutRequest
+        .builder()
+        .includePayment(true)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**checkoutSessionId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includePayment:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.checkout.createCheckoutSessionReceiptUrl(checkoutSessionId) -> CreateFileUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a short-lived download URL for the checkout session's receipt PDF.
+
+The receipt is available once the card payment is captured. Until then the card is only authorized and this
+returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+can differ.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.checkout().createCheckoutSessionReceiptUrl(
+    "checkout_session_id",
+    CreateCheckoutSessionReceiptUrlCheckoutRequest
         .builder()
         .build()
 );
@@ -14024,6 +15755,337 @@ client.checkout().confirmCheckoutSession(
 </dl>
 </details>
 
+<details><summary><code>client.checkout.listAddenda() -> ListCheckoutAddendaResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.checkout().listAddenda(
+    ListAddendaCheckoutRequest
+        .builder()
+        .nextCursor("next_cursor")
+        .limit(1)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**nextCursor:** `Optional<String>` — The cursor for fetching the next page, or `null` to fetch the first page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.checkout.createAddendum(request) -> CheckoutAddendum</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.checkout().createAddendum(
+    CreateCheckoutAddendumBody
+        .builder()
+        .description("description")
+        .lineItems(
+            Arrays.asList(
+                CheckoutAddendumLineItem
+                    .builder()
+                    .publicLineItemCode(CheckoutAddendumLineItemPublicLineItemCode.ORDER)
+                    .code("code")
+                    .description("description")
+                    .calculationType(CheckoutAddendumCalculationType.FIXED)
+                    .taxCategory(TaxLineCategory.LAB)
+                    .build()
+            )
+        )
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**description:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**lineItems:** `List<CheckoutAddendumLineItem>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.checkout.getAddendum(addendumId) -> CheckoutAddendum</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.checkout().getAddendum(
+    "addendum_id",
+    GetAddendumCheckoutRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**addendumId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.checkout.updateAddendum(addendumId, request) -> CheckoutAddendum</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.checkout().updateAddendum(
+    "addendum_id",
+    UpdateCheckoutAddendumBody
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**addendumId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**lineItems:** `Optional<List<CheckoutAddendumLineItem>>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.checkout.submitAddendum(addendumId) -> CheckoutAddendum</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.checkout().submitAddendum(
+    "addendum_id",
+    SubmitAddendumCheckoutRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**addendumId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.checkout.archiveAddendum(addendumId) -> CheckoutAddendum</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.checkout().archiveAddendum(
+    "addendum_id",
+    ArchiveAddendumCheckoutRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**addendumId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.checkout.createQuote(request) -> CheckoutQuote</code></summary>
 <dl>
 <dd>
@@ -14092,6 +16154,22 @@ client.checkout().createQuote(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**checkoutAddendumId:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**walkInCollectionNetworks:** `Optional<List<WalkInCollectionNetworkSlug>>` — The collection network whose PSC the patient will visit, at most one. Required when the lab fee is paid to the lab or the customer, as for Labcorp orders in NY, NJ and RI and for orders on the customer's own lab account elsewhere, since the PSC then decides who is paid the draw fee. Without one, the draw is priced at the highest draw fee across the networks the team can book for the lab and state.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -14142,6 +16220,14 @@ client.checkout().refineQuote(
 <dd>
 
 **priority:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**walkInCollectionNetworks:** `Optional<List<WalkInCollectionNetworkSlug>>` — Replaces the quote's collection network, at most one, and prices the draw again. A network can't be removed.
     
 </dd>
 </dl>

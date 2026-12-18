@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.junction.api.core.Nullable;
 import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
+import com.junction.api.types.PatientCommunicationOverride;
 import com.junction.api.types.ShippingAddressWithValidation;
 import java.util.HashMap;
 import java.util.Map;
@@ -39,6 +40,8 @@ public final class CreateRegistrableTestkitOrderRequest {
 
     private final Optional<String> labAccountId;
 
+    private final Optional<PatientCommunicationOverride> patientCommunicationOverride;
+
     private final Map<String, Object> additionalProperties;
 
     private CreateRegistrableTestkitOrderRequest(
@@ -49,6 +52,7 @@ public final class CreateRegistrableTestkitOrderRequest {
             ShippingAddressWithValidation shippingDetails,
             Optional<String> passthrough,
             Optional<String> labAccountId,
+            Optional<PatientCommunicationOverride> patientCommunicationOverride,
             Map<String, Object> additionalProperties) {
         this.idempotencyKey = idempotencyKey;
         this.idempotencyError = idempotencyError;
@@ -57,6 +61,7 @@ public final class CreateRegistrableTestkitOrderRequest {
         this.shippingDetails = shippingDetails;
         this.passthrough = passthrough;
         this.labAccountId = labAccountId;
+        this.patientCommunicationOverride = patientCommunicationOverride;
         this.additionalProperties = additionalProperties;
     }
 
@@ -107,6 +112,17 @@ public final class CreateRegistrableTestkitOrderRequest {
         return labAccountId;
     }
 
+    /**
+     * @return Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.
+     */
+    @JsonIgnore
+    public Optional<PatientCommunicationOverride> getPatientCommunicationOverride() {
+        if (patientCommunicationOverride == null) {
+            return Optional.empty();
+        }
+        return patientCommunicationOverride;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("passthrough")
     private Optional<String> _getPassthrough() {
@@ -117,6 +133,12 @@ public final class CreateRegistrableTestkitOrderRequest {
     @JsonProperty("lab_account_id")
     private Optional<String> _getLabAccountId() {
         return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("patient_communication_override")
+    private Optional<PatientCommunicationOverride> _getPatientCommunicationOverride() {
+        return patientCommunicationOverride;
     }
 
     @java.lang.Override
@@ -138,7 +160,8 @@ public final class CreateRegistrableTestkitOrderRequest {
                 && labTestId.equals(other.labTestId)
                 && shippingDetails.equals(other.shippingDetails)
                 && passthrough.equals(other.passthrough)
-                && labAccountId.equals(other.labAccountId);
+                && labAccountId.equals(other.labAccountId)
+                && patientCommunicationOverride.equals(other.patientCommunicationOverride);
     }
 
     @java.lang.Override
@@ -150,7 +173,8 @@ public final class CreateRegistrableTestkitOrderRequest {
                 this.labTestId,
                 this.shippingDetails,
                 this.passthrough,
-                this.labAccountId);
+                this.labAccountId,
+                this.patientCommunicationOverride);
     }
 
     @java.lang.Override
@@ -206,6 +230,15 @@ public final class CreateRegistrableTestkitOrderRequest {
         _FinalStage labAccountId(String labAccountId);
 
         _FinalStage labAccountId(Nullable<String> labAccountId);
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         */
+        _FinalStage patientCommunicationOverride(Optional<PatientCommunicationOverride> patientCommunicationOverride);
+
+        _FinalStage patientCommunicationOverride(PatientCommunicationOverride patientCommunicationOverride);
+
+        _FinalStage patientCommunicationOverride(Nullable<PatientCommunicationOverride> patientCommunicationOverride);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -215,6 +248,8 @@ public final class CreateRegistrableTestkitOrderRequest {
         private String labTestId;
 
         private ShippingAddressWithValidation shippingDetails;
+
+        private Optional<PatientCommunicationOverride> patientCommunicationOverride = Optional.empty();
 
         private Optional<String> labAccountId = Optional.empty();
 
@@ -238,6 +273,7 @@ public final class CreateRegistrableTestkitOrderRequest {
             shippingDetails(other.getShippingDetails());
             passthrough(other.getPassthrough());
             labAccountId(other.getLabAccountId());
+            patientCommunicationOverride(other.getPatientCommunicationOverride());
             return this;
         }
 
@@ -259,6 +295,44 @@ public final class CreateRegistrableTestkitOrderRequest {
         @JsonSetter("shipping_details")
         public _FinalStage shippingDetails(@NotNull ShippingAddressWithValidation shippingDetails) {
             this.shippingDetails = Objects.requireNonNull(shippingDetails, "shippingDetails must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage patientCommunicationOverride(
+                Nullable<PatientCommunicationOverride> patientCommunicationOverride) {
+            if (patientCommunicationOverride.isNull()) {
+                this.patientCommunicationOverride = null;
+            } else if (patientCommunicationOverride.isEmpty()) {
+                this.patientCommunicationOverride = Optional.empty();
+            } else {
+                this.patientCommunicationOverride = Optional.of(patientCommunicationOverride.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage patientCommunicationOverride(PatientCommunicationOverride patientCommunicationOverride) {
+            this.patientCommunicationOverride = Optional.ofNullable(patientCommunicationOverride);
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "patient_communication_override", nulls = Nulls.SKIP)
+        public _FinalStage patientCommunicationOverride(
+                Optional<PatientCommunicationOverride> patientCommunicationOverride) {
+            this.patientCommunicationOverride = patientCommunicationOverride;
             return this;
         }
 
@@ -370,6 +444,7 @@ public final class CreateRegistrableTestkitOrderRequest {
                     shippingDetails,
                     passthrough,
                     labAccountId,
+                    patientCommunicationOverride,
                     additionalProperties);
         }
 

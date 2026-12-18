@@ -13,9 +13,11 @@ import com.junction.api.core.RequestOptions;
 import com.junction.api.core.ResponseBodyInputStream;
 import com.junction.api.core.RetryInterceptor;
 import com.junction.api.errors.UnprocessableEntityError;
+import com.junction.api.resources.ordertransaction.requests.CreateTransactionResultUrlOrderTransactionRequest;
 import com.junction.api.resources.ordertransaction.requests.GetTransactionOrderTransactionRequest;
 import com.junction.api.resources.ordertransaction.requests.GetTransactionResultOrderTransactionRequest;
 import com.junction.api.resources.ordertransaction.requests.GetTransactionResultPdfOrderTransactionRequest;
+import com.junction.api.types.CreateFileUrlResponse;
 import com.junction.api.types.GetOrderTransactionResponse;
 import com.junction.api.types.HttpValidationError;
 import com.junction.api.types.LabResultsRaw;
@@ -25,6 +27,7 @@ import okhttp3.Headers;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
+import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
@@ -182,12 +185,18 @@ public class RawOrderTransactionClient {
         }
     }
 
+    /**
+     * Deprecated: use <code>POST /v3/order_transaction/{transaction_id}/create_result_url</code>.
+     */
     public JunctionHttpResponse<InputStream> getTransactionResultPdf(String transactionId) {
         return getTransactionResultPdf(
                 transactionId,
                 GetTransactionResultPdfOrderTransactionRequest.builder().build());
     }
 
+    /**
+     * Deprecated: use <code>POST /v3/order_transaction/{transaction_id}/create_result_url</code>.
+     */
     public JunctionHttpResponse<InputStream> getTransactionResultPdf(
             String transactionId, RequestOptions requestOptions) {
         return getTransactionResultPdf(
@@ -196,11 +205,17 @@ public class RawOrderTransactionClient {
                 requestOptions);
     }
 
+    /**
+     * Deprecated: use <code>POST /v3/order_transaction/{transaction_id}/create_result_url</code>.
+     */
     public JunctionHttpResponse<InputStream> getTransactionResultPdf(
             String transactionId, GetTransactionResultPdfOrderTransactionRequest request) {
         return getTransactionResultPdf(transactionId, request, null);
     }
 
+    /**
+     * Deprecated: use <code>POST /v3/order_transaction/{transaction_id}/create_result_url</code>.
+     */
     public JunctionHttpResponse<InputStream> getTransactionResultPdf(
             String transactionId,
             GetTransactionResultPdfOrderTransactionRequest request,
@@ -242,6 +257,95 @@ public class RawOrderTransactionClient {
                 return new JunctionHttpResponse<>(new ResponseBodyInputStream(response), response);
             }
             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            try {
+                if (response.code() == 422) {
+                    throw new UnprocessableEntityError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new ApiError("Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new JunctionException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Create a short-lived download URL for the transaction's merged result PDF.
+     */
+    public JunctionHttpResponse<CreateFileUrlResponse> createTransactionResultUrl(String transactionId) {
+        return createTransactionResultUrl(
+                transactionId,
+                CreateTransactionResultUrlOrderTransactionRequest.builder().build());
+    }
+
+    /**
+     * Create a short-lived download URL for the transaction's merged result PDF.
+     */
+    public JunctionHttpResponse<CreateFileUrlResponse> createTransactionResultUrl(
+            String transactionId, RequestOptions requestOptions) {
+        return createTransactionResultUrl(
+                transactionId,
+                CreateTransactionResultUrlOrderTransactionRequest.builder().build(),
+                requestOptions);
+    }
+
+    /**
+     * Create a short-lived download URL for the transaction's merged result PDF.
+     */
+    public JunctionHttpResponse<CreateFileUrlResponse> createTransactionResultUrl(
+            String transactionId, CreateTransactionResultUrlOrderTransactionRequest request) {
+        return createTransactionResultUrl(transactionId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for the transaction's merged result PDF.
+     */
+    public JunctionHttpResponse<CreateFileUrlResponse> createTransactionResultUrl(
+            String transactionId,
+            CreateTransactionResultUrlOrderTransactionRequest request,
+            RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order_transaction")
+                .addPathSegment(transactionId)
+                .addPathSegments("create_result_url");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new JunctionHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class), response);
+            }
             try {
                 if (response.code() == 422) {
                     throw new UnprocessableEntityError(

@@ -29,6 +29,7 @@ import com.junction.api.resources.sleep.SleepClient;
 import com.junction.api.resources.sleepcycle.SleepCycleClient;
 import com.junction.api.resources.team.TeamClient;
 import com.junction.api.resources.testkit.TestkitClient;
+import com.junction.api.resources.testkitfulfillment.TestkitFulfillmentClient;
 import com.junction.api.resources.user.UserClient;
 import com.junction.api.resources.vitals.VitalsClient;
 import com.junction.api.resources.workouts.WorkoutsClient;
@@ -71,6 +72,8 @@ public class Junction {
 
     protected final Supplier<LabTestsClient> labTestsClient;
 
+    protected final Supplier<TestkitFulfillmentClient> testkitFulfillmentClient;
+
     protected final Supplier<CompendiumClient> compendiumClient;
 
     protected final Supplier<LabAccountClient> labAccountClient;
@@ -110,6 +113,7 @@ public class Junction {
         this.providersClient = Suppliers.memoize(() -> new ProvidersClient(clientOptions));
         this.introspectClient = Suppliers.memoize(() -> new IntrospectClient(clientOptions));
         this.labTestsClient = Suppliers.memoize(() -> new LabTestsClient(clientOptions));
+        this.testkitFulfillmentClient = Suppliers.memoize(() -> new TestkitFulfillmentClient(clientOptions));
         this.compendiumClient = Suppliers.memoize(() -> new CompendiumClient(clientOptions));
         this.labAccountClient = Suppliers.memoize(() -> new LabAccountClient(clientOptions));
         this.orderTransactionClient = Suppliers.memoize(() -> new OrderTransactionClient(clientOptions));
@@ -188,6 +192,10 @@ public class Junction {
 
     public LabTestsClient labTests() {
         return this.labTestsClient.get();
+    }
+
+    public TestkitFulfillmentClient testkitFulfillment() {
+        return this.testkitFulfillmentClient.get();
     }
 
     public CompendiumClient compendium() {

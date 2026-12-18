@@ -16,6 +16,7 @@ import com.junction.api.core.Nullable;
 import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import com.junction.api.types.LabAccountStatus;
+import com.junction.api.types.Labs;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -28,14 +29,18 @@ public final class GetTeamLabAccountsLabAccountRequest {
 
     private final Optional<LabAccountStatus> status;
 
+    private final Optional<Labs> labSlug;
+
     private final Map<String, Object> additionalProperties;
 
     private GetTeamLabAccountsLabAccountRequest(
             Optional<String> labAccountId,
             Optional<LabAccountStatus> status,
+            Optional<Labs> labSlug,
             Map<String, Object> additionalProperties) {
         this.labAccountId = labAccountId;
         this.status = status;
+        this.labSlug = labSlug;
         this.additionalProperties = additionalProperties;
     }
 
@@ -55,6 +60,14 @@ public final class GetTeamLabAccountsLabAccountRequest {
         return status;
     }
 
+    @JsonIgnore
+    public Optional<Labs> getLabSlug() {
+        if (labSlug == null) {
+            return Optional.empty();
+        }
+        return labSlug;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("lab_account_id")
     private Optional<String> _getLabAccountId() {
@@ -65,6 +78,12 @@ public final class GetTeamLabAccountsLabAccountRequest {
     @JsonProperty("status")
     private Optional<LabAccountStatus> _getStatus() {
         return status;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_slug")
+    private Optional<Labs> _getLabSlug() {
+        return labSlug;
     }
 
     @java.lang.Override
@@ -80,12 +99,12 @@ public final class GetTeamLabAccountsLabAccountRequest {
     }
 
     private boolean equalTo(GetTeamLabAccountsLabAccountRequest other) {
-        return labAccountId.equals(other.labAccountId) && status.equals(other.status);
+        return labAccountId.equals(other.labAccountId) && status.equals(other.status) && labSlug.equals(other.labSlug);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.labAccountId, this.status);
+        return Objects.hash(this.labAccountId, this.status, this.labSlug);
     }
 
     @java.lang.Override
@@ -103,6 +122,8 @@ public final class GetTeamLabAccountsLabAccountRequest {
 
         private Optional<LabAccountStatus> status = Optional.empty();
 
+        private Optional<Labs> labSlug = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -111,6 +132,7 @@ public final class GetTeamLabAccountsLabAccountRequest {
         public Builder from(GetTeamLabAccountsLabAccountRequest other) {
             labAccountId(other.getLabAccountId());
             status(other.getStatus());
+            labSlug(other.getLabSlug());
             return this;
         }
 
@@ -158,8 +180,30 @@ public final class GetTeamLabAccountsLabAccountRequest {
             return this;
         }
 
+        @JsonSetter(value = "lab_slug", nulls = Nulls.SKIP)
+        public Builder labSlug(Optional<Labs> labSlug) {
+            this.labSlug = labSlug;
+            return this;
+        }
+
+        public Builder labSlug(Labs labSlug) {
+            this.labSlug = Optional.ofNullable(labSlug);
+            return this;
+        }
+
+        public Builder labSlug(Nullable<Labs> labSlug) {
+            if (labSlug.isNull()) {
+                this.labSlug = null;
+            } else if (labSlug.isEmpty()) {
+                this.labSlug = Optional.empty();
+            } else {
+                this.labSlug = Optional.of(labSlug.get());
+            }
+            return this;
+        }
+
         public GetTeamLabAccountsLabAccountRequest build() {
-            return new GetTeamLabAccountsLabAccountRequest(labAccountId, status, additionalProperties);
+            return new GetTeamLabAccountsLabAccountRequest(labAccountId, status, labSlug, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

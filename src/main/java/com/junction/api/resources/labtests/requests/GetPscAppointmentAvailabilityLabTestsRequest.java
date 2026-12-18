@@ -40,6 +40,8 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
 
     private final Optional<Boolean> allowStale;
 
+    private final Optional<String> orderId;
+
     private final Map<String, Object> additionalProperties;
 
     private GetPscAppointmentAvailabilityLabTestsRequest(
@@ -49,6 +51,7 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
             Optional<String> zipCode,
             Optional<AllowedRadius> radius,
             Optional<Boolean> allowStale,
+            Optional<String> orderId,
             Map<String, Object> additionalProperties) {
         this.siteCodes = siteCodes;
         this.lab = lab;
@@ -56,6 +59,7 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
         this.zipCode = zipCode;
         this.radius = radius;
         this.allowStale = allowStale;
+        this.orderId = orderId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -112,7 +116,7 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
     }
 
     /**
-     * @return If true, allows cached availability data to be returned.
+     * @return Defaults to cached availability when supported, otherwise live availability. Set to false to require fresh availability.
      */
     @JsonIgnore
     public Optional<Boolean> getAllowStale() {
@@ -120,6 +124,17 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
             return Optional.empty();
         }
         return allowStale;
+    }
+
+    /**
+     * @return Order the slots are for. Pass it for paid checkout orders or when searching to reschedule. A live appointment limits availability to its network; otherwise a paid checkout order's quote limits the eligible networks, since booking refuses sites outside them.
+     */
+    @JsonIgnore
+    public Optional<String> getOrderId() {
+        if (orderId == null) {
+            return Optional.empty();
+        }
+        return orderId;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -152,6 +167,12 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
         return allowStale;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("order_id")
+    private Optional<String> _getOrderId() {
+        return orderId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -170,12 +191,14 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
                 && startDate.equals(other.startDate)
                 && zipCode.equals(other.zipCode)
                 && radius.equals(other.radius)
-                && allowStale.equals(other.allowStale);
+                && allowStale.equals(other.allowStale)
+                && orderId.equals(other.orderId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.siteCodes, this.lab, this.startDate, this.zipCode, this.radius, this.allowStale);
+        return Objects.hash(
+                this.siteCodes, this.lab, this.startDate, this.zipCode, this.radius, this.allowStale, this.orderId);
     }
 
     @java.lang.Override
@@ -242,18 +265,29 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
         _FinalStage radius(Nullable<AllowedRadius> radius);
 
         /**
-         * <p>If true, allows cached availability data to be returned.</p>
+         * <p>Defaults to cached availability when supported, otherwise live availability. Set to false to require fresh availability.</p>
          */
         _FinalStage allowStale(Optional<Boolean> allowStale);
 
         _FinalStage allowStale(Boolean allowStale);
 
         _FinalStage allowStale(Nullable<Boolean> allowStale);
+
+        /**
+         * <p>Order the slots are for. Pass it for paid checkout orders or when searching to reschedule. A live appointment limits availability to its network; otherwise a paid checkout order's quote limits the eligible networks, since booking refuses sites outside them.</p>
+         */
+        _FinalStage orderId(Optional<String> orderId);
+
+        _FinalStage orderId(String orderId);
+
+        _FinalStage orderId(Nullable<String> orderId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements LabStage, _FinalStage {
         private AppointmentPscLabs lab;
+
+        private Optional<String> orderId = Optional.empty();
 
         private Optional<Boolean> allowStale = Optional.empty();
 
@@ -278,6 +312,7 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
             zipCode(other.getZipCode());
             radius(other.getRadius());
             allowStale(other.getAllowStale());
+            orderId(other.getOrderId());
             return this;
         }
 
@@ -293,7 +328,43 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
         }
 
         /**
-         * <p>If true, allows cached availability data to be returned.</p>
+         * <p>Order the slots are for. Pass it for paid checkout orders or when searching to reschedule. A live appointment limits availability to its network; otherwise a paid checkout order's quote limits the eligible networks, since booking refuses sites outside them.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage orderId(Nullable<String> orderId) {
+            if (orderId.isNull()) {
+                this.orderId = null;
+            } else if (orderId.isEmpty()) {
+                this.orderId = Optional.empty();
+            } else {
+                this.orderId = Optional.of(orderId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Order the slots are for. Pass it for paid checkout orders or when searching to reschedule. A live appointment limits availability to its network; otherwise a paid checkout order's quote limits the eligible networks, since booking refuses sites outside them.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage orderId(String orderId) {
+            this.orderId = Optional.ofNullable(orderId);
+            return this;
+        }
+
+        /**
+         * <p>Order the slots are for. Pass it for paid checkout orders or when searching to reschedule. A live appointment limits availability to its network; otherwise a paid checkout order's quote limits the eligible networks, since booking refuses sites outside them.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "order_id", nulls = Nulls.SKIP)
+        public _FinalStage orderId(Optional<String> orderId) {
+            this.orderId = orderId;
+            return this;
+        }
+
+        /**
+         * <p>Defaults to cached availability when supported, otherwise live availability. Set to false to require fresh availability.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -309,7 +380,7 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
         }
 
         /**
-         * <p>If true, allows cached availability data to be returned.</p>
+         * <p>Defaults to cached availability when supported, otherwise live availability. Set to false to require fresh availability.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -319,7 +390,7 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
         }
 
         /**
-         * <p>If true, allows cached availability data to be returned.</p>
+         * <p>Defaults to cached availability when supported, otherwise live availability. Set to false to require fresh availability.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "allow_stale", nulls = Nulls.SKIP)
@@ -481,7 +552,7 @@ public final class GetPscAppointmentAvailabilityLabTestsRequest {
         @java.lang.Override
         public GetPscAppointmentAvailabilityLabTestsRequest build() {
             return new GetPscAppointmentAvailabilityLabTestsRequest(
-                    siteCodes, lab, startDate, zipCode, radius, allowStale, additionalProperties);
+                    siteCodes, lab, startDate, zipCode, radius, allowStale, orderId, additionalProperties);
         }
 
         @java.lang.Override
