@@ -15,20 +15,32 @@ import com.junction.api.core.QueryStringMapper;
 import com.junction.api.core.RequestOptions;
 import com.junction.api.core.ResponseBodyInputStream;
 import com.junction.api.core.RetryInterceptor;
+import com.junction.api.errors.BadRequestError;
+import com.junction.api.errors.InternalServerError;
 import com.junction.api.errors.NotFoundError;
+import com.junction.api.errors.ServiceUnavailableError;
 import com.junction.api.errors.UnprocessableEntityError;
 import com.junction.api.resources.labtests.requests.AcceptUnmatchedResultBody;
 import com.junction.api.resources.labtests.requests.ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest;
 import com.junction.api.resources.labtests.requests.BookPhlebotomyAppointmentLabTestsRequest;
 import com.junction.api.resources.labtests.requests.BookPscAppointmentLabTestsRequest;
 import com.junction.api.resources.labtests.requests.CancelOrderLabTestsRequest;
+import com.junction.api.resources.labtests.requests.CreateLabTestCollectionInstructionUrlLabTestsRequest;
 import com.junction.api.resources.labtests.requests.CreateLabTestRequest;
+import com.junction.api.resources.labtests.requests.CreateOrderAbnUrlLabTestsRequest;
+import com.junction.api.resources.labtests.requests.CreateOrderCollectionInstructionUrlLabTestsRequest;
+import com.junction.api.resources.labtests.requests.CreateOrderLabelsUrlLabTestsRequest;
 import com.junction.api.resources.labtests.requests.CreateOrderRequestCompatible;
+import com.junction.api.resources.labtests.requests.CreateOrderRequisitionUrlLabTestsRequest;
+import com.junction.api.resources.labtests.requests.CreateResultUrlLabTestsRequest;
 import com.junction.api.resources.labtests.requests.CreateUnmatchedResultTestBody;
+import com.junction.api.resources.labtests.requests.CreateUnmatchedResultUpdateBody;
 import com.junction.api.resources.labtests.requests.EstimateOrderSetPricingBody;
 import com.junction.api.resources.labtests.requests.GetAreaInfoLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetByIdLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetClinicalReportLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetLabTestCollectionInstructionPdfLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetLabTestCollectionInstructionsLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetLabelsPdfLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetMarkersByLabAndProviderIdLabTestsRequest;
@@ -37,6 +49,7 @@ import com.junction.api.resources.labtests.requests.GetMarkersForOrderSetLabTest
 import com.junction.api.resources.labtests.requests.GetMarkersLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderAbnPdfLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderCollectionInstructionPdfLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetOrderCommunicationsLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderPscInfoLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderRequistionPdfLabTestsRequest;
@@ -45,6 +58,8 @@ import com.junction.api.resources.labtests.requests.GetOrdersLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPaginatedLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPhlebotomyAppointmentAvailabilityLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPhlebotomyAppointmentLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetPhlebotomyCancellationReasonsLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetPromotionSourceLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPscAppointmentAvailabilityLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPscAppointmentLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPscInfoLabTestsRequest;
@@ -53,11 +68,16 @@ import com.junction.api.resources.labtests.requests.GetResultPdfLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetResultRawLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetUnmatchedResultLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetUnmatchedResultTestLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetVersionHistoryLabTestsRequest;
 import com.junction.api.resources.labtests.requests.ImportOrderBody;
+import com.junction.api.resources.labtests.requests.ListPromotionsLabTestsRequest;
+import com.junction.api.resources.labtests.requests.ListUnmatchedResultPhysiciansLabTestsRequest;
+import com.junction.api.resources.labtests.requests.ListUnmatchedResultUpdatesLabTestsRequest;
 import com.junction.api.resources.labtests.requests.ListUnmatchedResultsLabTestsRequest;
 import com.junction.api.resources.labtests.requests.RequestAppointmentRequest;
 import com.junction.api.resources.labtests.requests.ReschedulePhlebotomyAppointmentLabTestsRequest;
 import com.junction.api.resources.labtests.requests.ReschedulePscAppointmentLabTestsRequest;
+import com.junction.api.resources.labtests.requests.ResolveOrgTemplateLabTestLabTestsRequest;
 import com.junction.api.resources.labtests.requests.ResolveUnmatchedResultBody;
 import com.junction.api.resources.labtests.requests.SimulateOrderProcessLabTestsRequest;
 import com.junction.api.resources.labtests.requests.UpdateLabTestRequest;
@@ -74,23 +94,33 @@ import com.junction.api.types.ClientFacingLab;
 import com.junction.api.types.ClientFacingLabTest;
 import com.junction.api.types.ClientFacingMarker;
 import com.junction.api.types.ClientFacingOrder;
+import com.junction.api.types.ClientFacingPhlebotomyAppointmentCancellationReason;
+import com.junction.api.types.CreateFileUrlResponse;
 import com.junction.api.types.CreateUnmatchedResultTestResponse;
 import com.junction.api.types.EstimateOrderSetPricingResponse;
+import com.junction.api.types.GetLabTestCollectionInstructionsResponse;
+import com.junction.api.types.GetLabTestVersionHistoryResponse;
 import com.junction.api.types.GetMarkersResponse;
+import com.junction.api.types.GetOrderClinicalReportResponse;
+import com.junction.api.types.GetOrderCommunicationsResponse;
 import com.junction.api.types.GetOrdersResponse;
-import com.junction.api.types.GetUnmatchedResultResponse;
 import com.junction.api.types.GetUnmatchedResultTestResponse;
 import com.junction.api.types.HttpValidationError;
 import com.junction.api.types.LabResultsMetadata;
 import com.junction.api.types.LabResultsRaw;
+import com.junction.api.types.LabTestPromotion;
+import com.junction.api.types.LabTestPromotionSource;
 import com.junction.api.types.LabTestResourcesResponse;
+import com.junction.api.types.ListUnmatchedResultPhysiciansResponse;
 import com.junction.api.types.ListUnmatchedResultResponse;
 import com.junction.api.types.ListUnmatchedResultTestCasesResponse;
-import com.junction.api.types.NotFoundErrorBody;
+import com.junction.api.types.ListUnmatchedResultUpdatesResponse;
 import com.junction.api.types.OrderSetRequest;
 import com.junction.api.types.OrderTracking;
+import com.junction.api.types.PatientPhoneNumberNotFoundResponse;
 import com.junction.api.types.PostOrderResponse;
 import com.junction.api.types.PscInfo;
+import com.junction.api.types.ResolveLabTestTemplateResponse;
 import com.junction.api.types.UnmatchedResult;
 import com.junction.api.types.UsAddress;
 import com.junction.api.types.ValidateIcdCodesResponse;
@@ -363,6 +393,10 @@ public class AsyncRawLabTestsClient {
                 .newBuilder()
                 .addPathSegments("v3/lab_tests")
                 .addPathSegment(labTestId);
+        if (request.getVersion().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "version", request.getVersion().get(), false);
+        }
         if (request.getLabAccountId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "lab_account_id", request.getLabAccountId().get(), false);
@@ -571,6 +605,10 @@ public class AsyncRawLabTestsClient {
         if (request.getIncludePricing().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "include_pricing", request.getIncludePricing().get(), false);
+        }
+        if (request.getPricing().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "pricing", request.getPricing().get(), false);
         }
         if (request.getLabAccountId().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -792,6 +830,10 @@ public class AsyncRawLabTestsClient {
                 .addPathSegments("v3/lab_tests")
                 .addPathSegment(labTestId)
                 .addPathSegments("markers");
+        if (request.getVersion().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "version", request.getVersion().get(), false);
+        }
         if (request.getLabAccountId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "lab_account_id", request.getLabAccountId().get(), false);
@@ -1056,6 +1098,301 @@ public class AsyncRawLabTestsClient {
         return future;
     }
 
+    /**
+     * List immutable marker-set versions under the established lab-tests resource.
+     */
+    public CompletableFuture<JunctionHttpResponse<GetLabTestVersionHistoryResponse>> getVersionHistory(
+            String labTestId) {
+        return getVersionHistory(
+                labTestId, GetVersionHistoryLabTestsRequest.builder().build());
+    }
+
+    /**
+     * List immutable marker-set versions under the established lab-tests resource.
+     */
+    public CompletableFuture<JunctionHttpResponse<GetLabTestVersionHistoryResponse>> getVersionHistory(
+            String labTestId, RequestOptions requestOptions) {
+        return getVersionHistory(
+                labTestId, GetVersionHistoryLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * List immutable marker-set versions under the established lab-tests resource.
+     */
+    public CompletableFuture<JunctionHttpResponse<GetLabTestVersionHistoryResponse>> getVersionHistory(
+            String labTestId, GetVersionHistoryLabTestsRequest request) {
+        return getVersionHistory(labTestId, request, null);
+    }
+
+    /**
+     * List immutable marker-set versions under the established lab-tests resource.
+     */
+    public CompletableFuture<JunctionHttpResponse<GetLabTestVersionHistoryResponse>> getVersionHistory(
+            String labTestId, GetVersionHistoryLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/lab_tests")
+                .addPathSegment(labTestId)
+                .addPathSegments("version");
+        if (request.getNextCursor().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "next_cursor", request.getNextCursor().get(), false);
+        }
+        if (request.getSize().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "size", request.getSize().get(), false);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<GetLabTestVersionHistoryResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, GetLabTestVersionHistoryResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<JunctionHttpResponse<List<LabTestPromotion>>> listPromotions() {
+        return listPromotions(ListPromotionsLabTestsRequest.builder().build());
+    }
+
+    public CompletableFuture<JunctionHttpResponse<List<LabTestPromotion>>> listPromotions(
+            RequestOptions requestOptions) {
+        return listPromotions(ListPromotionsLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<List<LabTestPromotion>>> listPromotions(
+            ListPromotionsLabTestsRequest request) {
+        return listPromotions(request, null);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<List<LabTestPromotion>>> listPromotions(
+            ListPromotionsLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/lab_test_promotion");
+        if (request.getSourceSandboxLabTestIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "source_sandbox_lab_test_ids",
+                    request.getSourceSandboxLabTestIds().get(),
+                    true);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<List<LabTestPromotion>>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, new TypeReference<List<LabTestPromotion>>() {}),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ResolveLabTestTemplateResponse>> resolveOrgTemplateLabTest(
+            String templateId) {
+        return resolveOrgTemplateLabTest(
+                templateId, ResolveOrgTemplateLabTestLabTestsRequest.builder().build());
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ResolveLabTestTemplateResponse>> resolveOrgTemplateLabTest(
+            String templateId, RequestOptions requestOptions) {
+        return resolveOrgTemplateLabTest(
+                templateId, ResolveOrgTemplateLabTestLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ResolveLabTestTemplateResponse>> resolveOrgTemplateLabTest(
+            String templateId, ResolveOrgTemplateLabTestLabTestsRequest request) {
+        return resolveOrgTemplateLabTest(templateId, request, null);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ResolveLabTestTemplateResponse>> resolveOrgTemplateLabTest(
+            String templateId, ResolveOrgTemplateLabTestLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/lab_test_template")
+                .addPathSegment(templateId)
+                .addPathSegments("lab_test");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<ResolveLabTestTemplateResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, ResolveLabTestTemplateResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
     public CompletableFuture<JunctionHttpResponse<EstimateOrderSetPricingResponse>> estimateOrderSetPricing(
             EstimateOrderSetPricingBody request) {
         return estimateOrderSetPricing(request, null);
@@ -1184,9 +1521,17 @@ public class AsyncRawLabTestsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "include_pricing", request.getIncludePricing().get(), false);
         }
+        if (request.getPricing().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "pricing", request.getPricing().get(), false);
+        }
         if (request.getLabAccountId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "lab_account_id", request.getLabAccountId().get(), false);
+        }
+        if (request.getVisibility().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "visibility", request.getVisibility().get(), false);
         }
         if (request.getGenerationMethod().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -1290,12 +1635,137 @@ public class AsyncRawLabTestsClient {
         return future;
     }
 
+    /**
+     * Get the tube count for an at-home phlebotomy lab test.
+     * <p>Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+     * account. Other labs may also generate and store a collection-instructions PDF.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<GetLabTestCollectionInstructionsResponse>>
+            getLabTestCollectionInstructions(String labTestId) {
+        return getLabTestCollectionInstructions(
+                labTestId,
+                GetLabTestCollectionInstructionsLabTestsRequest.builder().build());
+    }
+
+    /**
+     * Get the tube count for an at-home phlebotomy lab test.
+     * <p>Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+     * account. Other labs may also generate and store a collection-instructions PDF.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<GetLabTestCollectionInstructionsResponse>>
+            getLabTestCollectionInstructions(String labTestId, RequestOptions requestOptions) {
+        return getLabTestCollectionInstructions(
+                labTestId,
+                GetLabTestCollectionInstructionsLabTestsRequest.builder().build(),
+                requestOptions);
+    }
+
+    /**
+     * Get the tube count for an at-home phlebotomy lab test.
+     * <p>Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+     * account. Other labs may also generate and store a collection-instructions PDF.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<GetLabTestCollectionInstructionsResponse>>
+            getLabTestCollectionInstructions(
+                    String labTestId, GetLabTestCollectionInstructionsLabTestsRequest request) {
+        return getLabTestCollectionInstructions(labTestId, request, null);
+    }
+
+    /**
+     * Get the tube count for an at-home phlebotomy lab test.
+     * <p>Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+     * account. Other labs may also generate and store a collection-instructions PDF.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<GetLabTestCollectionInstructionsResponse>>
+            getLabTestCollectionInstructions(
+                    String labTestId,
+                    GetLabTestCollectionInstructionsLabTestsRequest request,
+                    RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/lab_test")
+                .addPathSegment(labTestId)
+                .addPathSegments("collection_instructions");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<GetLabTestCollectionInstructionsResponse>> future =
+                new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, GetLabTestCollectionInstructionsResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * GET collection instructions for a lab test. Deprecated: use <code>POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url</code>.
+     */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getLabTestCollectionInstructionPdf(String labTestId) {
         return getLabTestCollectionInstructionPdf(
                 labTestId,
                 GetLabTestCollectionInstructionPdfLabTestsRequest.builder().build());
     }
 
+    /**
+     * GET collection instructions for a lab test. Deprecated: use <code>POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url</code>.
+     */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getLabTestCollectionInstructionPdf(
             String labTestId, RequestOptions requestOptions) {
         return getLabTestCollectionInstructionPdf(
@@ -1304,11 +1774,17 @@ public class AsyncRawLabTestsClient {
                 requestOptions);
     }
 
+    /**
+     * GET collection instructions for a lab test. Deprecated: use <code>POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url</code>.
+     */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getLabTestCollectionInstructionPdf(
             String labTestId, GetLabTestCollectionInstructionPdfLabTestsRequest request) {
         return getLabTestCollectionInstructionPdf(labTestId, request, null);
     }
 
+    /**
+     * GET collection instructions for a lab test. Deprecated: use <code>POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url</code>.
+     */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getLabTestCollectionInstructionPdf(
             String labTestId,
             GetLabTestCollectionInstructionPdfLabTestsRequest request,
@@ -1353,6 +1829,202 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Create a short-lived download URL for a lab test's collection instructions PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createLabTestCollectionInstructionUrl(
+            String labTestId) {
+        return createLabTestCollectionInstructionUrl(
+                labTestId,
+                CreateLabTestCollectionInstructionUrlLabTestsRequest.builder().build());
+    }
+
+    /**
+     * Create a short-lived download URL for a lab test's collection instructions PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createLabTestCollectionInstructionUrl(
+            String labTestId, RequestOptions requestOptions) {
+        return createLabTestCollectionInstructionUrl(
+                labTestId,
+                CreateLabTestCollectionInstructionUrlLabTestsRequest.builder().build(),
+                requestOptions);
+    }
+
+    /**
+     * Create a short-lived download URL for a lab test's collection instructions PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createLabTestCollectionInstructionUrl(
+            String labTestId, CreateLabTestCollectionInstructionUrlLabTestsRequest request) {
+        return createLabTestCollectionInstructionUrl(labTestId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for a lab test's collection instructions PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createLabTestCollectionInstructionUrl(
+            String labTestId,
+            CreateLabTestCollectionInstructionUrlLabTestsRequest request,
+            RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/lab_test")
+                .addPathSegment(labTestId)
+                .addPathSegments("create_collection_instruction_url");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<JunctionHttpResponse<LabTestPromotionSource>> getPromotionSource(String labTestId) {
+        return getPromotionSource(
+                labTestId, GetPromotionSourceLabTestsRequest.builder().build());
+    }
+
+    public CompletableFuture<JunctionHttpResponse<LabTestPromotionSource>> getPromotionSource(
+            String labTestId, RequestOptions requestOptions) {
+        return getPromotionSource(
+                labTestId, GetPromotionSourceLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<LabTestPromotionSource>> getPromotionSource(
+            String labTestId, GetPromotionSourceLabTestsRequest request) {
+        return getPromotionSource(labTestId, request, null);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<LabTestPromotionSource>> getPromotionSource(
+            String labTestId, GetPromotionSourceLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/lab_test")
+                .addPathSegment(labTestId)
+                .addPathSegments("promotion_source");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<LabTestPromotionSource>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, LabTestPromotionSource.class),
+                                response));
+                        return;
+                    }
                     try {
                         if (response.code() == 422) {
                             future.completeExceptionally(new UnprocessableEntityError(
@@ -1463,6 +2135,10 @@ public class AsyncRawLabTestsClient {
                     request.getShippingRecipientName().get(),
                     false);
         }
+        if (request.getLabAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "lab_account_id", request.getLabAccountId().get(), false);
+        }
         if (request.getOrderTransactionId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl,
@@ -1496,6 +2172,14 @@ public class AsyncRawLabTestsClient {
         if (request.getOrderIds().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "order_ids", request.getOrderIds().get(), true);
+        }
+        if (request.getLabIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "lab_ids", request.getLabIds().get(), true);
+        }
+        if (request.getLabTestIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "lab_test_ids", request.getLabTestIds().get(), true);
         }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
@@ -1655,11 +2339,18 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     try {
-                        if (response.code() == 422) {
-                            future.completeExceptionally(new UnprocessableEntityError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
-                                    response));
-                            return;
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -1748,11 +2439,24 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     try {
-                        if (response.code() == 422) {
-                            future.completeExceptionally(new UnprocessableEntityError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
-                                    response));
-                            return;
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
+                            case 500:
+                                future.completeExceptionally(new InternalServerError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, PatientPhoneNumberNotFoundResponse.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -1841,11 +2545,24 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     try {
-                        if (response.code() == 422) {
-                            future.completeExceptionally(new UnprocessableEntityError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
-                                    response));
-                            return;
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
+                            case 500:
+                                future.completeExceptionally(new InternalServerError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, PatientPhoneNumberNotFoundResponse.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -1934,11 +2651,24 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     try {
-                        if (response.code() == 422) {
-                            future.completeExceptionally(new UnprocessableEntityError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
-                                    response));
-                            return;
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
+                            case 500:
+                                future.completeExceptionally(new InternalServerError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, PatientPhoneNumberNotFoundResponse.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -1961,6 +2691,29 @@ public class AsyncRawLabTestsClient {
             }
         });
         return future;
+    }
+
+    /**
+     * Cancel a previously booked at-home phlebotomy appointment.
+     */
+    public CompletableFuture<JunctionHttpResponse<ClientFacingAppointment>> cancelPhlebotomyAppointment(
+            String orderId) {
+        return cancelPhlebotomyAppointment(
+                orderId,
+                ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest.builder()
+                        .build());
+    }
+
+    /**
+     * Cancel a previously booked at-home phlebotomy appointment.
+     */
+    public CompletableFuture<JunctionHttpResponse<ClientFacingAppointment>> cancelPhlebotomyAppointment(
+            String orderId, RequestOptions requestOptions) {
+        return cancelPhlebotomyAppointment(
+                orderId,
+                ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest.builder()
+                        .build(),
+                requestOptions);
     }
 
     /**
@@ -2029,11 +2782,24 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     try {
-                        if (response.code() == 422) {
-                            future.completeExceptionally(new UnprocessableEntityError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
-                                    response));
-                            return;
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
+                            case 500:
+                                future.completeExceptionally(new InternalServerError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, PatientPhoneNumberNotFoundResponse.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -2059,7 +2825,8 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * Get the list of reasons for cancelling an at-home phlebotomy appointment.
+     * Get the list of reasons for cancelling an at-home phlebotomy appointment booked with GetLabs.
+     * <p>Use the order's cancellation reasons instead, which are the ones its appointment accepts.</p>
      */
     public CompletableFuture<JunctionHttpResponse<List<ClientFacingAppointmentCancellationReason>>>
             getPhlebotomyAppointmentCancellationReason() {
@@ -2067,7 +2834,8 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * Get the list of reasons for cancelling an at-home phlebotomy appointment.
+     * Get the list of reasons for cancelling an at-home phlebotomy appointment booked with GetLabs.
+     * <p>Use the order's cancellation reasons instead, which are the ones its appointment accepts.</p>
      */
     public CompletableFuture<JunctionHttpResponse<List<ClientFacingAppointmentCancellationReason>>>
             getPhlebotomyAppointmentCancellationReason(RequestOptions requestOptions) {
@@ -2112,6 +2880,132 @@ public class AsyncRawLabTestsClient {
                                         new TypeReference<List<ClientFacingAppointmentCancellationReason>>() {}),
                                 response));
                         return;
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+     */
+    public CompletableFuture<JunctionHttpResponse<List<ClientFacingPhlebotomyAppointmentCancellationReason>>>
+            getPhlebotomyCancellationReasons(String orderId) {
+        return getPhlebotomyCancellationReasons(
+                orderId,
+                GetPhlebotomyCancellationReasonsLabTestsRequest.builder().build());
+    }
+
+    /**
+     * Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+     */
+    public CompletableFuture<JunctionHttpResponse<List<ClientFacingPhlebotomyAppointmentCancellationReason>>>
+            getPhlebotomyCancellationReasons(String orderId, RequestOptions requestOptions) {
+        return getPhlebotomyCancellationReasons(
+                orderId,
+                GetPhlebotomyCancellationReasonsLabTestsRequest.builder().build(),
+                requestOptions);
+    }
+
+    /**
+     * Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+     */
+    public CompletableFuture<JunctionHttpResponse<List<ClientFacingPhlebotomyAppointmentCancellationReason>>>
+            getPhlebotomyCancellationReasons(String orderId, GetPhlebotomyCancellationReasonsLabTestsRequest request) {
+        return getPhlebotomyCancellationReasons(orderId, request, null);
+    }
+
+    /**
+     * Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+     */
+    public CompletableFuture<JunctionHttpResponse<List<ClientFacingPhlebotomyAppointmentCancellationReason>>>
+            getPhlebotomyCancellationReasons(
+                    String orderId,
+                    GetPhlebotomyCancellationReasonsLabTestsRequest request,
+                    RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order")
+                .addPathSegment(orderId)
+                .addPathSegments("phlebotomy/appointment")
+                .addPathSegments("cancellation_reason");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<List<ClientFacingPhlebotomyAppointmentCancellationReason>>> future =
+                new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString,
+                                        new TypeReference<
+                                                List<ClientFacingPhlebotomyAppointmentCancellationReason>>() {}),
+                                response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
+                            case 500:
+                                future.completeExceptionally(new InternalServerError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, PatientPhoneNumberNotFoundResponse.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
                     }
                     Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
                     future.completeExceptionally(new ApiError(
@@ -2206,11 +3100,19 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     try {
-                        if (response.code() == 422) {
-                            future.completeExceptionally(new UnprocessableEntityError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
-                                    response));
-                            return;
+                        switch (response.code()) {
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
+                            case 500:
+                                future.completeExceptionally(new InternalServerError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, PatientPhoneNumberNotFoundResponse.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -2525,14 +3427,14 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * This endpoint returns the lab results for the order.
+     * This endpoint returns the lab results for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_result_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getResultPdf(String orderId) {
         return getResultPdf(orderId, GetResultPdfLabTestsRequest.builder().build());
     }
 
     /**
-     * This endpoint returns the lab results for the order.
+     * This endpoint returns the lab results for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_result_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getResultPdf(
             String orderId, RequestOptions requestOptions) {
@@ -2540,7 +3442,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * This endpoint returns the lab results for the order.
+     * This endpoint returns the lab results for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_result_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getResultPdf(
             String orderId, GetResultPdfLabTestsRequest request) {
@@ -2548,7 +3450,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * This endpoint returns the lab results for the order.
+     * This endpoint returns the lab results for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_result_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getResultPdf(
             String orderId, GetResultPdfLabTestsRequest request, RequestOptions requestOptions) {
@@ -2593,6 +3495,105 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Create a short-lived download URL for the order's result PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createResultUrl(String orderId) {
+        return createResultUrl(orderId, CreateResultUrlLabTestsRequest.builder().build());
+    }
+
+    /**
+     * Create a short-lived download URL for the order's result PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createResultUrl(
+            String orderId, RequestOptions requestOptions) {
+        return createResultUrl(orderId, CreateResultUrlLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Create a short-lived download URL for the order's result PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createResultUrl(
+            String orderId, CreateResultUrlLabTestsRequest request) {
+        return createResultUrl(orderId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for the order's result PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createResultUrl(
+            String orderId, CreateResultUrlLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order")
+                .addPathSegment(orderId)
+                .addPathSegments("create_result_url");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class),
+                                response));
+                        return;
+                    }
                     try {
                         if (response.code() == 422) {
                             future.completeExceptionally(new UnprocessableEntityError(
@@ -2829,7 +3830,129 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * This endpoint returns the printed labels for the order.
+     * Return the current released Labcorp clinical report, including preliminary reports.
+     * <p>The saved report preserves the lab's specimen, test, observation, and note
+     * structure. Lab times retain their source precision and have no inferred timezone.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<GetOrderClinicalReportResponse>> getClinicalReport(String orderId) {
+        return getClinicalReport(
+                orderId, GetClinicalReportLabTestsRequest.builder().build());
+    }
+
+    /**
+     * Return the current released Labcorp clinical report, including preliminary reports.
+     * <p>The saved report preserves the lab's specimen, test, observation, and note
+     * structure. Lab times retain their source precision and have no inferred timezone.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<GetOrderClinicalReportResponse>> getClinicalReport(
+            String orderId, RequestOptions requestOptions) {
+        return getClinicalReport(
+                orderId, GetClinicalReportLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Return the current released Labcorp clinical report, including preliminary reports.
+     * <p>The saved report preserves the lab's specimen, test, observation, and note
+     * structure. Lab times retain their source precision and have no inferred timezone.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<GetOrderClinicalReportResponse>> getClinicalReport(
+            String orderId, GetClinicalReportLabTestsRequest request) {
+        return getClinicalReport(orderId, request, null);
+    }
+
+    /**
+     * Return the current released Labcorp clinical report, including preliminary reports.
+     * <p>The saved report preserves the lab's specimen, test, observation, and note
+     * structure. Lab times retain their source precision and have no inferred timezone.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<GetOrderClinicalReportResponse>> getClinicalReport(
+            String orderId, GetClinicalReportLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order")
+                .addPathSegment(orderId)
+                .addPathSegments("clinical_report");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<GetOrderClinicalReportResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, GetOrderClinicalReportResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * This endpoint returns the printed labels for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_labels_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getLabelsPdf(
             String orderId, GetLabelsPdfLabTestsRequest request) {
@@ -2837,7 +3960,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * This endpoint returns the printed labels for the order.
+     * This endpoint returns the printed labels for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_labels_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getLabelsPdf(
             String orderId, GetLabelsPdfLabTestsRequest request, RequestOptions requestOptions) {
@@ -2917,6 +4040,95 @@ public class AsyncRawLabTestsClient {
         return future;
     }
 
+    /**
+     * Create a short-lived download URL for the order's printed labels PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderLabelsUrl(
+            String orderId, CreateOrderLabelsUrlLabTestsRequest request) {
+        return createOrderLabelsUrl(orderId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for the order's printed labels PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderLabelsUrl(
+            String orderId, CreateOrderLabelsUrlLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order")
+                .addPathSegment(orderId)
+                .addPathSegments("create_labels_url");
+        if (request.getNumberOfLabels().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "number_of_labels", request.getNumberOfLabels().get(), false);
+        }
+        QueryStringMapper.addQueryParameter(httpUrl, "collection_date", request.getCollectionDate(), false);
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
     public CompletableFuture<JunctionHttpResponse<AppointmentAvailabilitySlots>> getPscAppointmentAvailability(
             GetPscAppointmentAvailabilityLabTestsRequest request) {
         return getPscAppointmentAvailability(request, null);
@@ -2943,6 +4155,10 @@ public class AsyncRawLabTestsClient {
         if (request.getAllowStale().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "allow_stale", request.getAllowStale().get(), false);
+        }
+        if (request.getOrderId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "order_id", request.getOrderId().get(), false);
         }
         if (request.getSiteCodes().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -2987,10 +4203,14 @@ public class AsyncRawLabTestsClient {
                     }
                     try {
                         switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
                             case 404:
                                 future.completeExceptionally(new NotFoundError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, NotFoundErrorBody.class),
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
                             case 422:
@@ -3579,7 +4799,122 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET collection instructions for an order
+     * List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+     */
+    public CompletableFuture<JunctionHttpResponse<GetOrderCommunicationsResponse>> getOrderCommunications(
+            String orderId) {
+        return getOrderCommunications(
+                orderId, GetOrderCommunicationsLabTestsRequest.builder().build());
+    }
+
+    /**
+     * List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+     */
+    public CompletableFuture<JunctionHttpResponse<GetOrderCommunicationsResponse>> getOrderCommunications(
+            String orderId, RequestOptions requestOptions) {
+        return getOrderCommunications(
+                orderId, GetOrderCommunicationsLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+     */
+    public CompletableFuture<JunctionHttpResponse<GetOrderCommunicationsResponse>> getOrderCommunications(
+            String orderId, GetOrderCommunicationsLabTestsRequest request) {
+        return getOrderCommunications(orderId, request, null);
+    }
+
+    /**
+     * List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+     */
+    public CompletableFuture<JunctionHttpResponse<GetOrderCommunicationsResponse>> getOrderCommunications(
+            String orderId, GetOrderCommunicationsLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order")
+                .addPathSegment(orderId)
+                .addPathSegments("communication");
+        if (request.getChannel().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "channel", request.getChannel().get(), false);
+        }
+        if (request.getLimit().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "limit", request.getLimit().get(), false);
+        }
+        if (request.getNextCursor().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "next_cursor", request.getNextCursor().get(), false);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<GetOrderCommunicationsResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, GetOrderCommunicationsResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * GET collection instructions for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_collection_instruction_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderCollectionInstructionPdf(String orderId) {
         return getOrderCollectionInstructionPdf(
@@ -3588,7 +4923,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET collection instructions for an order
+     * GET collection instructions for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_collection_instruction_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderCollectionInstructionPdf(
             String orderId, RequestOptions requestOptions) {
@@ -3599,7 +4934,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET collection instructions for an order
+     * GET collection instructions for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_collection_instruction_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderCollectionInstructionPdf(
             String orderId, GetOrderCollectionInstructionPdfLabTestsRequest request) {
@@ -3607,7 +4942,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET collection instructions for an order
+     * GET collection instructions for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_collection_instruction_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderCollectionInstructionPdf(
             String orderId, GetOrderCollectionInstructionPdfLabTestsRequest request, RequestOptions requestOptions) {
@@ -3682,7 +5017,112 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET requisition pdf for an order
+     * Create a short-lived download URL for an order's collection instructions PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderCollectionInstructionUrl(
+            String orderId) {
+        return createOrderCollectionInstructionUrl(
+                orderId,
+                CreateOrderCollectionInstructionUrlLabTestsRequest.builder().build());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's collection instructions PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderCollectionInstructionUrl(
+            String orderId, RequestOptions requestOptions) {
+        return createOrderCollectionInstructionUrl(
+                orderId,
+                CreateOrderCollectionInstructionUrlLabTestsRequest.builder().build(),
+                requestOptions);
+    }
+
+    /**
+     * Create a short-lived download URL for an order's collection instructions PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderCollectionInstructionUrl(
+            String orderId, CreateOrderCollectionInstructionUrlLabTestsRequest request) {
+        return createOrderCollectionInstructionUrl(orderId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for an order's collection instructions PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderCollectionInstructionUrl(
+            String orderId, CreateOrderCollectionInstructionUrlLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order")
+                .addPathSegment(orderId)
+                .addPathSegments("create_collection_instruction_url");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * GET requisition pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_requisition_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderRequistionPdf(String orderId) {
         return getOrderRequistionPdf(
@@ -3690,7 +5130,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET requisition pdf for an order
+     * GET requisition pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_requisition_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderRequistionPdf(
             String orderId, RequestOptions requestOptions) {
@@ -3699,7 +5139,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET requisition pdf for an order
+     * GET requisition pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_requisition_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderRequistionPdf(
             String orderId, GetOrderRequistionPdfLabTestsRequest request) {
@@ -3707,7 +5147,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET requisition pdf for an order
+     * GET requisition pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_requisition_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderRequistionPdf(
             String orderId, GetOrderRequistionPdfLabTestsRequest request, RequestOptions requestOptions) {
@@ -3783,14 +5223,115 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET ABN pdf for an order
+     * Create a short-lived download URL for an order's requisition PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderRequisitionUrl(String orderId) {
+        return createOrderRequisitionUrl(
+                orderId, CreateOrderRequisitionUrlLabTestsRequest.builder().build());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's requisition PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderRequisitionUrl(
+            String orderId, RequestOptions requestOptions) {
+        return createOrderRequisitionUrl(
+                orderId, CreateOrderRequisitionUrlLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Create a short-lived download URL for an order's requisition PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderRequisitionUrl(
+            String orderId, CreateOrderRequisitionUrlLabTestsRequest request) {
+        return createOrderRequisitionUrl(orderId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for an order's requisition PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderRequisitionUrl(
+            String orderId, CreateOrderRequisitionUrlLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order")
+                .addPathSegment(orderId)
+                .addPathSegments("create_requisition_url");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * GET ABN pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_abn_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderAbnPdf(String orderId) {
         return getOrderAbnPdf(orderId, GetOrderAbnPdfLabTestsRequest.builder().build());
     }
 
     /**
-     * GET ABN pdf for an order
+     * GET ABN pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_abn_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderAbnPdf(
             String orderId, RequestOptions requestOptions) {
@@ -3798,7 +5339,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET ABN pdf for an order
+     * GET ABN pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_abn_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderAbnPdf(
             String orderId, GetOrderAbnPdfLabTestsRequest request) {
@@ -3806,7 +5347,7 @@ public class AsyncRawLabTestsClient {
     }
 
     /**
-     * GET ABN pdf for an order
+     * GET ABN pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_abn_url</code>.
      */
     public CompletableFuture<JunctionHttpResponse<InputStream>> getOrderAbnPdf(
             String orderId, GetOrderAbnPdfLabTestsRequest request, RequestOptions requestOptions) {
@@ -3850,6 +5391,107 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Create a short-lived download URL for an order's ABN PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderAbnUrl(String orderId) {
+        return createOrderAbnUrl(
+                orderId, CreateOrderAbnUrlLabTestsRequest.builder().build());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's ABN PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderAbnUrl(
+            String orderId, RequestOptions requestOptions) {
+        return createOrderAbnUrl(
+                orderId, CreateOrderAbnUrlLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Create a short-lived download URL for an order's ABN PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderAbnUrl(
+            String orderId, CreateOrderAbnUrlLabTestsRequest request) {
+        return createOrderAbnUrl(orderId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for an order's ABN PDF.
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createOrderAbnUrl(
+            String orderId, CreateOrderAbnUrlLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/order")
+                .addPathSegment(orderId)
+                .addPathSegments("create_abn_url");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class),
+                                response));
+                        return;
+                    }
                     try {
                         if (response.code() == 422) {
                             future.completeExceptionally(new UnprocessableEntityError(
@@ -4488,11 +6130,23 @@ public class AsyncRawLabTestsClient {
                         return;
                     }
                     try {
-                        if (response.code() == 422) {
-                            future.completeExceptionally(new UnprocessableEntityError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
-                                    response));
-                            return;
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
+                            case 503:
+                                future.completeExceptionally(new ServiceUnavailableError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -4593,6 +6247,104 @@ public class AsyncRawLabTestsClient {
                     if (response.isSuccessful()) {
                         future.complete(new JunctionHttpResponse<>(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PostOrderResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ListUnmatchedResultPhysiciansResponse>>
+            listUnmatchedResultPhysicians() {
+        return listUnmatchedResultPhysicians(
+                ListUnmatchedResultPhysiciansLabTestsRequest.builder().build());
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ListUnmatchedResultPhysiciansResponse>> listUnmatchedResultPhysicians(
+            RequestOptions requestOptions) {
+        return listUnmatchedResultPhysicians(
+                ListUnmatchedResultPhysiciansLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ListUnmatchedResultPhysiciansResponse>> listUnmatchedResultPhysicians(
+            ListUnmatchedResultPhysiciansLabTestsRequest request) {
+        return listUnmatchedResultPhysicians(request, null);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ListUnmatchedResultPhysiciansResponse>> listUnmatchedResultPhysicians(
+            ListUnmatchedResultPhysiciansLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/unmatched_result_physician");
+        if (request.getLimit().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "limit", request.getLimit().get(), false);
+        }
+        if (request.getNextCursor().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "next_cursor", request.getNextCursor().get(), false);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<ListUnmatchedResultPhysiciansResponse>> future =
+                new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, ListUnmatchedResultPhysiciansResponse.class),
                                 response));
                         return;
                     }
@@ -4923,6 +6675,18 @@ public class AsyncRawLabTestsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "search_input", request.getSearchInput().get(), false);
         }
+        if (request.getCriticalOnly().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "critical_only", request.getCriticalOnly().get(), false);
+        }
+        if (request.getPhysicianNpi().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "physician_npi", request.getPhysicianNpi().get(), false);
+        }
+        if (request.getLabAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "lab_account_id", request.getLabAccountId().get(), false);
+        }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                 httpUrl.addQueryParameter(_key, _value);
@@ -4990,23 +6754,23 @@ public class AsyncRawLabTestsClient {
         return future;
     }
 
-    public CompletableFuture<JunctionHttpResponse<GetUnmatchedResultResponse>> getUnmatchedResult(String rawResultId) {
+    public CompletableFuture<JunctionHttpResponse<UnmatchedResult>> getUnmatchedResult(String rawResultId) {
         return getUnmatchedResult(
                 rawResultId, GetUnmatchedResultLabTestsRequest.builder().build());
     }
 
-    public CompletableFuture<JunctionHttpResponse<GetUnmatchedResultResponse>> getUnmatchedResult(
+    public CompletableFuture<JunctionHttpResponse<UnmatchedResult>> getUnmatchedResult(
             String rawResultId, RequestOptions requestOptions) {
         return getUnmatchedResult(
                 rawResultId, GetUnmatchedResultLabTestsRequest.builder().build(), requestOptions);
     }
 
-    public CompletableFuture<JunctionHttpResponse<GetUnmatchedResultResponse>> getUnmatchedResult(
+    public CompletableFuture<JunctionHttpResponse<UnmatchedResult>> getUnmatchedResult(
             String rawResultId, GetUnmatchedResultLabTestsRequest request) {
         return getUnmatchedResult(rawResultId, request, null);
     }
 
-    public CompletableFuture<JunctionHttpResponse<GetUnmatchedResultResponse>> getUnmatchedResult(
+    public CompletableFuture<JunctionHttpResponse<UnmatchedResult>> getUnmatchedResult(
             String rawResultId, GetUnmatchedResultLabTestsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
                 .newBuilder()
@@ -5036,7 +6800,7 @@ public class AsyncRawLabTestsClient {
                                     requestOptions.getMaxRetries().get()))
                     .build();
         }
-        CompletableFuture<JunctionHttpResponse<GetUnmatchedResultResponse>> future = new CompletableFuture<>();
+        CompletableFuture<JunctionHttpResponse<UnmatchedResult>> future = new CompletableFuture<>();
         client.newCall(okhttpRequest).enqueue(new Callback() {
             @Override
             public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
@@ -5044,8 +6808,7 @@ public class AsyncRawLabTestsClient {
                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                     if (response.isSuccessful()) {
                         future.complete(new JunctionHttpResponse<>(
-                                ObjectMappers.JSON_MAPPER.readValue(
-                                        responseBodyString, GetUnmatchedResultResponse.class),
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, UnmatchedResult.class),
                                 response));
                         return;
                     }
@@ -5188,6 +6951,202 @@ public class AsyncRawLabTestsClient {
                 .addPathSegments("v3/unmatched_result")
                 .addPathSegment(rawResultId)
                 .addPathSegments("resolve");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<UnmatchedResult>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, UnmatchedResult.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ListUnmatchedResultUpdatesResponse>> listUnmatchedResultUpdates(
+            String rawResultId) {
+        return listUnmatchedResultUpdates(
+                rawResultId, ListUnmatchedResultUpdatesLabTestsRequest.builder().build());
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ListUnmatchedResultUpdatesResponse>> listUnmatchedResultUpdates(
+            String rawResultId, RequestOptions requestOptions) {
+        return listUnmatchedResultUpdates(
+                rawResultId, ListUnmatchedResultUpdatesLabTestsRequest.builder().build(), requestOptions);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ListUnmatchedResultUpdatesResponse>> listUnmatchedResultUpdates(
+            String rawResultId, ListUnmatchedResultUpdatesLabTestsRequest request) {
+        return listUnmatchedResultUpdates(rawResultId, request, null);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<ListUnmatchedResultUpdatesResponse>> listUnmatchedResultUpdates(
+            String rawResultId, ListUnmatchedResultUpdatesLabTestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/unmatched_result")
+                .addPathSegment(rawResultId)
+                .addPathSegments("update");
+        if (request.getLimit().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "limit", request.getLimit().get(), false);
+        }
+        if (request.getNextCursor().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "next_cursor", request.getNextCursor().get(), false);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<ListUnmatchedResultUpdatesResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, ListUnmatchedResultUpdatesResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    public CompletableFuture<JunctionHttpResponse<UnmatchedResult>> createUnmatchedResultUpdate(String rawResultId) {
+        return createUnmatchedResultUpdate(
+                rawResultId, CreateUnmatchedResultUpdateBody.builder().build());
+    }
+
+    public CompletableFuture<JunctionHttpResponse<UnmatchedResult>> createUnmatchedResultUpdate(
+            String rawResultId, RequestOptions requestOptions) {
+        return createUnmatchedResultUpdate(
+                rawResultId, CreateUnmatchedResultUpdateBody.builder().build(), requestOptions);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<UnmatchedResult>> createUnmatchedResultUpdate(
+            String rawResultId, CreateUnmatchedResultUpdateBody request) {
+        return createUnmatchedResultUpdate(rawResultId, request, null);
+    }
+
+    public CompletableFuture<JunctionHttpResponse<UnmatchedResult>> createUnmatchedResultUpdate(
+            String rawResultId, CreateUnmatchedResultUpdateBody request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v3/unmatched_result")
+                .addPathSegment(rawResultId)
+                .addPathSegments("update");
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                 httpUrl.addQueryParameter(_key, _value);

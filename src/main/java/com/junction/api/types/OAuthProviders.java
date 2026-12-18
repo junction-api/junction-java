@@ -13,6 +13,8 @@ public final class OAuthProviders {
 
     public static final OAuthProviders WHOOP_V_2 = new OAuthProviders(Value.WHOOP_V_2, "whoop_v2");
 
+    public static final OAuthProviders MAP_MY_FITNESS = new OAuthProviders(Value.MAP_MY_FITNESS, "map_my_fitness");
+
     public static final OAuthProviders CRONOMETER = new OAuthProviders(Value.CRONOMETER, "cronometer");
 
     public static final OAuthProviders POLAR = new OAuthProviders(Value.POLAR, "polar");
@@ -80,6 +82,8 @@ public final class OAuthProviders {
                 return visitor.visitStrava();
             case WHOOP_V_2:
                 return visitor.visitWhoopV2();
+            case MAP_MY_FITNESS:
+                return visitor.visitMapMyFitness();
             case CRONOMETER:
                 return visitor.visitCronometer();
             case POLAR:
@@ -123,6 +127,8 @@ public final class OAuthProviders {
                 return STRAVA;
             case "whoop_v2":
                 return WHOOP_V_2;
+            case "map_my_fitness":
+                return MAP_MY_FITNESS;
             case "cronometer":
                 return CRONOMETER;
             case "polar":
@@ -187,6 +193,8 @@ public final class OAuthProviders {
 
         ULTRAHUMAN,
 
+        MAP_MY_FITNESS,
+
         RUNKEEPER,
 
         GOOGLE_HEALTH,
@@ -224,6 +232,8 @@ public final class OAuthProviders {
         T visitMyFitnessPalV2();
 
         T visitUltrahuman();
+
+        T visitMapMyFitness();
 
         T visitRunkeeper();
 

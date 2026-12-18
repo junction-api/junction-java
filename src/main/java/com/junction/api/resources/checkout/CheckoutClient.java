@@ -8,11 +8,13 @@ import com.junction.api.core.RequestOptions;
 import com.junction.api.resources.checkout.requests.ConfirmCheckoutSessionCheckoutRequest;
 import com.junction.api.resources.checkout.requests.CreateCheckoutQuoteBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutSessionBody;
+import com.junction.api.resources.checkout.requests.CreateCheckoutSessionReceiptUrlCheckoutRequest;
 import com.junction.api.resources.checkout.requests.GetCheckoutSessionCheckoutRequest;
 import com.junction.api.resources.checkout.requests.GetQuoteCheckoutRequest;
 import com.junction.api.resources.checkout.requests.RefineCheckoutQuoteBody;
 import com.junction.api.types.CheckoutQuote;
 import com.junction.api.types.CheckoutSession;
+import com.junction.api.types.CreateFileUrlResponse;
 
 public class CheckoutClient {
     protected final ClientOptions clientOptions;
@@ -95,6 +97,53 @@ public class CheckoutClient {
             String checkoutSessionId, GetCheckoutSessionCheckoutRequest request, RequestOptions requestOptions) {
         return this.rawClient
                 .getCheckoutSession(checkoutSessionId, request, requestOptions)
+                .body();
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.</p>
+     */
+    public CreateFileUrlResponse createCheckoutSessionReceiptUrl(String checkoutSessionId) {
+        return this.rawClient.createCheckoutSessionReceiptUrl(checkoutSessionId).body();
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.</p>
+     */
+    public CreateFileUrlResponse createCheckoutSessionReceiptUrl(
+            String checkoutSessionId, RequestOptions requestOptions) {
+        return this.rawClient
+                .createCheckoutSessionReceiptUrl(checkoutSessionId, requestOptions)
+                .body();
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.</p>
+     */
+    public CreateFileUrlResponse createCheckoutSessionReceiptUrl(
+            String checkoutSessionId, CreateCheckoutSessionReceiptUrlCheckoutRequest request) {
+        return this.rawClient
+                .createCheckoutSessionReceiptUrl(checkoutSessionId, request)
+                .body();
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.</p>
+     */
+    public CreateFileUrlResponse createCheckoutSessionReceiptUrl(
+            String checkoutSessionId,
+            CreateCheckoutSessionReceiptUrlCheckoutRequest request,
+            RequestOptions requestOptions) {
+        return this.rawClient
+                .createCheckoutSessionReceiptUrl(checkoutSessionId, request, requestOptions)
                 .body();
     }
 

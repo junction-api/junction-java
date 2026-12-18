@@ -7,6 +7,10 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class ProviderConnectionErrorErrorType {
+    public static final ProviderConnectionErrorErrorType PROVIDER_SUBSCRIPTION_REQUIRED =
+            new ProviderConnectionErrorErrorType(
+                    Value.PROVIDER_SUBSCRIPTION_REQUIRED, "provider_subscription_required");
+
     public static final ProviderConnectionErrorErrorType USER_NOT_FOUND =
             new ProviderConnectionErrorErrorType(Value.USER_NOT_FOUND, "user_not_found");
 
@@ -64,6 +68,8 @@ public final class ProviderConnectionErrorErrorType {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case PROVIDER_SUBSCRIPTION_REQUIRED:
+                return visitor.visitProviderSubscriptionRequired();
             case USER_NOT_FOUND:
                 return visitor.visitUserNotFound();
             case PROVIDER_CREDENTIAL_ERROR:
@@ -89,6 +95,8 @@ public final class ProviderConnectionErrorErrorType {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ProviderConnectionErrorErrorType valueOf(String value) {
         switch (value) {
+            case "provider_subscription_required":
+                return PROVIDER_SUBSCRIPTION_REQUIRED;
             case "user_not_found":
                 return USER_NOT_FOUND;
             case "provider_credential_error":
@@ -125,6 +133,8 @@ public final class ProviderConnectionErrorErrorType {
 
         PROVIDER_PASSWORD_EXPIRED,
 
+        PROVIDER_SUBSCRIPTION_REQUIRED,
+
         UNKNOWN,
 
         _UNKNOWN
@@ -144,6 +154,8 @@ public final class ProviderConnectionErrorErrorType {
         T visitProviderCredentialError();
 
         T visitProviderPasswordExpired();
+
+        T visitProviderSubscriptionRequired();
 
         T visitUnknown();
 

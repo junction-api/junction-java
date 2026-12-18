@@ -60,7 +60,7 @@ public final class ClientFacingCriticalResult {
     }
 
     /**
-     * @return The Vital Order ID
+     * @return The Junction Order ID
      */
     @JsonProperty("order_id")
     public String getOrderId() {
@@ -166,7 +166,7 @@ public final class ClientFacingCriticalResult {
 
     public interface OrderIdStage {
         /**
-         * <p>The Vital Order ID</p>
+         * <p>The Junction Order ID</p>
          */
         SampleIdStage orderId(@NotNull String orderId);
 
@@ -273,7 +273,7 @@ public final class ClientFacingCriticalResult {
         }
 
         /**
-         * <p>The Vital Order ID</p>
+         * <p>The Junction Order ID</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

@@ -4,21 +4,20 @@
 package com.junction.api.errors;
 
 import com.junction.api.core.ApiError;
-import com.junction.api.types.NotFoundErrorBody;
 import okhttp3.Response;
 
 public final class NotFoundError extends ApiError {
     /**
      * The body of the response that triggered the exception.
      */
-    private final NotFoundErrorBody body;
+    private final Object body;
 
-    public NotFoundError(NotFoundErrorBody body) {
+    public NotFoundError(Object body) {
         super("NotFoundError", 404, body);
         this.body = body;
     }
 
-    public NotFoundError(NotFoundErrorBody body, Response rawResponse) {
+    public NotFoundError(Object body, Response rawResponse) {
         super("NotFoundError", 404, body, rawResponse);
         this.body = body;
     }
@@ -27,7 +26,7 @@ public final class NotFoundError extends ApiError {
      * @return the body
      */
     @java.lang.Override
-    public NotFoundErrorBody body() {
+    public Object body() {
         return this.body;
     }
 }

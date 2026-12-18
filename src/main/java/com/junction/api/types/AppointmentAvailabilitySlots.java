@@ -29,12 +29,18 @@ public final class AppointmentAvailabilitySlots {
 
     private final Optional<String> timezone;
 
+    private final Optional<LngLat> location;
+
     private final Map<String, Object> additionalProperties;
 
     private AppointmentAvailabilitySlots(
-            List<DaySlots> slots, Optional<String> timezone, Map<String, Object> additionalProperties) {
+            List<DaySlots> slots,
+            Optional<String> timezone,
+            Optional<LngLat> location,
+            Map<String, Object> additionalProperties) {
         this.slots = slots;
         this.timezone = timezone;
+        this.location = location;
         this.additionalProperties = additionalProperties;
     }
 
@@ -51,10 +57,24 @@ public final class AppointmentAvailabilitySlots {
         return timezone;
     }
 
+    @JsonIgnore
+    public Optional<LngLat> getLocation() {
+        if (location == null) {
+            return Optional.empty();
+        }
+        return location;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("timezone")
     private Optional<String> _getTimezone() {
         return timezone;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("location")
+    private Optional<LngLat> _getLocation() {
+        return location;
     }
 
     @java.lang.Override
@@ -69,12 +89,12 @@ public final class AppointmentAvailabilitySlots {
     }
 
     private boolean equalTo(AppointmentAvailabilitySlots other) {
-        return slots.equals(other.slots) && timezone.equals(other.timezone);
+        return slots.equals(other.slots) && timezone.equals(other.timezone) && location.equals(other.location);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.slots, this.timezone);
+        return Objects.hash(this.slots, this.timezone, this.location);
     }
 
     @java.lang.Override
@@ -92,6 +112,8 @@ public final class AppointmentAvailabilitySlots {
 
         private Optional<String> timezone = Optional.empty();
 
+        private Optional<LngLat> location = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -100,6 +122,7 @@ public final class AppointmentAvailabilitySlots {
         public Builder from(AppointmentAvailabilitySlots other) {
             slots(other.getSlots());
             timezone(other.getTimezone());
+            location(other.getLocation());
             return this;
         }
 
@@ -146,8 +169,30 @@ public final class AppointmentAvailabilitySlots {
             return this;
         }
 
+        @JsonSetter(value = "location", nulls = Nulls.SKIP)
+        public Builder location(Optional<LngLat> location) {
+            this.location = location;
+            return this;
+        }
+
+        public Builder location(LngLat location) {
+            this.location = Optional.ofNullable(location);
+            return this;
+        }
+
+        public Builder location(Nullable<LngLat> location) {
+            if (location.isNull()) {
+                this.location = null;
+            } else if (location.isEmpty()) {
+                this.location = Optional.empty();
+            } else {
+                this.location = Optional.of(location.get());
+            }
+            return this;
+        }
+
         public AppointmentAvailabilitySlots build() {
-            return new AppointmentAvailabilitySlots(slots, timezone, additionalProperties);
+            return new AppointmentAvailabilitySlots(slots, timezone, location, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

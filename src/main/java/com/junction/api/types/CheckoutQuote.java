@@ -47,6 +47,8 @@ public final class CheckoutQuote {
 
     private final List<CheckoutQuoteLineItem> lineItems;
 
+    private final Optional<PayoutTier> payoutTier;
+
     private final Map<String, Object> additionalProperties;
 
     private CheckoutQuote(
@@ -60,6 +62,7 @@ public final class CheckoutQuote {
             OrderSetRequest orderSet,
             List<WalkInCollectionNetworkSlug> walkInCollectionNetworks,
             List<CheckoutQuoteLineItem> lineItems,
+            Optional<PayoutTier> payoutTier,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.parentId = parentId;
@@ -71,6 +74,7 @@ public final class CheckoutQuote {
         this.orderSet = orderSet;
         this.walkInCollectionNetworks = walkInCollectionNetworks;
         this.lineItems = lineItems;
+        this.payoutTier = payoutTier;
         this.additionalProperties = additionalProperties;
     }
 
@@ -130,10 +134,27 @@ public final class CheckoutQuote {
         return lineItems;
     }
 
+    /**
+     * @return ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<PayoutTier> getPayoutTier() {
+        if (payoutTier == null) {
+            return Optional.empty();
+        }
+        return payoutTier;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("parent_id")
     private Optional<String> _getParentId() {
         return parentId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payout_tier")
+    private Optional<PayoutTier> _getPayoutTier() {
+        return payoutTier;
     }
 
     @java.lang.Override
@@ -157,7 +178,8 @@ public final class CheckoutQuote {
                 && usState.equals(other.usState)
                 && orderSet.equals(other.orderSet)
                 && walkInCollectionNetworks.equals(other.walkInCollectionNetworks)
-                && lineItems.equals(other.lineItems);
+                && lineItems.equals(other.lineItems)
+                && payoutTier.equals(other.payoutTier);
     }
 
     @java.lang.Override
@@ -172,7 +194,8 @@ public final class CheckoutQuote {
                 this.usState,
                 this.orderSet,
                 this.walkInCollectionNetworks,
-                this.lineItems);
+                this.lineItems,
+                this.payoutTier);
     }
 
     @java.lang.Override
@@ -241,6 +264,15 @@ public final class CheckoutQuote {
         _FinalStage addLineItems(CheckoutQuoteLineItem lineItems);
 
         _FinalStage addAllLineItems(List<CheckoutQuoteLineItem> lineItems);
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage payoutTier(Optional<PayoutTier> payoutTier);
+
+        _FinalStage payoutTier(PayoutTier payoutTier);
+
+        _FinalStage payoutTier(Nullable<PayoutTier> payoutTier);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -267,6 +299,8 @@ public final class CheckoutQuote {
 
         private OrderSetRequest orderSet;
 
+        private Optional<PayoutTier> payoutTier = Optional.empty();
+
         private List<CheckoutQuoteLineItem> lineItems = new ArrayList<>();
 
         private List<WalkInCollectionNetworkSlug> walkInCollectionNetworks = new ArrayList<>();
@@ -290,6 +324,7 @@ public final class CheckoutQuote {
             orderSet(other.getOrderSet());
             walkInCollectionNetworks(other.getWalkInCollectionNetworks());
             lineItems(other.getLineItems());
+            payoutTier(other.getPayoutTier());
             return this;
         }
 
@@ -343,6 +378,42 @@ public final class CheckoutQuote {
         @JsonSetter("order_set")
         public _FinalStage orderSet(@NotNull OrderSetRequest orderSet) {
             this.orderSet = Objects.requireNonNull(orderSet, "orderSet must not be null");
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payoutTier(Nullable<PayoutTier> payoutTier) {
+            if (payoutTier.isNull()) {
+                this.payoutTier = null;
+            } else if (payoutTier.isEmpty()) {
+                this.payoutTier = Optional.empty();
+            } else {
+                this.payoutTier = Optional.of(payoutTier.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payoutTier(PayoutTier payoutTier) {
+            this.payoutTier = Optional.ofNullable(payoutTier);
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payout_tier", nulls = Nulls.SKIP)
+        public _FinalStage payoutTier(Optional<PayoutTier> payoutTier) {
+            this.payoutTier = payoutTier;
             return this;
         }
 
@@ -432,6 +503,7 @@ public final class CheckoutQuote {
                     orderSet,
                     walkInCollectionNetworks,
                     lineItems,
+                    payoutTier,
                     additionalProperties);
         }
 

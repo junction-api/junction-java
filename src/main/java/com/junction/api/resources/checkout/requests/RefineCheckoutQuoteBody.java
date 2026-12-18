@@ -15,7 +15,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.junction.api.core.Nullable;
 import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
+import com.junction.api.types.WalkInCollectionNetworkSlug;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,10 +27,16 @@ import java.util.Optional;
 public final class RefineCheckoutQuoteBody {
     private final Optional<Boolean> priority;
 
+    private final Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks;
+
     private final Map<String, Object> additionalProperties;
 
-    private RefineCheckoutQuoteBody(Optional<Boolean> priority, Map<String, Object> additionalProperties) {
+    private RefineCheckoutQuoteBody(
+            Optional<Boolean> priority,
+            Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks,
+            Map<String, Object> additionalProperties) {
         this.priority = priority;
+        this.walkInCollectionNetworks = walkInCollectionNetworks;
         this.additionalProperties = additionalProperties;
     }
 
@@ -40,10 +48,27 @@ public final class RefineCheckoutQuoteBody {
         return priority;
     }
 
+    /**
+     * @return Replaces the quote's collection network, at most one, and prices the draw again. A network can't be removed.
+     */
+    @JsonIgnore
+    public Optional<List<WalkInCollectionNetworkSlug>> getWalkInCollectionNetworks() {
+        if (walkInCollectionNetworks == null) {
+            return Optional.empty();
+        }
+        return walkInCollectionNetworks;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("priority")
     private Optional<Boolean> _getPriority() {
         return priority;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("walk_in_collection_networks")
+    private Optional<List<WalkInCollectionNetworkSlug>> _getWalkInCollectionNetworks() {
+        return walkInCollectionNetworks;
     }
 
     @java.lang.Override
@@ -58,12 +83,12 @@ public final class RefineCheckoutQuoteBody {
     }
 
     private boolean equalTo(RefineCheckoutQuoteBody other) {
-        return priority.equals(other.priority);
+        return priority.equals(other.priority) && walkInCollectionNetworks.equals(other.walkInCollectionNetworks);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.priority);
+        return Objects.hash(this.priority, this.walkInCollectionNetworks);
     }
 
     @java.lang.Override
@@ -79,6 +104,8 @@ public final class RefineCheckoutQuoteBody {
     public static final class Builder {
         private Optional<Boolean> priority = Optional.empty();
 
+        private Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -86,6 +113,7 @@ public final class RefineCheckoutQuoteBody {
 
         public Builder from(RefineCheckoutQuoteBody other) {
             priority(other.getPriority());
+            walkInCollectionNetworks(other.getWalkInCollectionNetworks());
             return this;
         }
 
@@ -111,8 +139,33 @@ public final class RefineCheckoutQuoteBody {
             return this;
         }
 
+        /**
+         * <p>Replaces the quote's collection network, at most one, and prices the draw again. A network can't be removed.</p>
+         */
+        @JsonSetter(value = "walk_in_collection_networks", nulls = Nulls.SKIP)
+        public Builder walkInCollectionNetworks(Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks) {
+            this.walkInCollectionNetworks = walkInCollectionNetworks;
+            return this;
+        }
+
+        public Builder walkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks) {
+            this.walkInCollectionNetworks = Optional.ofNullable(walkInCollectionNetworks);
+            return this;
+        }
+
+        public Builder walkInCollectionNetworks(Nullable<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks) {
+            if (walkInCollectionNetworks.isNull()) {
+                this.walkInCollectionNetworks = null;
+            } else if (walkInCollectionNetworks.isEmpty()) {
+                this.walkInCollectionNetworks = Optional.empty();
+            } else {
+                this.walkInCollectionNetworks = Optional.of(walkInCollectionNetworks.get());
+            }
+            return this;
+        }
+
         public RefineCheckoutQuoteBody build() {
-            return new RefineCheckoutQuoteBody(priority, additionalProperties);
+            return new RefineCheckoutQuoteBody(priority, walkInCollectionNetworks, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

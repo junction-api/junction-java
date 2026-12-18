@@ -10,23 +10,11 @@ public final class ProviderLinkResponseErrorType {
     public static final ProviderLinkResponseErrorType UNSUPPORTED_REGION =
             new ProviderLinkResponseErrorType(Value.UNSUPPORTED_REGION, "unsupported_region");
 
-    public static final ProviderLinkResponseErrorType INVALID_TOKEN =
-            new ProviderLinkResponseErrorType(Value.INVALID_TOKEN, "invalid_token");
-
-    public static final ProviderLinkResponseErrorType PROVIDER_CREDENTIAL_ERROR =
-            new ProviderLinkResponseErrorType(Value.PROVIDER_CREDENTIAL_ERROR, "provider_credential_error");
-
     public static final ProviderLinkResponseErrorType TOKEN_EXPIRED =
             new ProviderLinkResponseErrorType(Value.TOKEN_EXPIRED, "token_expired");
 
     public static final ProviderLinkResponseErrorType DUPLICATE_CONNECTION =
             new ProviderLinkResponseErrorType(Value.DUPLICATE_CONNECTION, "duplicate_connection");
-
-    public static final ProviderLinkResponseErrorType INCORRECT_MFA_CODE =
-            new ProviderLinkResponseErrorType(Value.INCORRECT_MFA_CODE, "incorrect_mfa_code");
-
-    public static final ProviderLinkResponseErrorType PROVIDER_API_ERROR =
-            new ProviderLinkResponseErrorType(Value.PROVIDER_API_ERROR, "provider_api_error");
 
     public static final ProviderLinkResponseErrorType TOKEN_NOT_VALIDATED =
             new ProviderLinkResponseErrorType(Value.TOKEN_NOT_VALIDATED, "token_not_validated");
@@ -37,11 +25,26 @@ public final class ProviderLinkResponseErrorType {
     public static final ProviderLinkResponseErrorType REQUIRED_SCOPES_NOT_GRANTED =
             new ProviderLinkResponseErrorType(Value.REQUIRED_SCOPES_NOT_GRANTED, "required_scopes_not_granted");
 
-    public static final ProviderLinkResponseErrorType USER_CANCELLED =
-            new ProviderLinkResponseErrorType(Value.USER_CANCELLED, "user_cancelled");
-
     public static final ProviderLinkResponseErrorType TOKEN_CONSUMED =
             new ProviderLinkResponseErrorType(Value.TOKEN_CONSUMED, "token_consumed");
+
+    public static final ProviderLinkResponseErrorType PROVIDER_SUBSCRIPTION_REQUIRED =
+            new ProviderLinkResponseErrorType(Value.PROVIDER_SUBSCRIPTION_REQUIRED, "provider_subscription_required");
+
+    public static final ProviderLinkResponseErrorType INVALID_TOKEN =
+            new ProviderLinkResponseErrorType(Value.INVALID_TOKEN, "invalid_token");
+
+    public static final ProviderLinkResponseErrorType PROVIDER_CREDENTIAL_ERROR =
+            new ProviderLinkResponseErrorType(Value.PROVIDER_CREDENTIAL_ERROR, "provider_credential_error");
+
+    public static final ProviderLinkResponseErrorType INCORRECT_MFA_CODE =
+            new ProviderLinkResponseErrorType(Value.INCORRECT_MFA_CODE, "incorrect_mfa_code");
+
+    public static final ProviderLinkResponseErrorType PROVIDER_API_ERROR =
+            new ProviderLinkResponseErrorType(Value.PROVIDER_API_ERROR, "provider_api_error");
+
+    public static final ProviderLinkResponseErrorType USER_CANCELLED =
+            new ProviderLinkResponseErrorType(Value.USER_CANCELLED, "user_cancelled");
 
     private final Value value;
 
@@ -78,28 +81,30 @@ public final class ProviderLinkResponseErrorType {
         switch (value) {
             case UNSUPPORTED_REGION:
                 return visitor.visitUnsupportedRegion();
-            case INVALID_TOKEN:
-                return visitor.visitInvalidToken();
-            case PROVIDER_CREDENTIAL_ERROR:
-                return visitor.visitProviderCredentialError();
             case TOKEN_EXPIRED:
                 return visitor.visitTokenExpired();
             case DUPLICATE_CONNECTION:
                 return visitor.visitDuplicateConnection();
-            case INCORRECT_MFA_CODE:
-                return visitor.visitIncorrectMfaCode();
-            case PROVIDER_API_ERROR:
-                return visitor.visitProviderApiError();
             case TOKEN_NOT_VALIDATED:
                 return visitor.visitTokenNotValidated();
             case PROVIDER_PASSWORD_EXPIRED:
                 return visitor.visitProviderPasswordExpired();
             case REQUIRED_SCOPES_NOT_GRANTED:
                 return visitor.visitRequiredScopesNotGranted();
-            case USER_CANCELLED:
-                return visitor.visitUserCancelled();
             case TOKEN_CONSUMED:
                 return visitor.visitTokenConsumed();
+            case PROVIDER_SUBSCRIPTION_REQUIRED:
+                return visitor.visitProviderSubscriptionRequired();
+            case INVALID_TOKEN:
+                return visitor.visitInvalidToken();
+            case PROVIDER_CREDENTIAL_ERROR:
+                return visitor.visitProviderCredentialError();
+            case INCORRECT_MFA_CODE:
+                return visitor.visitIncorrectMfaCode();
+            case PROVIDER_API_ERROR:
+                return visitor.visitProviderApiError();
+            case USER_CANCELLED:
+                return visitor.visitUserCancelled();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -111,28 +116,30 @@ public final class ProviderLinkResponseErrorType {
         switch (value) {
             case "unsupported_region":
                 return UNSUPPORTED_REGION;
-            case "invalid_token":
-                return INVALID_TOKEN;
-            case "provider_credential_error":
-                return PROVIDER_CREDENTIAL_ERROR;
             case "token_expired":
                 return TOKEN_EXPIRED;
             case "duplicate_connection":
                 return DUPLICATE_CONNECTION;
-            case "incorrect_mfa_code":
-                return INCORRECT_MFA_CODE;
-            case "provider_api_error":
-                return PROVIDER_API_ERROR;
             case "token_not_validated":
                 return TOKEN_NOT_VALIDATED;
             case "provider_password_expired":
                 return PROVIDER_PASSWORD_EXPIRED;
             case "required_scopes_not_granted":
                 return REQUIRED_SCOPES_NOT_GRANTED;
-            case "user_cancelled":
-                return USER_CANCELLED;
             case "token_consumed":
                 return TOKEN_CONSUMED;
+            case "provider_subscription_required":
+                return PROVIDER_SUBSCRIPTION_REQUIRED;
+            case "invalid_token":
+                return INVALID_TOKEN;
+            case "provider_credential_error":
+                return PROVIDER_CREDENTIAL_ERROR;
+            case "incorrect_mfa_code":
+                return INCORRECT_MFA_CODE;
+            case "provider_api_error":
+                return PROVIDER_API_ERROR;
+            case "user_cancelled":
+                return USER_CANCELLED;
             default:
                 return new ProviderLinkResponseErrorType(Value.UNKNOWN, value);
         }
@@ -150,6 +157,8 @@ public final class ProviderLinkResponseErrorType {
         PROVIDER_CREDENTIAL_ERROR,
 
         PROVIDER_PASSWORD_EXPIRED,
+
+        PROVIDER_SUBSCRIPTION_REQUIRED,
 
         PROVIDER_API_ERROR,
 
@@ -178,6 +187,8 @@ public final class ProviderLinkResponseErrorType {
         T visitProviderCredentialError();
 
         T visitProviderPasswordExpired();
+
+        T visitProviderSubscriptionRequired();
 
         T visitProviderApiError();
 

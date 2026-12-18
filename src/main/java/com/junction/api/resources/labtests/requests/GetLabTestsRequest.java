@@ -96,7 +96,7 @@ public final class GetLabTestsRequest {
     }
 
     /**
-     * @return Filter on whether auto-generated lab tests created by Vital, manually created lab tests, or all lab tests should be returned.
+     * @return Filter on whether auto-generated lab tests created by Junction, manually created lab tests, or all lab tests should be returned.
      */
     @JsonIgnore
     public Optional<LabTestGenerationMethodFilter> getGenerationMethod() {
@@ -365,7 +365,7 @@ public final class GetLabTestsRequest {
         }
 
         /**
-         * <p>Filter on whether auto-generated lab tests created by Vital, manually created lab tests, or all lab tests should be returned.</p>
+         * <p>Filter on whether auto-generated lab tests created by Junction, manually created lab tests, or all lab tests should be returned.</p>
          */
         @JsonSetter(value = "generation_method", nulls = Nulls.SKIP)
         public Builder generationMethod(Optional<LabTestGenerationMethodFilter> generationMethod) {

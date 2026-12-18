@@ -9,6 +9,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class AppointmentProvider {
     public static final AppointmentProvider QUEST = new AppointmentProvider(Value.QUEST, "quest");
 
+    public static final AppointmentProvider TRAVALAB = new AppointmentProvider(Value.TRAVALAB, "travalab");
+
+    public static final AppointmentProvider LABCORP = new AppointmentProvider(Value.LABCORP, "labcorp");
+
+    public static final AppointmentProvider MOMS = new AppointmentProvider(Value.MOMS, "moms");
+
     public static final AppointmentProvider GETLABS = new AppointmentProvider(Value.GETLABS, "getlabs");
 
     public static final AppointmentProvider PHLEBFINDERS = new AppointmentProvider(Value.PHLEBFINDERS, "phlebfinders");
@@ -49,6 +55,12 @@ public final class AppointmentProvider {
         switch (value) {
             case QUEST:
                 return visitor.visitQuest();
+            case TRAVALAB:
+                return visitor.visitTravalab();
+            case LABCORP:
+                return visitor.visitLabcorp();
+            case MOMS:
+                return visitor.visitMoms();
             case GETLABS:
                 return visitor.visitGetlabs();
             case PHLEBFINDERS:
@@ -66,6 +78,12 @@ public final class AppointmentProvider {
         switch (value) {
             case "quest":
                 return QUEST;
+            case "travalab":
+                return TRAVALAB;
+            case "labcorp":
+                return LABCORP;
+            case "moms":
+                return MOMS;
             case "getlabs":
                 return GETLABS;
             case "phlebfinders":
@@ -82,9 +100,15 @@ public final class AppointmentProvider {
 
         PHLEBFINDERS,
 
+        TRAVALAB,
+
         QUEST,
 
         SONORA_QUEST,
+
+        LABCORP,
+
+        MOMS,
 
         UNKNOWN
     }
@@ -94,9 +118,15 @@ public final class AppointmentProvider {
 
         T visitPhlebfinders();
 
+        T visitTravalab();
+
         T visitQuest();
 
         T visitSonoraQuest();
+
+        T visitLabcorp();
+
+        T visitMoms();
 
         T visitUnknown(String unknownType);
     }

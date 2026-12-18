@@ -10,17 +10,20 @@ import com.junction.api.core.JunctionException;
 import com.junction.api.core.JunctionHttpResponse;
 import com.junction.api.core.MediaTypes;
 import com.junction.api.core.ObjectMappers;
+import com.junction.api.core.QueryStringMapper;
 import com.junction.api.core.RequestOptions;
 import com.junction.api.core.RetryInterceptor;
 import com.junction.api.errors.UnprocessableEntityError;
 import com.junction.api.resources.checkout.requests.ConfirmCheckoutSessionCheckoutRequest;
 import com.junction.api.resources.checkout.requests.CreateCheckoutQuoteBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutSessionBody;
+import com.junction.api.resources.checkout.requests.CreateCheckoutSessionReceiptUrlCheckoutRequest;
 import com.junction.api.resources.checkout.requests.GetCheckoutSessionCheckoutRequest;
 import com.junction.api.resources.checkout.requests.GetQuoteCheckoutRequest;
 import com.junction.api.resources.checkout.requests.RefineCheckoutQuoteBody;
 import com.junction.api.types.CheckoutQuote;
 import com.junction.api.types.CheckoutSession;
+import com.junction.api.types.CreateFileUrlResponse;
 import com.junction.api.types.HttpValidationError;
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
@@ -190,6 +193,10 @@ public class AsyncRawCheckoutClient {
                 .newBuilder()
                 .addPathSegments("checkout/v1/session")
                 .addPathSegment(checkoutSessionId);
+        if (request.getIncludePayment().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "include_payment", request.getIncludePayment().get(), false);
+        }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                 httpUrl.addQueryParameter(_key, _value);
@@ -223,6 +230,121 @@ public class AsyncRawCheckoutClient {
                     if (response.isSuccessful()) {
                         future.complete(new JunctionHttpResponse<>(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CheckoutSession.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 422) {
+                            future.completeExceptionally(new UnprocessableEntityError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new ApiError(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new JunctionException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new JunctionException("Network error executing HTTP request", e));
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId) {
+        return createCheckoutSessionReceiptUrl(
+                checkoutSessionId,
+                CreateCheckoutSessionReceiptUrlCheckoutRequest.builder().build());
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId, RequestOptions requestOptions) {
+        return createCheckoutSessionReceiptUrl(
+                checkoutSessionId,
+                CreateCheckoutSessionReceiptUrlCheckoutRequest.builder().build(),
+                requestOptions);
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId, CreateCheckoutSessionReceiptUrlCheckoutRequest request) {
+        return createCheckoutSessionReceiptUrl(checkoutSessionId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.</p>
+     */
+    public CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId,
+            CreateCheckoutSessionReceiptUrlCheckoutRequest request,
+            RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("checkout/v1/session")
+                .addPathSegment(checkoutSessionId)
+                .addPathSegments("create_receipt_url");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<JunctionHttpResponse<CreateFileUrlResponse>> future = new CompletableFuture<>();
+        client.newCall(okhttpRequest).enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new JunctionHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class),
                                 response));
                         return;
                     }

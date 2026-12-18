@@ -23,6 +23,8 @@ public final class Labs {
 
     public static final Labs MANUAL = new Labs(Value.MANUAL, "manual");
 
+    public static final Labs SLOPES = new Labs(Value.SLOPES, "slopes");
+
     public static final Labs SANOCARDIO = new Labs(Value.SANOCARDIO, "sanocardio");
 
     public static final Labs IHD = new Labs(Value.IHD, "ihd");
@@ -84,6 +86,8 @@ public final class Labs {
                 return visitor.visitSpiriplex();
             case MANUAL:
                 return visitor.visitManual();
+            case SLOPES:
+                return visitor.visitSlopes();
             case SANOCARDIO:
                 return visitor.visitSanocardio();
             case IHD:
@@ -123,6 +127,8 @@ public final class Labs {
                 return SPIRIPLEX;
             case "manual":
                 return MANUAL;
+            case "slopes":
+                return SLOPES;
             case "sanocardio":
                 return SANOCARDIO;
             case "ihd":
@@ -173,6 +179,8 @@ public final class Labs {
 
         MTL,
 
+        SLOPES,
+
         UNKNOWN
     }
 
@@ -206,6 +214,8 @@ public final class Labs {
         T visitCrl();
 
         T visitMtl();
+
+        T visitSlopes();
 
         T visitUnknown(String unknownType);
     }

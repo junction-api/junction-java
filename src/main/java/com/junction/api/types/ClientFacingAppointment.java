@@ -39,6 +39,8 @@ public final class ClientFacingAppointment {
 
     private final LngLat location;
 
+    private final Optional<String> locationName;
+
     private final Optional<OffsetDateTime> startAt;
 
     private final Optional<OffsetDateTime> endAt;
@@ -74,6 +76,7 @@ public final class ClientFacingAppointment {
             Optional<String> orderTransactionId,
             UsAddress address,
             LngLat location,
+            Optional<String> locationName,
             Optional<OffsetDateTime> startAt,
             Optional<OffsetDateTime> endAt,
             Optional<String> ianaTimezone,
@@ -94,6 +97,7 @@ public final class ClientFacingAppointment {
         this.orderTransactionId = orderTransactionId;
         this.address = address;
         this.location = location;
+        this.locationName = locationName;
         this.startAt = startAt;
         this.endAt = endAt;
         this.ianaTimezone = ianaTimezone;
@@ -141,6 +145,14 @@ public final class ClientFacingAppointment {
     @JsonProperty("location")
     public LngLat getLocation() {
         return location;
+    }
+
+    @JsonIgnore
+    public Optional<String> getLocationName() {
+        if (locationName == null) {
+            return Optional.empty();
+        }
+        return locationName;
     }
 
     /**
@@ -251,6 +263,12 @@ public final class ClientFacingAppointment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("location_name")
+    private Optional<String> _getLocationName() {
+        return locationName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("start_at")
     private Optional<OffsetDateTime> _getStartAt() {
         return startAt;
@@ -304,6 +322,7 @@ public final class ClientFacingAppointment {
                 && orderTransactionId.equals(other.orderTransactionId)
                 && address.equals(other.address)
                 && location.equals(other.location)
+                && locationName.equals(other.locationName)
                 && startAt.equals(other.startAt)
                 && endAt.equals(other.endAt)
                 && ianaTimezone.equals(other.ianaTimezone)
@@ -328,6 +347,7 @@ public final class ClientFacingAppointment {
                 this.orderTransactionId,
                 this.address,
                 this.location,
+                this.locationName,
                 this.startAt,
                 this.endAt,
                 this.ianaTimezone,
@@ -422,6 +442,12 @@ public final class ClientFacingAppointment {
         _FinalStage orderTransactionId(String orderTransactionId);
 
         _FinalStage orderTransactionId(Nullable<String> orderTransactionId);
+
+        _FinalStage locationName(Optional<String> locationName);
+
+        _FinalStage locationName(String locationName);
+
+        _FinalStage locationName(Nullable<String> locationName);
 
         /**
          * <p>Time is in UTC</p>
@@ -522,6 +548,8 @@ public final class ClientFacingAppointment {
 
         private Optional<OffsetDateTime> startAt = Optional.empty();
 
+        private Optional<String> locationName = Optional.empty();
+
         private Optional<String> orderTransactionId = Optional.empty();
 
         @JsonAnySetter
@@ -537,6 +565,7 @@ public final class ClientFacingAppointment {
             orderTransactionId(other.getOrderTransactionId());
             address(other.getAddress());
             location(other.getLocation());
+            locationName(other.getLocationName());
             startAt(other.getStartAt());
             endAt(other.getEndAt());
             ianaTimezone(other.getIanaTimezone());
@@ -843,6 +872,31 @@ public final class ClientFacingAppointment {
         }
 
         @java.lang.Override
+        public _FinalStage locationName(Nullable<String> locationName) {
+            if (locationName.isNull()) {
+                this.locationName = null;
+            } else if (locationName.isEmpty()) {
+                this.locationName = Optional.empty();
+            } else {
+                this.locationName = Optional.of(locationName.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage locationName(String locationName) {
+            this.locationName = Optional.ofNullable(locationName);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "location_name", nulls = Nulls.SKIP)
+        public _FinalStage locationName(Optional<String> locationName) {
+            this.locationName = locationName;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage orderTransactionId(Nullable<String> orderTransactionId) {
             if (orderTransactionId.isNull()) {
                 this.orderTransactionId = null;
@@ -876,6 +930,7 @@ public final class ClientFacingAppointment {
                     orderTransactionId,
                     address,
                     location,
+                    locationName,
                     startAt,
                     endAt,
                     ianaTimezone,

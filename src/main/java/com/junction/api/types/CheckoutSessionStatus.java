@@ -7,9 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class CheckoutSessionStatus {
-    public static final CheckoutSessionStatus PAID = new CheckoutSessionStatus(Value.PAID, "paid");
-
     public static final CheckoutSessionStatus EXPIRED = new CheckoutSessionStatus(Value.EXPIRED, "expired");
+
+    public static final CheckoutSessionStatus AUTHORIZED = new CheckoutSessionStatus(Value.AUTHORIZED, "authorized");
 
     public static final CheckoutSessionStatus CANCELLED = new CheckoutSessionStatus(Value.CANCELLED, "cancelled");
 
@@ -48,10 +48,10 @@ public final class CheckoutSessionStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case PAID:
-                return visitor.visitPaid();
             case EXPIRED:
                 return visitor.visitExpired();
+            case AUTHORIZED:
+                return visitor.visitAuthorized();
             case CANCELLED:
                 return visitor.visitCancelled();
             case UNPAID:
@@ -65,10 +65,10 @@ public final class CheckoutSessionStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static CheckoutSessionStatus valueOf(String value) {
         switch (value) {
-            case "paid":
-                return PAID;
             case "expired":
                 return EXPIRED;
+            case "authorized":
+                return AUTHORIZED;
             case "cancelled":
                 return CANCELLED;
             case "unpaid":
@@ -81,7 +81,7 @@ public final class CheckoutSessionStatus {
     public enum Value {
         UNPAID,
 
-        PAID,
+        AUTHORIZED,
 
         EXPIRED,
 
@@ -93,7 +93,7 @@ public final class CheckoutSessionStatus {
     public interface Visitor<T> {
         T visitUnpaid();
 
-        T visitPaid();
+        T visitAuthorized();
 
         T visitExpired();
 
