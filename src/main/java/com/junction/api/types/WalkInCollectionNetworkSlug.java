@@ -14,6 +14,8 @@ public final class WalkInCollectionNetworkSlug {
     public static final WalkInCollectionNetworkSlug BIOREFERENCE =
             new WalkInCollectionNetworkSlug(Value.BIOREFERENCE, "bioreference");
 
+    public static final WalkInCollectionNetworkSlug MOMS = new WalkInCollectionNetworkSlug(Value.MOMS, "moms");
+
     public static final WalkInCollectionNetworkSlug SONORA_QUEST =
             new WalkInCollectionNetworkSlug(Value.SONORA_QUEST, "sonora_quest");
 
@@ -56,6 +58,8 @@ public final class WalkInCollectionNetworkSlug {
                 return visitor.visitLabcorp();
             case BIOREFERENCE:
                 return visitor.visitBioreference();
+            case MOMS:
+                return visitor.visitMoms();
             case SONORA_QUEST:
                 return visitor.visitSonoraQuest();
             case UNKNOWN:
@@ -73,6 +77,8 @@ public final class WalkInCollectionNetworkSlug {
                 return LABCORP;
             case "bioreference":
                 return BIOREFERENCE;
+            case "moms":
+                return MOMS;
             case "sonora_quest":
                 return SONORA_QUEST;
             default:
@@ -89,6 +95,8 @@ public final class WalkInCollectionNetworkSlug {
 
         BIOREFERENCE,
 
+        MOMS,
+
         UNKNOWN
     }
 
@@ -100,6 +108,8 @@ public final class WalkInCollectionNetworkSlug {
         T visitLabcorp();
 
         T visitBioreference();
+
+        T visitMoms();
 
         T visitUnknown(String unknownType);
     }

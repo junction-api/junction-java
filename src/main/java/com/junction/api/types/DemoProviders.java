@@ -9,7 +9,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class DemoProviders {
     public static final DemoProviders APPLE_HEALTH_KIT = new DemoProviders(Value.APPLE_HEALTH_KIT, "apple_health_kit");
 
-    public static final DemoProviders FITBIT = new DemoProviders(Value.FITBIT, "fitbit");
+    public static final DemoProviders WHOOP_V_2 = new DemoProviders(Value.WHOOP_V_2, "whoop_v2");
 
     public static final DemoProviders FREESTYLE_LIBRE = new DemoProviders(Value.FREESTYLE_LIBRE, "freestyle_libre");
 
@@ -49,8 +49,8 @@ public final class DemoProviders {
         switch (value) {
             case APPLE_HEALTH_KIT:
                 return visitor.visitAppleHealthKit();
-            case FITBIT:
-                return visitor.visitFitbit();
+            case WHOOP_V_2:
+                return visitor.visitWhoopV2();
             case FREESTYLE_LIBRE:
                 return visitor.visitFreestyleLibre();
             case OURA:
@@ -66,8 +66,8 @@ public final class DemoProviders {
         switch (value) {
             case "apple_health_kit":
                 return APPLE_HEALTH_KIT;
-            case "fitbit":
-                return FITBIT;
+            case "whoop_v2":
+                return WHOOP_V_2;
             case "freestyle_libre":
                 return FREESTYLE_LIBRE;
             case "oura":
@@ -80,7 +80,7 @@ public final class DemoProviders {
     public enum Value {
         APPLE_HEALTH_KIT,
 
-        FITBIT,
+        WHOOP_V_2,
 
         FREESTYLE_LIBRE,
 
@@ -92,7 +92,7 @@ public final class DemoProviders {
     public interface Visitor<T> {
         T visitAppleHealthKit();
 
-        T visitFitbit();
+        T visitWhoopV2();
 
         T visitFreestyleLibre();
 

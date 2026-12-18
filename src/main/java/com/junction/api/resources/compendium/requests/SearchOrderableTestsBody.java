@@ -5,12 +5,15 @@ package com.junction.api.resources.compendium.requests;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.junction.api.core.Nullable;
+import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import com.junction.api.types.CompendiumSearchLabs;
 import java.util.ArrayList;
@@ -30,16 +33,20 @@ public final class SearchOrderableTestsBody {
 
     private final Optional<Integer> perProviderLimit;
 
+    private final Optional<String> labAccountId;
+
     private final Map<String, Object> additionalProperties;
 
     private SearchOrderableTestsBody(
             List<String> providerIds,
             CompendiumSearchLabs targetLab,
             Optional<Integer> perProviderLimit,
+            Optional<String> labAccountId,
             Map<String, Object> additionalProperties) {
         this.providerIds = providerIds;
         this.targetLab = targetLab;
         this.perProviderLimit = perProviderLimit;
+        this.labAccountId = labAccountId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -61,6 +68,20 @@ public final class SearchOrderableTestsBody {
         return perProviderLimit;
     }
 
+    @JsonIgnore
+    public Optional<String> getLabAccountId() {
+        if (labAccountId == null) {
+            return Optional.empty();
+        }
+        return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_account_id")
+    private Optional<String> _getLabAccountId() {
+        return labAccountId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -75,12 +96,13 @@ public final class SearchOrderableTestsBody {
     private boolean equalTo(SearchOrderableTestsBody other) {
         return providerIds.equals(other.providerIds)
                 && targetLab.equals(other.targetLab)
-                && perProviderLimit.equals(other.perProviderLimit);
+                && perProviderLimit.equals(other.perProviderLimit)
+                && labAccountId.equals(other.labAccountId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.providerIds, this.targetLab, this.perProviderLimit);
+        return Objects.hash(this.providerIds, this.targetLab, this.perProviderLimit, this.labAccountId);
     }
 
     @java.lang.Override
@@ -117,11 +139,19 @@ public final class SearchOrderableTestsBody {
         _FinalStage perProviderLimit(Optional<Integer> perProviderLimit);
 
         _FinalStage perProviderLimit(Integer perProviderLimit);
+
+        _FinalStage labAccountId(Optional<String> labAccountId);
+
+        _FinalStage labAccountId(String labAccountId);
+
+        _FinalStage labAccountId(Nullable<String> labAccountId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements TargetLabStage, _FinalStage {
         private CompendiumSearchLabs targetLab;
+
+        private Optional<String> labAccountId = Optional.empty();
 
         private Optional<Integer> perProviderLimit = Optional.empty();
 
@@ -137,6 +167,7 @@ public final class SearchOrderableTestsBody {
             providerIds(other.getProviderIds());
             targetLab(other.getTargetLab());
             perProviderLimit(other.getPerProviderLimit());
+            labAccountId(other.getLabAccountId());
             return this;
         }
 
@@ -148,6 +179,31 @@ public final class SearchOrderableTestsBody {
         @JsonSetter("target_lab")
         public _FinalStage targetLab(@NotNull CompendiumSearchLabs targetLab) {
             this.targetLab = Objects.requireNonNull(targetLab, "targetLab must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage labAccountId(Nullable<String> labAccountId) {
+            if (labAccountId.isNull()) {
+                this.labAccountId = null;
+            } else if (labAccountId.isEmpty()) {
+                this.labAccountId = Optional.empty();
+            } else {
+                this.labAccountId = Optional.of(labAccountId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage labAccountId(String labAccountId) {
+            this.labAccountId = Optional.ofNullable(labAccountId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "lab_account_id", nulls = Nulls.SKIP)
+        public _FinalStage labAccountId(Optional<String> labAccountId) {
+            this.labAccountId = labAccountId;
             return this;
         }
 
@@ -190,7 +246,8 @@ public final class SearchOrderableTestsBody {
 
         @java.lang.Override
         public SearchOrderableTestsBody build() {
-            return new SearchOrderableTestsBody(providerIds, targetLab, perProviderLimit, additionalProperties);
+            return new SearchOrderableTestsBody(
+                    providerIds, targetLab, perProviderLimit, labAccountId, additionalProperties);
         }
 
         @java.lang.Override

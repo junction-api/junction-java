@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.junction.api.core.Nullable;
 import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
+import com.junction.api.types.PreferredLanguage;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -34,6 +35,8 @@ public final class UserCreateBody {
 
     private final Optional<String> ingestionEnd;
 
+    private final Optional<PreferredLanguage> preferredLanguage;
+
     private final Map<String, Object> additionalProperties;
 
     private UserCreateBody(
@@ -42,12 +45,14 @@ public final class UserCreateBody {
             Optional<String> fallbackBirthDate,
             Optional<String> ingestionStart,
             Optional<String> ingestionEnd,
+            Optional<PreferredLanguage> preferredLanguage,
             Map<String, Object> additionalProperties) {
         this.clientUserId = clientUserId;
         this.fallbackTimeZone = fallbackTimeZone;
         this.fallbackBirthDate = fallbackBirthDate;
         this.ingestionStart = ingestionStart;
         this.ingestionEnd = ingestionEnd;
+        this.preferredLanguage = preferredLanguage;
         this.additionalProperties = additionalProperties;
     }
 
@@ -83,7 +88,7 @@ public final class UserCreateBody {
     }
 
     /**
-     * @return Starting bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.
+     * @return Starting bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.
      */
     @JsonIgnore
     public Optional<String> getIngestionStart() {
@@ -94,7 +99,7 @@ public final class UserCreateBody {
     }
 
     /**
-     * @return Ending bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.
+     * @return Ending bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.
      */
     @JsonIgnore
     public Optional<String> getIngestionEnd() {
@@ -102,6 +107,17 @@ public final class UserCreateBody {
             return Optional.empty();
         }
         return ingestionEnd;
+    }
+
+    /**
+     * @return Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<PreferredLanguage> getPreferredLanguage() {
+        if (preferredLanguage == null) {
+            return Optional.empty();
+        }
+        return preferredLanguage;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -128,6 +144,12 @@ public final class UserCreateBody {
         return ingestionEnd;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("preferred_language")
+    private Optional<PreferredLanguage> _getPreferredLanguage() {
+        return preferredLanguage;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -144,7 +166,8 @@ public final class UserCreateBody {
                 && fallbackTimeZone.equals(other.fallbackTimeZone)
                 && fallbackBirthDate.equals(other.fallbackBirthDate)
                 && ingestionStart.equals(other.ingestionStart)
-                && ingestionEnd.equals(other.ingestionEnd);
+                && ingestionEnd.equals(other.ingestionEnd)
+                && preferredLanguage.equals(other.preferredLanguage);
     }
 
     @java.lang.Override
@@ -154,7 +177,8 @@ public final class UserCreateBody {
                 this.fallbackTimeZone,
                 this.fallbackBirthDate,
                 this.ingestionStart,
-                this.ingestionEnd);
+                this.ingestionEnd,
+                this.preferredLanguage);
     }
 
     @java.lang.Override
@@ -202,7 +226,7 @@ public final class UserCreateBody {
         _FinalStage fallbackBirthDate(Nullable<String> fallbackBirthDate);
 
         /**
-         * <p>Starting bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Starting bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          */
         _FinalStage ingestionStart(Optional<String> ingestionStart);
 
@@ -211,18 +235,29 @@ public final class UserCreateBody {
         _FinalStage ingestionStart(Nullable<String> ingestionStart);
 
         /**
-         * <p>Ending bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Ending bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          */
         _FinalStage ingestionEnd(Optional<String> ingestionEnd);
 
         _FinalStage ingestionEnd(String ingestionEnd);
 
         _FinalStage ingestionEnd(Nullable<String> ingestionEnd);
+
+        /**
+         * <p>Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage preferredLanguage(Optional<PreferredLanguage> preferredLanguage);
+
+        _FinalStage preferredLanguage(PreferredLanguage preferredLanguage);
+
+        _FinalStage preferredLanguage(Nullable<PreferredLanguage> preferredLanguage);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements ClientUserIdStage, _FinalStage {
         private String clientUserId;
+
+        private Optional<PreferredLanguage> preferredLanguage = Optional.empty();
 
         private Optional<String> ingestionEnd = Optional.empty();
 
@@ -244,6 +279,7 @@ public final class UserCreateBody {
             fallbackBirthDate(other.getFallbackBirthDate());
             ingestionStart(other.getIngestionStart());
             ingestionEnd(other.getIngestionEnd());
+            preferredLanguage(other.getPreferredLanguage());
             return this;
         }
 
@@ -259,7 +295,43 @@ public final class UserCreateBody {
         }
 
         /**
-         * <p>Ending bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage preferredLanguage(Nullable<PreferredLanguage> preferredLanguage) {
+            if (preferredLanguage.isNull()) {
+                this.preferredLanguage = null;
+            } else if (preferredLanguage.isEmpty()) {
+                this.preferredLanguage = Optional.empty();
+            } else {
+                this.preferredLanguage = Optional.of(preferredLanguage.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage preferredLanguage(PreferredLanguage preferredLanguage) {
+            this.preferredLanguage = Optional.ofNullable(preferredLanguage);
+            return this;
+        }
+
+        /**
+         * <p>Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "preferred_language", nulls = Nulls.SKIP)
+        public _FinalStage preferredLanguage(Optional<PreferredLanguage> preferredLanguage) {
+            this.preferredLanguage = preferredLanguage;
+            return this;
+        }
+
+        /**
+         * <p>Ending bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -275,7 +347,7 @@ public final class UserCreateBody {
         }
 
         /**
-         * <p>Ending bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Ending bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -285,7 +357,7 @@ public final class UserCreateBody {
         }
 
         /**
-         * <p>Ending bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Ending bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "ingestion_end", nulls = Nulls.SKIP)
@@ -295,7 +367,7 @@ public final class UserCreateBody {
         }
 
         /**
-         * <p>Starting bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Starting bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -311,7 +383,7 @@ public final class UserCreateBody {
         }
 
         /**
-         * <p>Starting bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Starting bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -321,7 +393,7 @@ public final class UserCreateBody {
         }
 
         /**
-         * <p>Starting bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Starting bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "ingestion_start", nulls = Nulls.SKIP)
@@ -413,6 +485,7 @@ public final class UserCreateBody {
                     fallbackBirthDate,
                     ingestionStart,
                     ingestionEnd,
+                    preferredLanguage,
                     additionalProperties);
         }
 

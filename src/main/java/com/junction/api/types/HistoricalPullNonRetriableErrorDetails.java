@@ -13,6 +13,9 @@ public final class HistoricalPullNonRetriableErrorDetails {
     public static final HistoricalPullNonRetriableErrorDetails RETRY_QUOTA_EXHAUSTED =
             new HistoricalPullNonRetriableErrorDetails(Value.RETRY_QUOTA_EXHAUSTED, "retry_quota_exhausted");
 
+    public static final HistoricalPullNonRetriableErrorDetails SDK_WINDOW_SKIPPED =
+            new HistoricalPullNonRetriableErrorDetails(Value.SDK_WINDOW_SKIPPED, "sdk_window_skipped");
+
     public static final HistoricalPullNonRetriableErrorDetails NON_RETRIABLE_ERROR =
             new HistoricalPullNonRetriableErrorDetails(Value.NON_RETRIABLE_ERROR, "non_retriable_error");
 
@@ -53,6 +56,8 @@ public final class HistoricalPullNonRetriableErrorDetails {
                 return visitor.visitUnexpectedError();
             case RETRY_QUOTA_EXHAUSTED:
                 return visitor.visitRetryQuotaExhausted();
+            case SDK_WINDOW_SKIPPED:
+                return visitor.visitSdkWindowSkipped();
             case NON_RETRIABLE_ERROR:
                 return visitor.visitNonRetriableError();
             case UNKNOWN:
@@ -68,6 +73,8 @@ public final class HistoricalPullNonRetriableErrorDetails {
                 return UNEXPECTED_ERROR;
             case "retry_quota_exhausted":
                 return RETRY_QUOTA_EXHAUSTED;
+            case "sdk_window_skipped":
+                return SDK_WINDOW_SKIPPED;
             case "non_retriable_error":
                 return NON_RETRIABLE_ERROR;
             default:
@@ -82,6 +89,8 @@ public final class HistoricalPullNonRetriableErrorDetails {
 
         RETRY_QUOTA_EXHAUSTED,
 
+        SDK_WINDOW_SKIPPED,
+
         UNKNOWN
     }
 
@@ -91,6 +100,8 @@ public final class HistoricalPullNonRetriableErrorDetails {
         T visitUnexpectedError();
 
         T visitRetryQuotaExhausted();
+
+        T visitSdkWindowSkipped();
 
         T visitUnknown(String unknownType);
     }

@@ -49,7 +49,7 @@ public final class ClientFacingAtHomePhlebotomyOrder {
     }
 
     /**
-     * @return The Vital at-home phlebotomy Order ID
+     * @return The Junction at-home phlebotomy Order ID
      */
     @JsonProperty("id")
     public String getId() {
@@ -114,7 +114,7 @@ public final class ClientFacingAtHomePhlebotomyOrder {
 
     public interface IdStage {
         /**
-         * <p>The Vital at-home phlebotomy Order ID</p>
+         * <p>The Junction at-home phlebotomy Order ID</p>
          */
         CreatedAtStage id(@NotNull String id);
 
@@ -168,7 +168,7 @@ public final class ClientFacingAtHomePhlebotomyOrder {
         }
 
         /**
-         * <p>The Vital at-home phlebotomy Order ID</p>
+         * <p>The Junction at-home phlebotomy Order ID</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

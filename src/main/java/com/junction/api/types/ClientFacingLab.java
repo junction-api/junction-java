@@ -42,6 +42,8 @@ public final class ClientFacingLab {
 
     private final List<LabTestSampleType> sampleTypes;
 
+    private final Optional<Boolean> supportsStructuredResults;
+
     private final Optional<String> logoUrl;
 
     private final Map<String, Object> additionalProperties;
@@ -55,6 +57,7 @@ public final class ClientFacingLab {
             String zipcode,
             List<LabTestCollectionMethod> collectionMethods,
             List<LabTestSampleType> sampleTypes,
+            Optional<Boolean> supportsStructuredResults,
             Optional<String> logoUrl,
             Map<String, Object> additionalProperties) {
         this.id = id;
@@ -65,6 +68,7 @@ public final class ClientFacingLab {
         this.zipcode = zipcode;
         this.collectionMethods = collectionMethods;
         this.sampleTypes = sampleTypes;
+        this.supportsStructuredResults = supportsStructuredResults;
         this.logoUrl = logoUrl;
         this.additionalProperties = additionalProperties;
     }
@@ -110,11 +114,25 @@ public final class ClientFacingLab {
     }
 
     @JsonIgnore
+    public Optional<Boolean> getSupportsStructuredResults() {
+        if (supportsStructuredResults == null) {
+            return Optional.empty();
+        }
+        return supportsStructuredResults;
+    }
+
+    @JsonIgnore
     public Optional<String> getLogoUrl() {
         if (logoUrl == null) {
             return Optional.empty();
         }
         return logoUrl;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("supports_structured_results")
+    private Optional<Boolean> _getSupportsStructuredResults() {
+        return supportsStructuredResults;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -143,6 +161,7 @@ public final class ClientFacingLab {
                 && zipcode.equals(other.zipcode)
                 && collectionMethods.equals(other.collectionMethods)
                 && sampleTypes.equals(other.sampleTypes)
+                && supportsStructuredResults.equals(other.supportsStructuredResults)
                 && logoUrl.equals(other.logoUrl);
     }
 
@@ -157,6 +176,7 @@ public final class ClientFacingLab {
                 this.zipcode,
                 this.collectionMethods,
                 this.sampleTypes,
+                this.supportsStructuredResults,
                 this.logoUrl);
     }
 
@@ -214,6 +234,12 @@ public final class ClientFacingLab {
 
         _FinalStage addAllSampleTypes(List<LabTestSampleType> sampleTypes);
 
+        _FinalStage supportsStructuredResults(Optional<Boolean> supportsStructuredResults);
+
+        _FinalStage supportsStructuredResults(Boolean supportsStructuredResults);
+
+        _FinalStage supportsStructuredResults(Nullable<Boolean> supportsStructuredResults);
+
         _FinalStage logoUrl(Optional<String> logoUrl);
 
         _FinalStage logoUrl(String logoUrl);
@@ -238,6 +264,8 @@ public final class ClientFacingLab {
 
         private Optional<String> logoUrl = Optional.empty();
 
+        private Optional<Boolean> supportsStructuredResults = Optional.empty();
+
         private List<LabTestSampleType> sampleTypes = new ArrayList<>();
 
         private List<LabTestCollectionMethod> collectionMethods = new ArrayList<>();
@@ -257,6 +285,7 @@ public final class ClientFacingLab {
             zipcode(other.getZipcode());
             collectionMethods(other.getCollectionMethods());
             sampleTypes(other.getSampleTypes());
+            supportsStructuredResults(other.getSupportsStructuredResults());
             logoUrl(other.getLogoUrl());
             return this;
         }
@@ -329,6 +358,31 @@ public final class ClientFacingLab {
         }
 
         @java.lang.Override
+        public _FinalStage supportsStructuredResults(Nullable<Boolean> supportsStructuredResults) {
+            if (supportsStructuredResults.isNull()) {
+                this.supportsStructuredResults = null;
+            } else if (supportsStructuredResults.isEmpty()) {
+                this.supportsStructuredResults = Optional.empty();
+            } else {
+                this.supportsStructuredResults = Optional.of(supportsStructuredResults.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage supportsStructuredResults(Boolean supportsStructuredResults) {
+            this.supportsStructuredResults = Optional.ofNullable(supportsStructuredResults);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "supports_structured_results", nulls = Nulls.SKIP)
+        public _FinalStage supportsStructuredResults(Optional<Boolean> supportsStructuredResults) {
+            this.supportsStructuredResults = supportsStructuredResults;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage addAllSampleTypes(List<LabTestSampleType> sampleTypes) {
             if (sampleTypes != null) {
                 this.sampleTypes.addAll(sampleTypes);
@@ -387,6 +441,7 @@ public final class ClientFacingLab {
                     zipcode,
                     collectionMethods,
                     sampleTypes,
+                    supportsStructuredResults,
                     logoUrl,
                     additionalProperties);
         }

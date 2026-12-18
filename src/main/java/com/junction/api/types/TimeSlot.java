@@ -92,6 +92,9 @@ public final class TimeSlot {
         return expiresAt;
     }
 
+    /**
+     * @return <p>non-zero value only when customers bring their own at-home phlebotomy provider accounts. Otherwise, refer to the Estimate Order Set Pricing API for draw fees.</p>
+     */
     @JsonProperty("price")
     public double getPrice() {
         return price;
@@ -178,6 +181,9 @@ public final class TimeSlot {
     }
 
     public interface PriceStage {
+        /**
+         * <p>Returns non-zero value only when customers bring their own at-home phlebotomy provider accounts. Otherwise, refer to the Estimate Order Set Pricing API for draw fees.</p>
+         */
         IsPriorityStage price(double price);
     }
 
@@ -265,6 +271,10 @@ public final class TimeSlot {
             return this;
         }
 
+        /**
+         * <p>Returns non-zero value only when customers bring their own at-home phlebotomy provider accounts. Otherwise, refer to the Estimate Order Set Pricing API for draw fees.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         @JsonSetter("price")
         public IsPriorityStage price(double price) {

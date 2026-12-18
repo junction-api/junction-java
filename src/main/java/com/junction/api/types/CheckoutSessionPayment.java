@@ -24,7 +24,11 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CheckoutSessionPayment.Builder.class)
 public final class CheckoutSessionPayment {
-    private final CheckoutSessionPaymentMethod method;
+    private final CheckoutSessionPaymentFlow flow;
+
+    private final Optional<Boolean> allowSpt;
+
+    private final Optional<String> patientExperience;
 
     private final Optional<String> successUrl;
 
@@ -33,11 +37,15 @@ public final class CheckoutSessionPayment {
     private final Map<String, Object> additionalProperties;
 
     private CheckoutSessionPayment(
-            CheckoutSessionPaymentMethod method,
+            CheckoutSessionPaymentFlow flow,
+            Optional<Boolean> allowSpt,
+            Optional<String> patientExperience,
             Optional<String> successUrl,
             Optional<String> cancelUrl,
             Map<String, Object> additionalProperties) {
-        this.method = method;
+        this.flow = flow;
+        this.allowSpt = allowSpt;
+        this.patientExperience = patientExperience;
         this.successUrl = successUrl;
         this.cancelUrl = cancelUrl;
         this.additionalProperties = additionalProperties;
@@ -51,13 +59,32 @@ public final class CheckoutSessionPayment {
     /**
      * @return ℹ️ This enum is non-exhaustive.
      */
-    @JsonProperty("method")
-    public CheckoutSessionPaymentMethod getMethod() {
-        return method;
+    @JsonProperty("flow")
+    public CheckoutSessionPaymentFlow getFlow() {
+        return flow;
     }
 
     /**
-     * @return Where the hosted checkout page redirects after a successful payment. Required for <code>checkout_session</code>, rejected for <code>payment_intent</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.
+     * @return Allow Stripe Shared Payment Token (SPT) submission for this PaymentIntent session. Defaults to false and is fixed at creation. SPT is Stripe's credential type: https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.
+     */
+    @JsonProperty("allow_spt")
+    public Optional<Boolean> getAllowSpt() {
+        return allowSpt;
+    }
+
+    /**
+     * @return ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<String> getPatientExperience() {
+        if (patientExperience == null) {
+            return Optional.empty();
+        }
+        return patientExperience;
+    }
+
+    /**
+     * @return Where the hosted checkout page redirects after a successful payment. Optional for <code>hosted_checkout</code>; omitted URLs keep the patient in Junction. Rejected for native payment flows. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.
      */
     @JsonIgnore
     public Optional<String> getSuccessUrl() {
@@ -68,7 +95,7 @@ public final class CheckoutSessionPayment {
     }
 
     /**
-     * @return Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>checkout_session</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.
+     * @return Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>hosted_checkout</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.
      */
     @JsonIgnore
     public Optional<String> getCancelUrl() {
@@ -76,6 +103,12 @@ public final class CheckoutSessionPayment {
             return Optional.empty();
         }
         return cancelUrl;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("patient_experience")
+    private Optional<String> _getPatientExperience() {
+        return patientExperience;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -102,12 +135,16 @@ public final class CheckoutSessionPayment {
     }
 
     private boolean equalTo(CheckoutSessionPayment other) {
-        return method.equals(other.method) && successUrl.equals(other.successUrl) && cancelUrl.equals(other.cancelUrl);
+        return flow.equals(other.flow)
+                && allowSpt.equals(other.allowSpt)
+                && patientExperience.equals(other.patientExperience)
+                && successUrl.equals(other.successUrl)
+                && cancelUrl.equals(other.cancelUrl);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.method, this.successUrl, this.cancelUrl);
+        return Objects.hash(this.flow, this.allowSpt, this.patientExperience, this.successUrl, this.cancelUrl);
     }
 
     @java.lang.Override
@@ -115,15 +152,15 @@ public final class CheckoutSessionPayment {
         return ObjectMappers.stringify(this);
     }
 
-    public static MethodStage builder() {
+    public static FlowStage builder() {
         return new Builder();
     }
 
-    public interface MethodStage {
+    public interface FlowStage {
         /**
          * <p>ℹ️ This enum is non-exhaustive.</p>
          */
-        _FinalStage method(@NotNull CheckoutSessionPaymentMethod method);
+        _FinalStage flow(@NotNull CheckoutSessionPaymentFlow flow);
 
         Builder from(CheckoutSessionPayment other);
     }
@@ -136,7 +173,23 @@ public final class CheckoutSessionPayment {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Where the hosted checkout page redirects after a successful payment. Required for <code>checkout_session</code>, rejected for <code>payment_intent</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.</p>
+         * <p>Allow Stripe Shared Payment Token (SPT) submission for this PaymentIntent session. Defaults to false and is fixed at creation. SPT is Stripe's credential type: https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.</p>
+         */
+        _FinalStage allowSpt(Optional<Boolean> allowSpt);
+
+        _FinalStage allowSpt(Boolean allowSpt);
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage patientExperience(Optional<String> patientExperience);
+
+        _FinalStage patientExperience(String patientExperience);
+
+        _FinalStage patientExperience(Nullable<String> patientExperience);
+
+        /**
+         * <p>Where the hosted checkout page redirects after a successful payment. Optional for <code>hosted_checkout</code>; omitted URLs keep the patient in Junction. Rejected for native payment flows. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.</p>
          */
         _FinalStage successUrl(Optional<String> successUrl);
 
@@ -145,7 +198,7 @@ public final class CheckoutSessionPayment {
         _FinalStage successUrl(Nullable<String> successUrl);
 
         /**
-         * <p>Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>checkout_session</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.</p>
+         * <p>Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>hosted_checkout</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.</p>
          */
         _FinalStage cancelUrl(Optional<String> cancelUrl);
 
@@ -155,12 +208,16 @@ public final class CheckoutSessionPayment {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements MethodStage, _FinalStage {
-        private CheckoutSessionPaymentMethod method;
+    public static final class Builder implements FlowStage, _FinalStage {
+        private CheckoutSessionPaymentFlow flow;
 
         private Optional<String> cancelUrl = Optional.empty();
 
         private Optional<String> successUrl = Optional.empty();
+
+        private Optional<String> patientExperience = Optional.empty();
+
+        private Optional<Boolean> allowSpt = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -169,7 +226,9 @@ public final class CheckoutSessionPayment {
 
         @java.lang.Override
         public Builder from(CheckoutSessionPayment other) {
-            method(other.getMethod());
+            flow(other.getFlow());
+            allowSpt(other.getAllowSpt());
+            patientExperience(other.getPatientExperience());
             successUrl(other.getSuccessUrl());
             cancelUrl(other.getCancelUrl());
             return this;
@@ -180,14 +239,14 @@ public final class CheckoutSessionPayment {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        @JsonSetter("method")
-        public _FinalStage method(@NotNull CheckoutSessionPaymentMethod method) {
-            this.method = Objects.requireNonNull(method, "method must not be null");
+        @JsonSetter("flow")
+        public _FinalStage flow(@NotNull CheckoutSessionPaymentFlow flow) {
+            this.flow = Objects.requireNonNull(flow, "flow must not be null");
             return this;
         }
 
         /**
-         * <p>Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>checkout_session</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.</p>
+         * <p>Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>hosted_checkout</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -203,7 +262,7 @@ public final class CheckoutSessionPayment {
         }
 
         /**
-         * <p>Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>checkout_session</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.</p>
+         * <p>Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>hosted_checkout</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -213,7 +272,7 @@ public final class CheckoutSessionPayment {
         }
 
         /**
-         * <p>Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>checkout_session</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.</p>
+         * <p>Where the hosted checkout page redirects when the patient cancels. Only accepted for <code>hosted_checkout</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "cancel_url", nulls = Nulls.SKIP)
@@ -223,7 +282,7 @@ public final class CheckoutSessionPayment {
         }
 
         /**
-         * <p>Where the hosted checkout page redirects after a successful payment. Required for <code>checkout_session</code>, rejected for <code>payment_intent</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.</p>
+         * <p>Where the hosted checkout page redirects after a successful payment. Optional for <code>hosted_checkout</code>; omitted URLs keep the patient in Junction. Rejected for native payment flows. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -239,7 +298,7 @@ public final class CheckoutSessionPayment {
         }
 
         /**
-         * <p>Where the hosted checkout page redirects after a successful payment. Required for <code>checkout_session</code>, rejected for <code>payment_intent</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.</p>
+         * <p>Where the hosted checkout page redirects after a successful payment. Optional for <code>hosted_checkout</code>; omitted URLs keep the patient in Junction. Rejected for native payment flows. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -249,7 +308,7 @@ public final class CheckoutSessionPayment {
         }
 
         /**
-         * <p>Where the hosted checkout page redirects after a successful payment. Required for <code>checkout_session</code>, rejected for <code>payment_intent</code>. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder still resolves to the Stripe session ID.</p>
+         * <p>Where the hosted checkout page redirects after a successful payment. Optional for <code>hosted_checkout</code>; omitted URLs keep the patient in Junction. Rejected for native payment flows. Include the literal <code>{JUNCTION_CHECKOUT_SESSION_ID}</code> anywhere in the URL to receive the Junction checkout session ID; Stripe's <code>{CHECKOUT_SESSION_ID}</code> placeholder resolves to the Stripe resource ID.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "success_url", nulls = Nulls.SKIP)
@@ -258,9 +317,66 @@ public final class CheckoutSessionPayment {
             return this;
         }
 
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage patientExperience(Nullable<String> patientExperience) {
+            if (patientExperience.isNull()) {
+                this.patientExperience = null;
+            } else if (patientExperience.isEmpty()) {
+                this.patientExperience = Optional.empty();
+            } else {
+                this.patientExperience = Optional.of(patientExperience.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage patientExperience(String patientExperience) {
+            this.patientExperience = Optional.ofNullable(patientExperience);
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "patient_experience", nulls = Nulls.SKIP)
+        public _FinalStage patientExperience(Optional<String> patientExperience) {
+            this.patientExperience = patientExperience;
+            return this;
+        }
+
+        /**
+         * <p>Allow Stripe Shared Payment Token (SPT) submission for this PaymentIntent session. Defaults to false and is fixed at creation. SPT is Stripe's credential type: https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage allowSpt(Boolean allowSpt) {
+            this.allowSpt = Optional.ofNullable(allowSpt);
+            return this;
+        }
+
+        /**
+         * <p>Allow Stripe Shared Payment Token (SPT) submission for this PaymentIntent session. Defaults to false and is fixed at creation. SPT is Stripe's credential type: https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "allow_spt", nulls = Nulls.SKIP)
+        public _FinalStage allowSpt(Optional<Boolean> allowSpt) {
+            this.allowSpt = allowSpt;
+            return this;
+        }
+
         @java.lang.Override
         public CheckoutSessionPayment build() {
-            return new CheckoutSessionPayment(method, successUrl, cancelUrl, additionalProperties);
+            return new CheckoutSessionPayment(
+                    flow, allowSpt, patientExperience, successUrl, cancelUrl, additionalProperties);
         }
 
         @java.lang.Override

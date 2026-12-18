@@ -5,31 +5,66 @@ package com.junction.api.resources.checkout.requests;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.junction.api.core.Nullable;
+import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = GetCheckoutSessionCheckoutRequest.Builder.class)
 public final class GetCheckoutSessionCheckoutRequest {
+    private final Optional<Boolean> includePayment;
+
     private final Map<String, Object> additionalProperties;
 
-    private GetCheckoutSessionCheckoutRequest(Map<String, Object> additionalProperties) {
+    private GetCheckoutSessionCheckoutRequest(
+            Optional<Boolean> includePayment, Map<String, Object> additionalProperties) {
+        this.includePayment = includePayment;
         this.additionalProperties = additionalProperties;
+    }
+
+    @JsonIgnore
+    public Optional<Boolean> getIncludePayment() {
+        if (includePayment == null) {
+            return Optional.empty();
+        }
+        return includePayment;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("include_payment")
+    private Optional<Boolean> _getIncludePayment() {
+        return includePayment;
     }
 
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof GetCheckoutSessionCheckoutRequest;
+        return other instanceof GetCheckoutSessionCheckoutRequest && equalTo((GetCheckoutSessionCheckoutRequest) other);
     }
 
     @JsonAnyGetter
     public Map<String, Object> getAdditionalProperties() {
         return this.additionalProperties;
+    }
+
+    private boolean equalTo(GetCheckoutSessionCheckoutRequest other) {
+        return includePayment.equals(other.includePayment);
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+        return Objects.hash(this.includePayment);
     }
 
     @java.lang.Override
@@ -43,17 +78,42 @@ public final class GetCheckoutSessionCheckoutRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<Boolean> includePayment = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         public Builder from(GetCheckoutSessionCheckoutRequest other) {
+            includePayment(other.getIncludePayment());
+            return this;
+        }
+
+        @JsonSetter(value = "include_payment", nulls = Nulls.SKIP)
+        public Builder includePayment(Optional<Boolean> includePayment) {
+            this.includePayment = includePayment;
+            return this;
+        }
+
+        public Builder includePayment(Boolean includePayment) {
+            this.includePayment = Optional.ofNullable(includePayment);
+            return this;
+        }
+
+        public Builder includePayment(Nullable<Boolean> includePayment) {
+            if (includePayment.isNull()) {
+                this.includePayment = null;
+            } else if (includePayment.isEmpty()) {
+                this.includePayment = Optional.empty();
+            } else {
+                this.includePayment = Optional.of(includePayment.get());
+            }
             return this;
         }
 
         public GetCheckoutSessionCheckoutRequest build() {
-            return new GetCheckoutSessionCheckoutRequest(additionalProperties);
+            return new GetCheckoutSessionCheckoutRequest(includePayment, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

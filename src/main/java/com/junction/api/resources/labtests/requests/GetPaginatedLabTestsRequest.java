@@ -17,6 +17,7 @@ import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import com.junction.api.resources.labtests.types.GetPaginatedLabTestsRequestOrderDirection;
 import com.junction.api.resources.labtests.types.GetPaginatedLabTestsRequestOrderKey;
+import com.junction.api.resources.labtests.types.GetPaginatedLabTestsRequestVisibility;
 import com.junction.api.types.LabTestCollectionMethod;
 import com.junction.api.types.LabTestGenerationMethodFilter;
 import com.junction.api.types.LabTestStatus;
@@ -40,7 +41,11 @@ public final class GetPaginatedLabTestsRequest {
 
     private final Optional<Boolean> includePricing;
 
+    private final Optional<String> pricing;
+
     private final Optional<String> labAccountId;
+
+    private final Optional<GetPaginatedLabTestsRequestVisibility> visibility;
 
     private final Optional<LabTestGenerationMethodFilter> generationMethod;
 
@@ -64,7 +69,9 @@ public final class GetPaginatedLabTestsRequest {
             Optional<Integer> labTestLimit,
             Optional<String> nextCursor,
             Optional<Boolean> includePricing,
+            Optional<String> pricing,
             Optional<String> labAccountId,
+            Optional<GetPaginatedLabTestsRequestVisibility> visibility,
             Optional<LabTestGenerationMethodFilter> generationMethod,
             Optional<String> labSlug,
             Optional<LabTestCollectionMethod> collectionMethod,
@@ -78,7 +85,9 @@ public final class GetPaginatedLabTestsRequest {
         this.labTestLimit = labTestLimit;
         this.nextCursor = nextCursor;
         this.includePricing = includePricing;
+        this.pricing = pricing;
         this.labAccountId = labAccountId;
+        this.visibility = visibility;
         this.generationMethod = generationMethod;
         this.labSlug = labSlug;
         this.collectionMethod = collectionMethod;
@@ -138,6 +147,14 @@ public final class GetPaginatedLabTestsRequest {
         return includePricing;
     }
 
+    @JsonIgnore
+    public Optional<String> getPricing() {
+        if (pricing == null) {
+            return Optional.empty();
+        }
+        return pricing;
+    }
+
     /**
      * @return The lab account ID. This lab account is used to determine the availability of markers and lab tests.
      */
@@ -149,8 +166,16 @@ public final class GetPaginatedLabTestsRequest {
         return labAccountId;
     }
 
+    @JsonIgnore
+    public Optional<GetPaginatedLabTestsRequestVisibility> getVisibility() {
+        if (visibility == null) {
+            return Optional.empty();
+        }
+        return visibility;
+    }
+
     /**
-     * @return Filter on whether auto-generated lab tests created by Vital, manually created lab tests, or all lab tests should be returned.
+     * @return Filter on whether auto-generated lab tests created by Junction, manually created lab tests, or all lab tests should be returned.
      */
     @JsonIgnore
     public Optional<LabTestGenerationMethodFilter> getGenerationMethod() {
@@ -251,9 +276,21 @@ public final class GetPaginatedLabTestsRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("pricing")
+    private Optional<String> _getPricing() {
+        return pricing;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("lab_account_id")
     private Optional<String> _getLabAccountId() {
         return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("visibility")
+    private Optional<GetPaginatedLabTestsRequestVisibility> _getVisibility() {
+        return visibility;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -315,7 +352,9 @@ public final class GetPaginatedLabTestsRequest {
                 && labTestLimit.equals(other.labTestLimit)
                 && nextCursor.equals(other.nextCursor)
                 && includePricing.equals(other.includePricing)
+                && pricing.equals(other.pricing)
                 && labAccountId.equals(other.labAccountId)
+                && visibility.equals(other.visibility)
                 && generationMethod.equals(other.generationMethod)
                 && labSlug.equals(other.labSlug)
                 && collectionMethod.equals(other.collectionMethod)
@@ -333,7 +372,9 @@ public final class GetPaginatedLabTestsRequest {
                 this.labTestLimit,
                 this.nextCursor,
                 this.includePricing,
+                this.pricing,
                 this.labAccountId,
+                this.visibility,
                 this.generationMethod,
                 this.labSlug,
                 this.collectionMethod,
@@ -364,7 +405,11 @@ public final class GetPaginatedLabTestsRequest {
 
         private Optional<Boolean> includePricing = Optional.empty();
 
+        private Optional<String> pricing = Optional.empty();
+
         private Optional<String> labAccountId = Optional.empty();
+
+        private Optional<GetPaginatedLabTestsRequestVisibility> visibility = Optional.empty();
 
         private Optional<LabTestGenerationMethodFilter> generationMethod = Optional.empty();
 
@@ -391,7 +436,9 @@ public final class GetPaginatedLabTestsRequest {
             labTestLimit(other.getLabTestLimit());
             nextCursor(other.getNextCursor());
             includePricing(other.getIncludePricing());
+            pricing(other.getPricing());
             labAccountId(other.getLabAccountId());
+            visibility(other.getVisibility());
             generationMethod(other.getGenerationMethod());
             labSlug(other.getLabSlug());
             collectionMethod(other.getCollectionMethod());
@@ -531,6 +578,28 @@ public final class GetPaginatedLabTestsRequest {
             return this;
         }
 
+        @JsonSetter(value = "pricing", nulls = Nulls.SKIP)
+        public Builder pricing(Optional<String> pricing) {
+            this.pricing = pricing;
+            return this;
+        }
+
+        public Builder pricing(String pricing) {
+            this.pricing = Optional.ofNullable(pricing);
+            return this;
+        }
+
+        public Builder pricing(Nullable<String> pricing) {
+            if (pricing.isNull()) {
+                this.pricing = null;
+            } else if (pricing.isEmpty()) {
+                this.pricing = Optional.empty();
+            } else {
+                this.pricing = Optional.of(pricing.get());
+            }
+            return this;
+        }
+
         /**
          * <p>The lab account ID. This lab account is used to determine the availability of markers and lab tests.</p>
          */
@@ -556,8 +625,30 @@ public final class GetPaginatedLabTestsRequest {
             return this;
         }
 
+        @JsonSetter(value = "visibility", nulls = Nulls.SKIP)
+        public Builder visibility(Optional<GetPaginatedLabTestsRequestVisibility> visibility) {
+            this.visibility = visibility;
+            return this;
+        }
+
+        public Builder visibility(GetPaginatedLabTestsRequestVisibility visibility) {
+            this.visibility = Optional.ofNullable(visibility);
+            return this;
+        }
+
+        public Builder visibility(Nullable<GetPaginatedLabTestsRequestVisibility> visibility) {
+            if (visibility.isNull()) {
+                this.visibility = null;
+            } else if (visibility.isEmpty()) {
+                this.visibility = Optional.empty();
+            } else {
+                this.visibility = Optional.of(visibility.get());
+            }
+            return this;
+        }
+
         /**
-         * <p>Filter on whether auto-generated lab tests created by Vital, manually created lab tests, or all lab tests should be returned.</p>
+         * <p>Filter on whether auto-generated lab tests created by Junction, manually created lab tests, or all lab tests should be returned.</p>
          */
         @JsonSetter(value = "generation_method", nulls = Nulls.SKIP)
         public Builder generationMethod(Optional<LabTestGenerationMethodFilter> generationMethod) {
@@ -732,7 +823,9 @@ public final class GetPaginatedLabTestsRequest {
                     labTestLimit,
                     nextCursor,
                     includePricing,
+                    pricing,
                     labAccountId,
+                    visibility,
                     generationMethod,
                     labSlug,
                     collectionMethod,

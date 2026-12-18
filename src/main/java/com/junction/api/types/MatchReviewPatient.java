@@ -32,6 +32,12 @@ public final class MatchReviewPatient {
 
     private final Optional<String> gender;
 
+    private final Optional<String> email;
+
+    private final Optional<String> phoneNumber;
+
+    private final Optional<RawResultPatientAddress> address;
+
     private final Map<String, Object> additionalProperties;
 
     private MatchReviewPatient(
@@ -39,11 +45,17 @@ public final class MatchReviewPatient {
             Optional<String> lastName,
             Optional<OffsetDateTime> dob,
             Optional<String> gender,
+            Optional<String> email,
+            Optional<String> phoneNumber,
+            Optional<RawResultPatientAddress> address,
             Map<String, Object> additionalProperties) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.dob = dob;
         this.gender = gender;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.address = address;
         this.additionalProperties = additionalProperties;
     }
 
@@ -79,6 +91,30 @@ public final class MatchReviewPatient {
         return gender;
     }
 
+    @JsonIgnore
+    public Optional<String> getEmail() {
+        if (email == null) {
+            return Optional.empty();
+        }
+        return email;
+    }
+
+    @JsonIgnore
+    public Optional<String> getPhoneNumber() {
+        if (phoneNumber == null) {
+            return Optional.empty();
+        }
+        return phoneNumber;
+    }
+
+    @JsonIgnore
+    public Optional<RawResultPatientAddress> getAddress() {
+        if (address == null) {
+            return Optional.empty();
+        }
+        return address;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("first_name")
     private Optional<String> _getFirstName() {
@@ -103,6 +139,24 @@ public final class MatchReviewPatient {
         return gender;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("email")
+    private Optional<String> _getEmail() {
+        return email;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("phone_number")
+    private Optional<String> _getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("address")
+    private Optional<RawResultPatientAddress> _getAddress() {
+        return address;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -118,12 +172,16 @@ public final class MatchReviewPatient {
         return firstName.equals(other.firstName)
                 && lastName.equals(other.lastName)
                 && dob.equals(other.dob)
-                && gender.equals(other.gender);
+                && gender.equals(other.gender)
+                && email.equals(other.email)
+                && phoneNumber.equals(other.phoneNumber)
+                && address.equals(other.address);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.firstName, this.lastName, this.dob, this.gender);
+        return Objects.hash(
+                this.firstName, this.lastName, this.dob, this.gender, this.email, this.phoneNumber, this.address);
     }
 
     @java.lang.Override
@@ -145,6 +203,12 @@ public final class MatchReviewPatient {
 
         private Optional<String> gender = Optional.empty();
 
+        private Optional<String> email = Optional.empty();
+
+        private Optional<String> phoneNumber = Optional.empty();
+
+        private Optional<RawResultPatientAddress> address = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -155,6 +219,9 @@ public final class MatchReviewPatient {
             lastName(other.getLastName());
             dob(other.getDob());
             gender(other.getGender());
+            email(other.getEmail());
+            phoneNumber(other.getPhoneNumber());
+            address(other.getAddress());
             return this;
         }
 
@@ -246,8 +313,75 @@ public final class MatchReviewPatient {
             return this;
         }
 
+        @JsonSetter(value = "email", nulls = Nulls.SKIP)
+        public Builder email(Optional<String> email) {
+            this.email = email;
+            return this;
+        }
+
+        public Builder email(String email) {
+            this.email = Optional.ofNullable(email);
+            return this;
+        }
+
+        public Builder email(Nullable<String> email) {
+            if (email.isNull()) {
+                this.email = null;
+            } else if (email.isEmpty()) {
+                this.email = Optional.empty();
+            } else {
+                this.email = Optional.of(email.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "phone_number", nulls = Nulls.SKIP)
+        public Builder phoneNumber(Optional<String> phoneNumber) {
+            this.phoneNumber = phoneNumber;
+            return this;
+        }
+
+        public Builder phoneNumber(String phoneNumber) {
+            this.phoneNumber = Optional.ofNullable(phoneNumber);
+            return this;
+        }
+
+        public Builder phoneNumber(Nullable<String> phoneNumber) {
+            if (phoneNumber.isNull()) {
+                this.phoneNumber = null;
+            } else if (phoneNumber.isEmpty()) {
+                this.phoneNumber = Optional.empty();
+            } else {
+                this.phoneNumber = Optional.of(phoneNumber.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "address", nulls = Nulls.SKIP)
+        public Builder address(Optional<RawResultPatientAddress> address) {
+            this.address = address;
+            return this;
+        }
+
+        public Builder address(RawResultPatientAddress address) {
+            this.address = Optional.ofNullable(address);
+            return this;
+        }
+
+        public Builder address(Nullable<RawResultPatientAddress> address) {
+            if (address.isNull()) {
+                this.address = null;
+            } else if (address.isEmpty()) {
+                this.address = Optional.empty();
+            } else {
+                this.address = Optional.of(address.get());
+            }
+            return this;
+        }
+
         public MatchReviewPatient build() {
-            return new MatchReviewPatient(firstName, lastName, dob, gender, additionalProperties);
+            return new MatchReviewPatient(
+                    firstName, lastName, dob, gender, email, phoneNumber, address, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

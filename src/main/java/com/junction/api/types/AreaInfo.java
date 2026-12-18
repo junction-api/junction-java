@@ -5,23 +5,29 @@ package com.junction.api.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.junction.api.core.Nullable;
+import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = AreaInfo.Builder.class)
 public final class AreaInfo {
     private final String zipCode;
+
+    private final Optional<String> state;
 
     private final PhlebotomyAreaInfo phlebotomy;
 
@@ -31,10 +37,12 @@ public final class AreaInfo {
 
     private AreaInfo(
             String zipCode,
+            Optional<String> state,
             PhlebotomyAreaInfo phlebotomy,
             Map<String, PscAreaInfo> centralLabs,
             Map<String, Object> additionalProperties) {
         this.zipCode = zipCode;
+        this.state = state;
         this.phlebotomy = phlebotomy;
         this.centralLabs = centralLabs;
         this.additionalProperties = additionalProperties;
@@ -45,6 +53,17 @@ public final class AreaInfo {
         return zipCode;
     }
 
+    /**
+     * @return State resolved from the ZIP code for billing availability.
+     */
+    @JsonIgnore
+    public Optional<String> getState() {
+        if (state == null) {
+            return Optional.empty();
+        }
+        return state;
+    }
+
     @JsonProperty("phlebotomy")
     public PhlebotomyAreaInfo getPhlebotomy() {
         return phlebotomy;
@@ -53,6 +72,12 @@ public final class AreaInfo {
     @JsonProperty("central_labs")
     public Map<String, PscAreaInfo> getCentralLabs() {
         return centralLabs;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("state")
+    private Optional<String> _getState() {
+        return state;
     }
 
     @java.lang.Override
@@ -68,13 +93,14 @@ public final class AreaInfo {
 
     private boolean equalTo(AreaInfo other) {
         return zipCode.equals(other.zipCode)
+                && state.equals(other.state)
                 && phlebotomy.equals(other.phlebotomy)
                 && centralLabs.equals(other.centralLabs);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.zipCode, this.phlebotomy, this.centralLabs);
+        return Objects.hash(this.zipCode, this.state, this.phlebotomy, this.centralLabs);
     }
 
     @java.lang.Override
@@ -103,6 +129,15 @@ public final class AreaInfo {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>State resolved from the ZIP code for billing availability.</p>
+         */
+        _FinalStage state(Optional<String> state);
+
+        _FinalStage state(String state);
+
+        _FinalStage state(Nullable<String> state);
+
         _FinalStage centralLabs(Map<String, PscAreaInfo> centralLabs);
 
         _FinalStage putAllCentralLabs(Map<String, PscAreaInfo> centralLabs);
@@ -118,6 +153,8 @@ public final class AreaInfo {
 
         private Map<String, PscAreaInfo> centralLabs = new LinkedHashMap<>();
 
+        private Optional<String> state = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -126,6 +163,7 @@ public final class AreaInfo {
         @java.lang.Override
         public Builder from(AreaInfo other) {
             zipCode(other.getZipCode());
+            state(other.getState());
             phlebotomy(other.getPhlebotomy());
             centralLabs(other.getCentralLabs());
             return this;
@@ -169,9 +207,45 @@ public final class AreaInfo {
             return this;
         }
 
+        /**
+         * <p>State resolved from the ZIP code for billing availability.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage state(Nullable<String> state) {
+            if (state.isNull()) {
+                this.state = null;
+            } else if (state.isEmpty()) {
+                this.state = Optional.empty();
+            } else {
+                this.state = Optional.of(state.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>State resolved from the ZIP code for billing availability.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage state(String state) {
+            this.state = Optional.ofNullable(state);
+            return this;
+        }
+
+        /**
+         * <p>State resolved from the ZIP code for billing availability.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "state", nulls = Nulls.SKIP)
+        public _FinalStage state(Optional<String> state) {
+            this.state = state;
+            return this;
+        }
+
         @java.lang.Override
         public AreaInfo build() {
-            return new AreaInfo(zipCode, phlebotomy, centralLabs, additionalProperties);
+            return new AreaInfo(zipCode, state, phlebotomy, centralLabs, additionalProperties);
         }
 
         @java.lang.Override

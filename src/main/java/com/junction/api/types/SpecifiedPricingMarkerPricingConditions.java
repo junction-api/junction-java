@@ -28,14 +28,22 @@ public final class SpecifiedPricingMarkerPricingConditions {
 
     private final Optional<List<PricingModifierMarkerPricingConditions>> modifiers;
 
+    private final Optional<VolumeAssumption> volumeAssumption;
+
+    private final Optional<List<VolumePricingTier>> volumePricing;
+
     private final Map<String, Object> additionalProperties;
 
     private SpecifiedPricingMarkerPricingConditions(
             int baseAmountMinor,
             Optional<List<PricingModifierMarkerPricingConditions>> modifiers,
+            Optional<VolumeAssumption> volumeAssumption,
+            Optional<List<VolumePricingTier>> volumePricing,
             Map<String, Object> additionalProperties) {
         this.baseAmountMinor = baseAmountMinor;
         this.modifiers = modifiers;
+        this.volumeAssumption = volumeAssumption;
+        this.volumePricing = volumePricing;
         this.additionalProperties = additionalProperties;
     }
 
@@ -55,10 +63,38 @@ public final class SpecifiedPricingMarkerPricingConditions {
         return modifiers;
     }
 
+    @JsonIgnore
+    public Optional<VolumeAssumption> getVolumeAssumption() {
+        if (volumeAssumption == null) {
+            return Optional.empty();
+        }
+        return volumeAssumption;
+    }
+
+    @JsonIgnore
+    public Optional<List<VolumePricingTier>> getVolumePricing() {
+        if (volumePricing == null) {
+            return Optional.empty();
+        }
+        return volumePricing;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("modifiers")
     private Optional<List<PricingModifierMarkerPricingConditions>> _getModifiers() {
         return modifiers;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("volume_assumption")
+    private Optional<VolumeAssumption> _getVolumeAssumption() {
+        return volumeAssumption;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("volume_pricing")
+    private Optional<List<VolumePricingTier>> _getVolumePricing() {
+        return volumePricing;
     }
 
     @java.lang.Override
@@ -74,12 +110,15 @@ public final class SpecifiedPricingMarkerPricingConditions {
     }
 
     private boolean equalTo(SpecifiedPricingMarkerPricingConditions other) {
-        return baseAmountMinor == other.baseAmountMinor && modifiers.equals(other.modifiers);
+        return baseAmountMinor == other.baseAmountMinor
+                && modifiers.equals(other.modifiers)
+                && volumeAssumption.equals(other.volumeAssumption)
+                && volumePricing.equals(other.volumePricing);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.baseAmountMinor, this.modifiers);
+        return Objects.hash(this.baseAmountMinor, this.modifiers, this.volumeAssumption, this.volumePricing);
     }
 
     @java.lang.Override
@@ -112,11 +151,27 @@ public final class SpecifiedPricingMarkerPricingConditions {
         _FinalStage modifiers(List<PricingModifierMarkerPricingConditions> modifiers);
 
         _FinalStage modifiers(Nullable<List<PricingModifierMarkerPricingConditions>> modifiers);
+
+        _FinalStage volumeAssumption(Optional<VolumeAssumption> volumeAssumption);
+
+        _FinalStage volumeAssumption(VolumeAssumption volumeAssumption);
+
+        _FinalStage volumeAssumption(Nullable<VolumeAssumption> volumeAssumption);
+
+        _FinalStage volumePricing(Optional<List<VolumePricingTier>> volumePricing);
+
+        _FinalStage volumePricing(List<VolumePricingTier> volumePricing);
+
+        _FinalStage volumePricing(Nullable<List<VolumePricingTier>> volumePricing);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements BaseAmountMinorStage, _FinalStage {
         private int baseAmountMinor;
+
+        private Optional<List<VolumePricingTier>> volumePricing = Optional.empty();
+
+        private Optional<VolumeAssumption> volumeAssumption = Optional.empty();
 
         private Optional<List<PricingModifierMarkerPricingConditions>> modifiers = Optional.empty();
 
@@ -129,6 +184,8 @@ public final class SpecifiedPricingMarkerPricingConditions {
         public Builder from(SpecifiedPricingMarkerPricingConditions other) {
             baseAmountMinor(other.getBaseAmountMinor());
             modifiers(other.getModifiers());
+            volumeAssumption(other.getVolumeAssumption());
+            volumePricing(other.getVolumePricing());
             return this;
         }
 
@@ -140,6 +197,56 @@ public final class SpecifiedPricingMarkerPricingConditions {
         @JsonSetter("base_amount_minor")
         public _FinalStage baseAmountMinor(int baseAmountMinor) {
             this.baseAmountMinor = baseAmountMinor;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage volumePricing(Nullable<List<VolumePricingTier>> volumePricing) {
+            if (volumePricing.isNull()) {
+                this.volumePricing = null;
+            } else if (volumePricing.isEmpty()) {
+                this.volumePricing = Optional.empty();
+            } else {
+                this.volumePricing = Optional.of(volumePricing.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage volumePricing(List<VolumePricingTier> volumePricing) {
+            this.volumePricing = Optional.ofNullable(volumePricing);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "volume_pricing", nulls = Nulls.SKIP)
+        public _FinalStage volumePricing(Optional<List<VolumePricingTier>> volumePricing) {
+            this.volumePricing = volumePricing;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage volumeAssumption(Nullable<VolumeAssumption> volumeAssumption) {
+            if (volumeAssumption.isNull()) {
+                this.volumeAssumption = null;
+            } else if (volumeAssumption.isEmpty()) {
+                this.volumeAssumption = Optional.empty();
+            } else {
+                this.volumeAssumption = Optional.of(volumeAssumption.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage volumeAssumption(VolumeAssumption volumeAssumption) {
+            this.volumeAssumption = Optional.ofNullable(volumeAssumption);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "volume_assumption", nulls = Nulls.SKIP)
+        public _FinalStage volumeAssumption(Optional<VolumeAssumption> volumeAssumption) {
+            this.volumeAssumption = volumeAssumption;
             return this;
         }
 
@@ -170,7 +277,8 @@ public final class SpecifiedPricingMarkerPricingConditions {
 
         @java.lang.Override
         public SpecifiedPricingMarkerPricingConditions build() {
-            return new SpecifiedPricingMarkerPricingConditions(baseAmountMinor, modifiers, additionalProperties);
+            return new SpecifiedPricingMarkerPricingConditions(
+                    baseAmountMinor, modifiers, volumeAssumption, volumePricing, additionalProperties);
         }
 
         @java.lang.Override
