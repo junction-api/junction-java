@@ -26,12 +26,14 @@ import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ClientFacingOrder.Builder.class)
-public final class ClientFacingOrder {
-    private final String userId;
+public final class ClientFacingOrder implements IClientFacingOrder {
+    private final Optional<String> userId;
 
     private final String id;
 
     private final String teamId;
+
+    private final Optional<String> labAccountId;
 
     private final Optional<ClientFacingPatientDetailsCompatible> patientDetails;
 
@@ -46,6 +48,8 @@ public final class ClientFacingOrder {
     private final Optional<String> notes;
 
     private final Optional<String> clinicalNotes;
+
+    private final Optional<PatientCommunicationOverride> patientCommunicationOverride;
 
     private final OffsetDateTime createdAt;
 
@@ -92,9 +96,10 @@ public final class ClientFacingOrder {
     private final Map<String, Object> additionalProperties;
 
     private ClientFacingOrder(
-            String userId,
+            Optional<String> userId,
             String id,
             String teamId,
+            Optional<String> labAccountId,
             Optional<ClientFacingPatientDetailsCompatible> patientDetails,
             Optional<PatientAddressCompatible> patientAddress,
             ClientFacingLabTest labTest,
@@ -102,6 +107,7 @@ public final class ClientFacingOrder {
             Optional<String> sampleId,
             Optional<String> notes,
             Optional<String> clinicalNotes,
+            Optional<PatientCommunicationOverride> patientCommunicationOverride,
             OffsetDateTime createdAt,
             OffsetDateTime updatedAt,
             List<ClientFacingOrderEvent> events,
@@ -127,6 +133,7 @@ public final class ClientFacingOrder {
         this.userId = userId;
         this.id = id;
         this.teamId = teamId;
+        this.labAccountId = labAccountId;
         this.patientDetails = patientDetails;
         this.patientAddress = patientAddress;
         this.labTest = labTest;
@@ -134,6 +141,7 @@ public final class ClientFacingOrder {
         this.sampleId = sampleId;
         this.notes = notes;
         this.clinicalNotes = clinicalNotes;
+        this.patientCommunicationOverride = patientCommunicationOverride;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.events = events;
@@ -159,17 +167,22 @@ public final class ClientFacingOrder {
     }
 
     /**
-     * @return User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.
+     * @return Junction user ID. Null for orders awaiting user assignment.
      */
-    @JsonProperty("user_id")
-    public String getUserId() {
+    @JsonIgnore
+    @java.lang.Override
+    public Optional<String> getUserId() {
+        if (userId == null) {
+            return Optional.empty();
+        }
         return userId;
     }
 
     /**
-     * @return The Vital Order ID
+     * @return The Junction Order ID
      */
     @JsonProperty("id")
+    @java.lang.Override
     public String getId() {
         return id;
     }
@@ -178,14 +191,25 @@ public final class ClientFacingOrder {
      * @return Your team id.
      */
     @JsonProperty("team_id")
+    @java.lang.Override
     public String getTeamId() {
         return teamId;
+    }
+
+    @JsonIgnore
+    @java.lang.Override
+    public Optional<String> getLabAccountId() {
+        if (labAccountId == null) {
+            return Optional.empty();
+        }
+        return labAccountId;
     }
 
     /**
      * @return Patient Details
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<ClientFacingPatientDetailsCompatible> getPatientDetails() {
         if (patientDetails == null) {
             return Optional.empty();
@@ -197,6 +221,7 @@ public final class ClientFacingOrder {
      * @return Patient Address
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<PatientAddressCompatible> getPatientAddress() {
         if (patientAddress == null) {
             return Optional.empty();
@@ -205,14 +230,16 @@ public final class ClientFacingOrder {
     }
 
     /**
-     * @return The Vital Test associated with the order
+     * @return The Junction Test associated with the order
      */
     @JsonProperty("lab_test")
+    @java.lang.Override
     public ClientFacingLabTest getLabTest() {
         return labTest;
     }
 
     @JsonProperty("details")
+    @java.lang.Override
     public ClientFacingOrderDetails getDetails() {
         return details;
     }
@@ -221,6 +248,7 @@ public final class ClientFacingOrder {
      * @return Sample ID
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getSampleId() {
         if (sampleId == null) {
             return Optional.empty();
@@ -232,6 +260,7 @@ public final class ClientFacingOrder {
      * @return Notes associated with the order
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getNotes() {
         if (notes == null) {
             return Optional.empty();
@@ -240,6 +269,7 @@ public final class ClientFacingOrder {
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getClinicalNotes() {
         if (clinicalNotes == null) {
             return Optional.empty();
@@ -248,9 +278,22 @@ public final class ClientFacingOrder {
     }
 
     /**
+     * @return Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.
+     */
+    @JsonIgnore
+    @java.lang.Override
+    public Optional<PatientCommunicationOverride> getPatientCommunicationOverride() {
+        if (patientCommunicationOverride == null) {
+            return Optional.empty();
+        }
+        return patientCommunicationOverride;
+    }
+
+    /**
      * @return When your order was created
      */
     @JsonProperty("created_at")
+    @java.lang.Override
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
@@ -259,11 +302,13 @@ public final class ClientFacingOrder {
      * @return When your order was last updated.
      */
     @JsonProperty("updated_at")
+    @java.lang.Override
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
     @JsonProperty("events")
+    @java.lang.Override
     public List<ClientFacingOrderEvent> getEvents() {
         return events;
     }
@@ -272,6 +317,7 @@ public final class ClientFacingOrder {
      * @return The top-level status of the latest event for this order. This field is deprecated. Please use <code>last_event</code> instead. ℹ️ This enum is non-exhaustive.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<OrderTopLevelStatus> getStatus() {
         if (status == null) {
             return Optional.empty();
@@ -283,11 +329,13 @@ public final class ClientFacingOrder {
      * @return The latest event in the order's lifecycle.
      */
     @JsonProperty("last_event")
+    @java.lang.Override
     public ClientFacingOrderEvent getLastEvent() {
         return lastEvent;
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<ClientFacingPhysician> getPhysician() {
         if (physician == null) {
             return Optional.empty();
@@ -296,9 +344,10 @@ public final class ClientFacingOrder {
     }
 
     /**
-     * @return Vital ID of the health insurance.
+     * @return Junction ID of the health insurance.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getHealthInsuranceId() {
         if (healthInsuranceId == null) {
             return Optional.empty();
@@ -310,6 +359,7 @@ public final class ClientFacingOrder {
      * @return DEPRECATED. Requistion form url.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getRequisitionFormUrl() {
         if (requisitionFormUrl == null) {
             return Optional.empty();
@@ -321,6 +371,7 @@ public final class ClientFacingOrder {
      * @return Defines whether order is priority or not. For some labs, this refers to a STAT order.
      */
     @JsonProperty("priority")
+    @java.lang.Override
     public Optional<Boolean> getPriority() {
         return priority;
     }
@@ -329,6 +380,7 @@ public final class ClientFacingOrder {
      * @return Shipping Details. For unregistered testkit orders.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<ShippingAddress> getShippingDetails() {
         if (shippingDetails == null) {
             return Optional.empty();
@@ -340,6 +392,7 @@ public final class ClientFacingOrder {
      * @return Schedule an Order to be processed in a future date.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getActivateBy() {
         if (activateBy == null) {
             return Optional.empty();
@@ -348,6 +401,7 @@ public final class ClientFacingOrder {
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getPassthrough() {
         if (passthrough == null) {
             return Optional.empty();
@@ -359,11 +413,13 @@ public final class ClientFacingOrder {
      * @return ℹ️ This enum is non-exhaustive.
      */
     @JsonProperty("billing_type")
+    @java.lang.Override
     public Optional<Billing> getBillingType() {
         return billingType;
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<List<String>> getIcdCodes() {
         if (icdCodes == null) {
             return Optional.empty();
@@ -375,6 +431,7 @@ public final class ClientFacingOrder {
      * @return Defines whether the order has an Advanced Beneficiary Notice (ABN) form or not.
      */
     @JsonProperty("has_abn")
+    @java.lang.Override
     public boolean getHasAbn() {
         return hasAbn;
     }
@@ -383,6 +440,7 @@ public final class ClientFacingOrder {
      * @return Interpretation of the order result. Can be one of (normal, abnormal, critical). ℹ️ This enum is non-exhaustive.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<Interpretation> getInterpretation() {
         if (interpretation == null) {
             return Optional.empty();
@@ -394,6 +452,7 @@ public final class ClientFacingOrder {
      * @return Defines whether the order result has missing biomarkers.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<Boolean> getHasMissingResults() {
         if (hasMissingResults == null) {
             return Optional.empty();
@@ -405,6 +464,7 @@ public final class ClientFacingOrder {
      * @return The common-case date by which the order result is expected to be available.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getExpectedResultByDate() {
         if (expectedResultByDate == null) {
             return Optional.empty();
@@ -416,6 +476,7 @@ public final class ClientFacingOrder {
      * @return The latest date by which the order result is expected to be available.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getWorstCaseResultByDate() {
         if (worstCaseResultByDate == null) {
             return Optional.empty();
@@ -427,6 +488,7 @@ public final class ClientFacingOrder {
      * @return ℹ️ This enum is non-exhaustive.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<OrderOrigin> getOrigin() {
         if (origin == null) {
             return Optional.empty();
@@ -435,11 +497,24 @@ public final class ClientFacingOrder {
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<ClientFacingOrderTransaction> getOrderTransaction() {
         if (orderTransaction == null) {
             return Optional.empty();
         }
         return orderTransaction;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("user_id")
+    private Optional<String> _getUserId() {
+        return userId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_account_id")
+    private Optional<String> _getLabAccountId() {
+        return labAccountId;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -470,6 +545,12 @@ public final class ClientFacingOrder {
     @JsonProperty("clinical_notes")
     private Optional<String> _getClinicalNotes() {
         return clinicalNotes;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("patient_communication_override")
+    private Optional<PatientCommunicationOverride> _getPatientCommunicationOverride() {
+        return patientCommunicationOverride;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -571,6 +652,7 @@ public final class ClientFacingOrder {
         return userId.equals(other.userId)
                 && id.equals(other.id)
                 && teamId.equals(other.teamId)
+                && labAccountId.equals(other.labAccountId)
                 && patientDetails.equals(other.patientDetails)
                 && patientAddress.equals(other.patientAddress)
                 && labTest.equals(other.labTest)
@@ -578,6 +660,7 @@ public final class ClientFacingOrder {
                 && sampleId.equals(other.sampleId)
                 && notes.equals(other.notes)
                 && clinicalNotes.equals(other.clinicalNotes)
+                && patientCommunicationOverride.equals(other.patientCommunicationOverride)
                 && createdAt.equals(other.createdAt)
                 && updatedAt.equals(other.updatedAt)
                 && events.equals(other.events)
@@ -607,6 +690,7 @@ public final class ClientFacingOrder {
                 this.userId,
                 this.id,
                 this.teamId,
+                this.labAccountId,
                 this.patientDetails,
                 this.patientAddress,
                 this.labTest,
@@ -614,6 +698,7 @@ public final class ClientFacingOrder {
                 this.sampleId,
                 this.notes,
                 this.clinicalNotes,
+                this.patientCommunicationOverride,
                 this.createdAt,
                 this.updatedAt,
                 this.events,
@@ -642,24 +727,17 @@ public final class ClientFacingOrder {
         return ObjectMappers.stringify(this);
     }
 
-    public static UserIdStage builder() {
+    public static IdStage builder() {
         return new Builder();
-    }
-
-    public interface UserIdStage {
-        /**
-         * <p>User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.</p>
-         */
-        IdStage userId(@NotNull String userId);
-
-        Builder from(ClientFacingOrder other);
     }
 
     public interface IdStage {
         /**
-         * <p>The Vital Order ID</p>
+         * <p>The Junction Order ID</p>
          */
         TeamIdStage id(@NotNull String id);
+
+        Builder from(ClientFacingOrder other);
     }
 
     public interface TeamIdStage {
@@ -671,7 +749,7 @@ public final class ClientFacingOrder {
 
     public interface LabTestStage {
         /**
-         * <p>The Vital Test associated with the order</p>
+         * <p>The Junction Test associated with the order</p>
          */
         DetailsStage labTest(@NotNull ClientFacingLabTest labTest);
     }
@@ -716,6 +794,21 @@ public final class ClientFacingOrder {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>Junction user ID. Null for orders awaiting user assignment.</p>
+         */
+        _FinalStage userId(Optional<String> userId);
+
+        _FinalStage userId(String userId);
+
+        _FinalStage userId(Nullable<String> userId);
+
+        _FinalStage labAccountId(Optional<String> labAccountId);
+
+        _FinalStage labAccountId(String labAccountId);
+
+        _FinalStage labAccountId(Nullable<String> labAccountId);
+
+        /**
          * <p>Patient Details</p>
          */
         _FinalStage patientDetails(Optional<ClientFacingPatientDetailsCompatible> patientDetails);
@@ -757,6 +850,15 @@ public final class ClientFacingOrder {
 
         _FinalStage clinicalNotes(Nullable<String> clinicalNotes);
 
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         */
+        _FinalStage patientCommunicationOverride(Optional<PatientCommunicationOverride> patientCommunicationOverride);
+
+        _FinalStage patientCommunicationOverride(PatientCommunicationOverride patientCommunicationOverride);
+
+        _FinalStage patientCommunicationOverride(Nullable<PatientCommunicationOverride> patientCommunicationOverride);
+
         _FinalStage events(List<ClientFacingOrderEvent> events);
 
         _FinalStage addEvents(ClientFacingOrderEvent events);
@@ -779,7 +881,7 @@ public final class ClientFacingOrder {
         _FinalStage physician(Nullable<ClientFacingPhysician> physician);
 
         /**
-         * <p>Vital ID of the health insurance.</p>
+         * <p>Junction ID of the health insurance.</p>
          */
         _FinalStage healthInsuranceId(Optional<String> healthInsuranceId);
 
@@ -894,8 +996,7 @@ public final class ClientFacingOrder {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements UserIdStage,
-                    IdStage,
+            implements IdStage,
                     TeamIdStage,
                     LabTestStage,
                     DetailsStage,
@@ -904,8 +1005,6 @@ public final class ClientFacingOrder {
                     LastEventStage,
                     HasAbnStage,
                     _FinalStage {
-        private String userId;
-
         private String id;
 
         private String teamId;
@@ -956,6 +1055,8 @@ public final class ClientFacingOrder {
 
         private List<ClientFacingOrderEvent> events = new ArrayList<>();
 
+        private Optional<PatientCommunicationOverride> patientCommunicationOverride = Optional.empty();
+
         private Optional<String> clinicalNotes = Optional.empty();
 
         private Optional<String> notes = Optional.empty();
@@ -965,6 +1066,10 @@ public final class ClientFacingOrder {
         private Optional<PatientAddressCompatible> patientAddress = Optional.empty();
 
         private Optional<ClientFacingPatientDetailsCompatible> patientDetails = Optional.empty();
+
+        private Optional<String> labAccountId = Optional.empty();
+
+        private Optional<String> userId = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -976,6 +1081,7 @@ public final class ClientFacingOrder {
             userId(other.getUserId());
             id(other.getId());
             teamId(other.getTeamId());
+            labAccountId(other.getLabAccountId());
             patientDetails(other.getPatientDetails());
             patientAddress(other.getPatientAddress());
             labTest(other.getLabTest());
@@ -983,6 +1089,7 @@ public final class ClientFacingOrder {
             sampleId(other.getSampleId());
             notes(other.getNotes());
             clinicalNotes(other.getClinicalNotes());
+            patientCommunicationOverride(other.getPatientCommunicationOverride());
             createdAt(other.getCreatedAt());
             updatedAt(other.getUpdatedAt());
             events(other.getEvents());
@@ -1008,18 +1115,7 @@ public final class ClientFacingOrder {
         }
 
         /**
-         * <p>User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("user_id")
-        public IdStage userId(@NotNull String userId) {
-            this.userId = Objects.requireNonNull(userId, "userId must not be null");
-            return this;
-        }
-
-        /**
-         * <p>The Vital Order ID</p>
+         * <p>The Junction Order ID</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1041,7 +1137,7 @@ public final class ClientFacingOrder {
         }
 
         /**
-         * <p>The Vital Test associated with the order</p>
+         * <p>The Junction Test associated with the order</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1506,7 +1602,7 @@ public final class ClientFacingOrder {
         }
 
         /**
-         * <p>Vital ID of the health insurance.</p>
+         * <p>Junction ID of the health insurance.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1522,7 +1618,7 @@ public final class ClientFacingOrder {
         }
 
         /**
-         * <p>Vital ID of the health insurance.</p>
+         * <p>Junction ID of the health insurance.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1532,7 +1628,7 @@ public final class ClientFacingOrder {
         }
 
         /**
-         * <p>Vital ID of the health insurance.</p>
+         * <p>Junction ID of the health insurance.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "health_insurance_id", nulls = Nulls.SKIP)
@@ -1623,6 +1719,44 @@ public final class ClientFacingOrder {
             if (events != null) {
                 this.events.addAll(events);
             }
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage patientCommunicationOverride(
+                Nullable<PatientCommunicationOverride> patientCommunicationOverride) {
+            if (patientCommunicationOverride.isNull()) {
+                this.patientCommunicationOverride = null;
+            } else if (patientCommunicationOverride.isEmpty()) {
+                this.patientCommunicationOverride = Optional.empty();
+            } else {
+                this.patientCommunicationOverride = Optional.of(patientCommunicationOverride.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage patientCommunicationOverride(PatientCommunicationOverride patientCommunicationOverride) {
+            this.patientCommunicationOverride = Optional.ofNullable(patientCommunicationOverride);
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "patient_communication_override", nulls = Nulls.SKIP)
+        public _FinalStage patientCommunicationOverride(
+                Optional<PatientCommunicationOverride> patientCommunicationOverride) {
+            this.patientCommunicationOverride = patientCommunicationOverride;
             return this;
         }
 
@@ -1796,11 +1930,73 @@ public final class ClientFacingOrder {
         }
 
         @java.lang.Override
+        public _FinalStage labAccountId(Nullable<String> labAccountId) {
+            if (labAccountId.isNull()) {
+                this.labAccountId = null;
+            } else if (labAccountId.isEmpty()) {
+                this.labAccountId = Optional.empty();
+            } else {
+                this.labAccountId = Optional.of(labAccountId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage labAccountId(String labAccountId) {
+            this.labAccountId = Optional.ofNullable(labAccountId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "lab_account_id", nulls = Nulls.SKIP)
+        public _FinalStage labAccountId(Optional<String> labAccountId) {
+            this.labAccountId = labAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Junction user ID. Null for orders awaiting user assignment.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage userId(Nullable<String> userId) {
+            if (userId.isNull()) {
+                this.userId = null;
+            } else if (userId.isEmpty()) {
+                this.userId = Optional.empty();
+            } else {
+                this.userId = Optional.of(userId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Junction user ID. Null for orders awaiting user assignment.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage userId(String userId) {
+            this.userId = Optional.ofNullable(userId);
+            return this;
+        }
+
+        /**
+         * <p>Junction user ID. Null for orders awaiting user assignment.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "user_id", nulls = Nulls.SKIP)
+        public _FinalStage userId(Optional<String> userId) {
+            this.userId = userId;
+            return this;
+        }
+
+        @java.lang.Override
         public ClientFacingOrder build() {
             return new ClientFacingOrder(
                     userId,
                     id,
                     teamId,
+                    labAccountId,
                     patientDetails,
                     patientAddress,
                     labTest,
@@ -1808,6 +2004,7 @@ public final class ClientFacingOrder {
                     sampleId,
                     notes,
                     clinicalNotes,
+                    patientCommunicationOverride,
                     createdAt,
                     updatedAt,
                     events,

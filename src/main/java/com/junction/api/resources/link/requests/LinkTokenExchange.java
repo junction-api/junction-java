@@ -58,7 +58,7 @@ public final class LinkTokenExchange {
     }
 
     /**
-     * @return User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.
+     * @return User id returned by Junction create user request. This id should be stored in your database against the user and used for all interactions with the Junction API.
      */
     @JsonProperty("user_id")
     public String getUserId() {
@@ -85,9 +85,9 @@ public final class LinkTokenExchange {
     }
 
     /**
-     * @return An allowlist of providers dictating what Vital Link Widget should show to the end user.
+     * @return An allowlist of providers dictating what Junction Link Widget should show to the end user.
      * If unspecified, all linkable providers are shown.
-     * <p>This has no effect on programmatic Vital Link API usage.</p>
+     * <p>This has no effect on programmatic Junction Link API usage.</p>
      */
     @JsonIgnore
     public Optional<List<Providers>> getFilterOnProviders() {
@@ -98,11 +98,11 @@ public final class LinkTokenExchange {
     }
 
     /**
-     * @return By default, Vital Link Widget input forms for password and email providers have in-built error handling.
-     * <p>Specifying <code>on_error=redirect</code> disables this Vital Link Widget UI behaviour — it would
+     * @return By default, Junction Link Widget input forms for password and email providers have in-built error handling.
+     * <p>Specifying <code>on_error=redirect</code> disables this Junction Link Widget UI behaviour — it would
      * instead redirect to your <code>redirect_url</code>, with Link Error parameters injected.</p>
      * <p>This has no effect on OAuth providers — they always redirect to your <code>redirect_url</code>. This also has
-     * no effect on programmatic Vital Link API usage.</p>
+     * no effect on programmatic Junction Link API usage.</p>
      */
     @JsonIgnore
     public Optional<String> getOnError() {
@@ -113,10 +113,10 @@ public final class LinkTokenExchange {
     }
 
     /**
-     * @return By default, Vital Link Widget closes the window or tab when the user taps the Close button.
+     * @return By default, Junction Link Widget closes the window or tab when the user taps the Close button.
      * <p>Specifying <code>on_close=redirect</code> would change the Close button behaviour to redirect to your <code>redirect_url</code>
      * with the <code>user_cancelled</code> error specified.</p>
-     * <p>This has no effect on programmatic Vital Link API usage.</p>
+     * <p>This has no effect on programmatic Junction Link API usage.</p>
      */
     @JsonIgnore
     public Optional<String> getOnClose() {
@@ -193,7 +193,7 @@ public final class LinkTokenExchange {
 
     public interface UserIdStage {
         /**
-         * <p>User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.</p>
+         * <p>User id returned by Junction create user request. This id should be stored in your database against the user and used for all interactions with the Junction API.</p>
          */
         _FinalStage userId(@NotNull String userId);
 
@@ -223,9 +223,9 @@ public final class LinkTokenExchange {
         _FinalStage redirectUrl(Nullable<String> redirectUrl);
 
         /**
-         * <p>An allowlist of providers dictating what Vital Link Widget should show to the end user.
+         * <p>An allowlist of providers dictating what Junction Link Widget should show to the end user.
          * If unspecified, all linkable providers are shown.</p>
-         * <p>This has no effect on programmatic Vital Link API usage.</p>
+         * <p>This has no effect on programmatic Junction Link API usage.</p>
          */
         _FinalStage filterOnProviders(Optional<List<Providers>> filterOnProviders);
 
@@ -234,11 +234,11 @@ public final class LinkTokenExchange {
         _FinalStage filterOnProviders(Nullable<List<Providers>> filterOnProviders);
 
         /**
-         * <p>By default, Vital Link Widget input forms for password and email providers have in-built error handling.</p>
-         * <p>Specifying <code>on_error=redirect</code> disables this Vital Link Widget UI behaviour — it would
+         * <p>By default, Junction Link Widget input forms for password and email providers have in-built error handling.</p>
+         * <p>Specifying <code>on_error=redirect</code> disables this Junction Link Widget UI behaviour — it would
          * instead redirect to your <code>redirect_url</code>, with Link Error parameters injected.</p>
          * <p>This has no effect on OAuth providers — they always redirect to your <code>redirect_url</code>. This also has
-         * no effect on programmatic Vital Link API usage.</p>
+         * no effect on programmatic Junction Link API usage.</p>
          */
         _FinalStage onError(Optional<String> onError);
 
@@ -247,10 +247,10 @@ public final class LinkTokenExchange {
         _FinalStage onError(Nullable<String> onError);
 
         /**
-         * <p>By default, Vital Link Widget closes the window or tab when the user taps the Close button.</p>
+         * <p>By default, Junction Link Widget closes the window or tab when the user taps the Close button.</p>
          * <p>Specifying <code>on_close=redirect</code> would change the Close button behaviour to redirect to your <code>redirect_url</code>
          * with the <code>user_cancelled</code> error specified.</p>
-         * <p>This has no effect on programmatic Vital Link API usage.</p>
+         * <p>This has no effect on programmatic Junction Link API usage.</p>
          */
         _FinalStage onClose(Optional<String> onClose);
 
@@ -290,7 +290,7 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.</p>
+         * <p>User id returned by Junction create user request. This id should be stored in your database against the user and used for all interactions with the Junction API.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -301,10 +301,10 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>By default, Vital Link Widget closes the window or tab when the user taps the Close button.</p>
+         * <p>By default, Junction Link Widget closes the window or tab when the user taps the Close button.</p>
          * <p>Specifying <code>on_close=redirect</code> would change the Close button behaviour to redirect to your <code>redirect_url</code>
          * with the <code>user_cancelled</code> error specified.</p>
-         * <p>This has no effect on programmatic Vital Link API usage.</p>
+         * <p>This has no effect on programmatic Junction Link API usage.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -320,10 +320,10 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>By default, Vital Link Widget closes the window or tab when the user taps the Close button.</p>
+         * <p>By default, Junction Link Widget closes the window or tab when the user taps the Close button.</p>
          * <p>Specifying <code>on_close=redirect</code> would change the Close button behaviour to redirect to your <code>redirect_url</code>
          * with the <code>user_cancelled</code> error specified.</p>
-         * <p>This has no effect on programmatic Vital Link API usage.</p>
+         * <p>This has no effect on programmatic Junction Link API usage.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -333,10 +333,10 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>By default, Vital Link Widget closes the window or tab when the user taps the Close button.</p>
+         * <p>By default, Junction Link Widget closes the window or tab when the user taps the Close button.</p>
          * <p>Specifying <code>on_close=redirect</code> would change the Close button behaviour to redirect to your <code>redirect_url</code>
          * with the <code>user_cancelled</code> error specified.</p>
-         * <p>This has no effect on programmatic Vital Link API usage.</p>
+         * <p>This has no effect on programmatic Junction Link API usage.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "on_close", nulls = Nulls.SKIP)
@@ -346,11 +346,11 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>By default, Vital Link Widget input forms for password and email providers have in-built error handling.</p>
-         * <p>Specifying <code>on_error=redirect</code> disables this Vital Link Widget UI behaviour — it would
+         * <p>By default, Junction Link Widget input forms for password and email providers have in-built error handling.</p>
+         * <p>Specifying <code>on_error=redirect</code> disables this Junction Link Widget UI behaviour — it would
          * instead redirect to your <code>redirect_url</code>, with Link Error parameters injected.</p>
          * <p>This has no effect on OAuth providers — they always redirect to your <code>redirect_url</code>. This also has
-         * no effect on programmatic Vital Link API usage.</p>
+         * no effect on programmatic Junction Link API usage.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -366,11 +366,11 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>By default, Vital Link Widget input forms for password and email providers have in-built error handling.</p>
-         * <p>Specifying <code>on_error=redirect</code> disables this Vital Link Widget UI behaviour — it would
+         * <p>By default, Junction Link Widget input forms for password and email providers have in-built error handling.</p>
+         * <p>Specifying <code>on_error=redirect</code> disables this Junction Link Widget UI behaviour — it would
          * instead redirect to your <code>redirect_url</code>, with Link Error parameters injected.</p>
          * <p>This has no effect on OAuth providers — they always redirect to your <code>redirect_url</code>. This also has
-         * no effect on programmatic Vital Link API usage.</p>
+         * no effect on programmatic Junction Link API usage.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -380,11 +380,11 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>By default, Vital Link Widget input forms for password and email providers have in-built error handling.</p>
-         * <p>Specifying <code>on_error=redirect</code> disables this Vital Link Widget UI behaviour — it would
+         * <p>By default, Junction Link Widget input forms for password and email providers have in-built error handling.</p>
+         * <p>Specifying <code>on_error=redirect</code> disables this Junction Link Widget UI behaviour — it would
          * instead redirect to your <code>redirect_url</code>, with Link Error parameters injected.</p>
          * <p>This has no effect on OAuth providers — they always redirect to your <code>redirect_url</code>. This also has
-         * no effect on programmatic Vital Link API usage.</p>
+         * no effect on programmatic Junction Link API usage.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "on_error", nulls = Nulls.SKIP)
@@ -394,9 +394,9 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>An allowlist of providers dictating what Vital Link Widget should show to the end user.
+         * <p>An allowlist of providers dictating what Junction Link Widget should show to the end user.
          * If unspecified, all linkable providers are shown.</p>
-         * <p>This has no effect on programmatic Vital Link API usage.</p>
+         * <p>This has no effect on programmatic Junction Link API usage.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -412,9 +412,9 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>An allowlist of providers dictating what Vital Link Widget should show to the end user.
+         * <p>An allowlist of providers dictating what Junction Link Widget should show to the end user.
          * If unspecified, all linkable providers are shown.</p>
-         * <p>This has no effect on programmatic Vital Link API usage.</p>
+         * <p>This has no effect on programmatic Junction Link API usage.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -424,9 +424,9 @@ public final class LinkTokenExchange {
         }
 
         /**
-         * <p>An allowlist of providers dictating what Vital Link Widget should show to the end user.
+         * <p>An allowlist of providers dictating what Junction Link Widget should show to the end user.
          * If unspecified, all linkable providers are shown.</p>
-         * <p>This has no effect on programmatic Vital Link API usage.</p>
+         * <p>This has no effect on programmatic Junction Link API usage.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "filter_on_providers", nulls = Nulls.SKIP)

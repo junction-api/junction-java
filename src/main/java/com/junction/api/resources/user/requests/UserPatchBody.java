@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.junction.api.core.Nullable;
 import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
+import com.junction.api.types.PreferredLanguage;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -33,6 +34,8 @@ public final class UserPatchBody {
 
     private final Optional<String> clientUserId;
 
+    private final Optional<PreferredLanguage> preferredLanguage;
+
     private final Map<String, Object> additionalProperties;
 
     private UserPatchBody(
@@ -41,12 +44,14 @@ public final class UserPatchBody {
             Optional<String> ingestionStart,
             Optional<String> ingestionEnd,
             Optional<String> clientUserId,
+            Optional<PreferredLanguage> preferredLanguage,
             Map<String, Object> additionalProperties) {
         this.fallbackTimeZone = fallbackTimeZone;
         this.fallbackBirthDate = fallbackBirthDate;
         this.ingestionStart = ingestionStart;
         this.ingestionEnd = ingestionEnd;
         this.clientUserId = clientUserId;
+        this.preferredLanguage = preferredLanguage;
         this.additionalProperties = additionalProperties;
     }
 
@@ -74,7 +79,7 @@ public final class UserPatchBody {
     }
 
     /**
-     * @return Starting bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.
+     * @return Starting bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.
      */
     @JsonIgnore
     public Optional<String> getIngestionStart() {
@@ -85,7 +90,7 @@ public final class UserPatchBody {
     }
 
     /**
-     * @return Ending bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.
+     * @return Ending bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.
      */
     @JsonIgnore
     public Optional<String> getIngestionEnd() {
@@ -104,6 +109,17 @@ public final class UserPatchBody {
             return Optional.empty();
         }
         return clientUserId;
+    }
+
+    /**
+     * @return Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<PreferredLanguage> getPreferredLanguage() {
+        if (preferredLanguage == null) {
+            return Optional.empty();
+        }
+        return preferredLanguage;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -136,6 +152,12 @@ public final class UserPatchBody {
         return clientUserId;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("preferred_language")
+    private Optional<PreferredLanguage> _getPreferredLanguage() {
+        return preferredLanguage;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -152,7 +174,8 @@ public final class UserPatchBody {
                 && fallbackBirthDate.equals(other.fallbackBirthDate)
                 && ingestionStart.equals(other.ingestionStart)
                 && ingestionEnd.equals(other.ingestionEnd)
-                && clientUserId.equals(other.clientUserId);
+                && clientUserId.equals(other.clientUserId)
+                && preferredLanguage.equals(other.preferredLanguage);
     }
 
     @java.lang.Override
@@ -162,7 +185,8 @@ public final class UserPatchBody {
                 this.fallbackBirthDate,
                 this.ingestionStart,
                 this.ingestionEnd,
-                this.clientUserId);
+                this.clientUserId,
+                this.preferredLanguage);
     }
 
     @java.lang.Override
@@ -186,6 +210,8 @@ public final class UserPatchBody {
 
         private Optional<String> clientUserId = Optional.empty();
 
+        private Optional<PreferredLanguage> preferredLanguage = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -197,6 +223,7 @@ public final class UserPatchBody {
             ingestionStart(other.getIngestionStart());
             ingestionEnd(other.getIngestionEnd());
             clientUserId(other.getClientUserId());
+            preferredLanguage(other.getPreferredLanguage());
             return this;
         }
 
@@ -252,7 +279,7 @@ public final class UserPatchBody {
         }
 
         /**
-         * <p>Starting bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Starting bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          */
         @JsonSetter(value = "ingestion_start", nulls = Nulls.SKIP)
         public Builder ingestionStart(Optional<String> ingestionStart) {
@@ -277,7 +304,7 @@ public final class UserPatchBody {
         }
 
         /**
-         * <p>Ending bound for user <a href="https://docs.tryvital.io/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
+         * <p>Ending bound for user <a href="https://docs.junction.com/wearables/providers/data-ingestion-bounds">data ingestion bounds</a>.</p>
          */
         @JsonSetter(value = "ingestion_end", nulls = Nulls.SKIP)
         public Builder ingestionEnd(Optional<String> ingestionEnd) {
@@ -326,6 +353,31 @@ public final class UserPatchBody {
             return this;
         }
 
+        /**
+         * <p>Language the patient prefers to be contacted in and to see the patient portal in, as a BCP 47 tag. Junction adds it to the patient portal links it generates, except embedded launch links, where the embedding partner sets the language. ℹ️ This enum is non-exhaustive.</p>
+         */
+        @JsonSetter(value = "preferred_language", nulls = Nulls.SKIP)
+        public Builder preferredLanguage(Optional<PreferredLanguage> preferredLanguage) {
+            this.preferredLanguage = preferredLanguage;
+            return this;
+        }
+
+        public Builder preferredLanguage(PreferredLanguage preferredLanguage) {
+            this.preferredLanguage = Optional.ofNullable(preferredLanguage);
+            return this;
+        }
+
+        public Builder preferredLanguage(Nullable<PreferredLanguage> preferredLanguage) {
+            if (preferredLanguage.isNull()) {
+                this.preferredLanguage = null;
+            } else if (preferredLanguage.isEmpty()) {
+                this.preferredLanguage = Optional.empty();
+            } else {
+                this.preferredLanguage = Optional.of(preferredLanguage.get());
+            }
+            return this;
+        }
+
         public UserPatchBody build() {
             return new UserPatchBody(
                     fallbackTimeZone,
@@ -333,6 +385,7 @@ public final class UserPatchBody {
                     ingestionStart,
                     ingestionEnd,
                     clientUserId,
+                    preferredLanguage,
                     additionalProperties);
         }
 

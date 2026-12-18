@@ -35,17 +35,11 @@ public final class CheckoutQuote {
 
     private final OffsetDateTime expiresAt;
 
-    private final LabTestCollectionMethod modality;
-
-    private final boolean priority;
-
-    private final String usState;
-
     private final OrderSetRequest orderSet;
 
-    private final List<WalkInCollectionNetworkSlug> walkInCollectionNetworks;
+    private final List<CheckoutQuoteVariant> variants;
 
-    private final List<CheckoutQuoteLineItem> lineItems;
+    private final Optional<PayoutTier> payoutTier;
 
     private final Map<String, Object> additionalProperties;
 
@@ -54,23 +48,17 @@ public final class CheckoutQuote {
             Optional<String> parentId,
             OffsetDateTime createdAt,
             OffsetDateTime expiresAt,
-            LabTestCollectionMethod modality,
-            boolean priority,
-            String usState,
             OrderSetRequest orderSet,
-            List<WalkInCollectionNetworkSlug> walkInCollectionNetworks,
-            List<CheckoutQuoteLineItem> lineItems,
+            List<CheckoutQuoteVariant> variants,
+            Optional<PayoutTier> payoutTier,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.parentId = parentId;
         this.createdAt = createdAt;
         this.expiresAt = expiresAt;
-        this.modality = modality;
-        this.priority = priority;
-        this.usState = usState;
         this.orderSet = orderSet;
-        this.walkInCollectionNetworks = walkInCollectionNetworks;
-        this.lineItems = lineItems;
+        this.variants = variants;
+        this.payoutTier = payoutTier;
         this.additionalProperties = additionalProperties;
     }
 
@@ -97,43 +85,37 @@ public final class CheckoutQuote {
         return expiresAt;
     }
 
-    /**
-     * @return ℹ️ This enum is non-exhaustive.
-     */
-    @JsonProperty("modality")
-    public LabTestCollectionMethod getModality() {
-        return modality;
-    }
-
-    @JsonProperty("priority")
-    public boolean getPriority() {
-        return priority;
-    }
-
-    @JsonProperty("us_state")
-    public String getUsState() {
-        return usState;
-    }
-
     @JsonProperty("order_set")
     public OrderSetRequest getOrderSet() {
         return orderSet;
     }
 
-    @JsonProperty("walk_in_collection_networks")
-    public List<WalkInCollectionNetworkSlug> getWalkInCollectionNetworks() {
-        return walkInCollectionNetworks;
+    @JsonProperty("variants")
+    public List<CheckoutQuoteVariant> getVariants() {
+        return variants;
     }
 
-    @JsonProperty("line_items")
-    public List<CheckoutQuoteLineItem> getLineItems() {
-        return lineItems;
+    /**
+     * @return ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<PayoutTier> getPayoutTier() {
+        if (payoutTier == null) {
+            return Optional.empty();
+        }
+        return payoutTier;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("parent_id")
     private Optional<String> _getParentId() {
         return parentId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payout_tier")
+    private Optional<PayoutTier> _getPayoutTier() {
+        return payoutTier;
     }
 
     @java.lang.Override
@@ -152,27 +134,15 @@ public final class CheckoutQuote {
                 && parentId.equals(other.parentId)
                 && createdAt.equals(other.createdAt)
                 && expiresAt.equals(other.expiresAt)
-                && modality.equals(other.modality)
-                && priority == other.priority
-                && usState.equals(other.usState)
                 && orderSet.equals(other.orderSet)
-                && walkInCollectionNetworks.equals(other.walkInCollectionNetworks)
-                && lineItems.equals(other.lineItems);
+                && variants.equals(other.variants)
+                && payoutTier.equals(other.payoutTier);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.id,
-                this.parentId,
-                this.createdAt,
-                this.expiresAt,
-                this.modality,
-                this.priority,
-                this.usState,
-                this.orderSet,
-                this.walkInCollectionNetworks,
-                this.lineItems);
+                this.id, this.parentId, this.createdAt, this.expiresAt, this.orderSet, this.variants, this.payoutTier);
     }
 
     @java.lang.Override
@@ -195,22 +165,7 @@ public final class CheckoutQuote {
     }
 
     public interface ExpiresAtStage {
-        ModalityStage expiresAt(@NotNull OffsetDateTime expiresAt);
-    }
-
-    public interface ModalityStage {
-        /**
-         * <p>ℹ️ This enum is non-exhaustive.</p>
-         */
-        PriorityStage modality(@NotNull LabTestCollectionMethod modality);
-    }
-
-    public interface PriorityStage {
-        UsStateStage priority(boolean priority);
-    }
-
-    public interface UsStateStage {
-        OrderSetStage usState(@NotNull String usState);
+        OrderSetStage expiresAt(@NotNull OffsetDateTime expiresAt);
     }
 
     public interface OrderSetStage {
@@ -230,46 +185,35 @@ public final class CheckoutQuote {
 
         _FinalStage parentId(Nullable<String> parentId);
 
-        _FinalStage walkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks);
+        _FinalStage variants(List<CheckoutQuoteVariant> variants);
 
-        _FinalStage addWalkInCollectionNetworks(WalkInCollectionNetworkSlug walkInCollectionNetworks);
+        _FinalStage addVariants(CheckoutQuoteVariant variants);
 
-        _FinalStage addAllWalkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks);
+        _FinalStage addAllVariants(List<CheckoutQuoteVariant> variants);
 
-        _FinalStage lineItems(List<CheckoutQuoteLineItem> lineItems);
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage payoutTier(Optional<PayoutTier> payoutTier);
 
-        _FinalStage addLineItems(CheckoutQuoteLineItem lineItems);
+        _FinalStage payoutTier(PayoutTier payoutTier);
 
-        _FinalStage addAllLineItems(List<CheckoutQuoteLineItem> lineItems);
+        _FinalStage payoutTier(Nullable<PayoutTier> payoutTier);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder
-            implements IdStage,
-                    CreatedAtStage,
-                    ExpiresAtStage,
-                    ModalityStage,
-                    PriorityStage,
-                    UsStateStage,
-                    OrderSetStage,
-                    _FinalStage {
+    public static final class Builder implements IdStage, CreatedAtStage, ExpiresAtStage, OrderSetStage, _FinalStage {
         private String id;
 
         private OffsetDateTime createdAt;
 
         private OffsetDateTime expiresAt;
 
-        private LabTestCollectionMethod modality;
-
-        private boolean priority;
-
-        private String usState;
-
         private OrderSetRequest orderSet;
 
-        private List<CheckoutQuoteLineItem> lineItems = new ArrayList<>();
+        private Optional<PayoutTier> payoutTier = Optional.empty();
 
-        private List<WalkInCollectionNetworkSlug> walkInCollectionNetworks = new ArrayList<>();
+        private List<CheckoutQuoteVariant> variants = new ArrayList<>();
 
         private Optional<String> parentId = Optional.empty();
 
@@ -284,12 +228,9 @@ public final class CheckoutQuote {
             parentId(other.getParentId());
             createdAt(other.getCreatedAt());
             expiresAt(other.getExpiresAt());
-            modality(other.getModality());
-            priority(other.getPriority());
-            usState(other.getUsState());
             orderSet(other.getOrderSet());
-            walkInCollectionNetworks(other.getWalkInCollectionNetworks());
-            lineItems(other.getLineItems());
+            variants(other.getVariants());
+            payoutTier(other.getPayoutTier());
             return this;
         }
 
@@ -309,33 +250,8 @@ public final class CheckoutQuote {
 
         @java.lang.Override
         @JsonSetter("expires_at")
-        public ModalityStage expiresAt(@NotNull OffsetDateTime expiresAt) {
+        public OrderSetStage expiresAt(@NotNull OffsetDateTime expiresAt) {
             this.expiresAt = Objects.requireNonNull(expiresAt, "expiresAt must not be null");
-            return this;
-        }
-
-        /**
-         * <p>ℹ️ This enum is non-exhaustive.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("modality")
-        public PriorityStage modality(@NotNull LabTestCollectionMethod modality) {
-            this.modality = Objects.requireNonNull(modality, "modality must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("priority")
-        public UsStateStage priority(boolean priority) {
-            this.priority = priority;
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("us_state")
-        public OrderSetStage usState(@NotNull String usState) {
-            this.usState = Objects.requireNonNull(usState, "usState must not be null");
             return this;
         }
 
@@ -346,50 +262,62 @@ public final class CheckoutQuote {
             return this;
         }
 
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
-        public _FinalStage addAllLineItems(List<CheckoutQuoteLineItem> lineItems) {
-            if (lineItems != null) {
-                this.lineItems.addAll(lineItems);
+        public _FinalStage payoutTier(Nullable<PayoutTier> payoutTier) {
+            if (payoutTier.isNull()) {
+                this.payoutTier = null;
+            } else if (payoutTier.isEmpty()) {
+                this.payoutTier = Optional.empty();
+            } else {
+                this.payoutTier = Optional.of(payoutTier.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payoutTier(PayoutTier payoutTier) {
+            this.payoutTier = Optional.ofNullable(payoutTier);
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payout_tier", nulls = Nulls.SKIP)
+        public _FinalStage payoutTier(Optional<PayoutTier> payoutTier) {
+            this.payoutTier = payoutTier;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAllVariants(List<CheckoutQuoteVariant> variants) {
+            if (variants != null) {
+                this.variants.addAll(variants);
             }
             return this;
         }
 
         @java.lang.Override
-        public _FinalStage addLineItems(CheckoutQuoteLineItem lineItems) {
-            this.lineItems.add(lineItems);
+        public _FinalStage addVariants(CheckoutQuoteVariant variants) {
+            this.variants.add(variants);
             return this;
         }
 
         @java.lang.Override
-        @JsonSetter(value = "line_items", nulls = Nulls.SKIP)
-        public _FinalStage lineItems(List<CheckoutQuoteLineItem> lineItems) {
-            this.lineItems.clear();
-            if (lineItems != null) {
-                this.lineItems.addAll(lineItems);
-            }
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addAllWalkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks) {
-            if (walkInCollectionNetworks != null) {
-                this.walkInCollectionNetworks.addAll(walkInCollectionNetworks);
-            }
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addWalkInCollectionNetworks(WalkInCollectionNetworkSlug walkInCollectionNetworks) {
-            this.walkInCollectionNetworks.add(walkInCollectionNetworks);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "walk_in_collection_networks", nulls = Nulls.SKIP)
-        public _FinalStage walkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks) {
-            this.walkInCollectionNetworks.clear();
-            if (walkInCollectionNetworks != null) {
-                this.walkInCollectionNetworks.addAll(walkInCollectionNetworks);
+        @JsonSetter(value = "variants", nulls = Nulls.SKIP)
+        public _FinalStage variants(List<CheckoutQuoteVariant> variants) {
+            this.variants.clear();
+            if (variants != null) {
+                this.variants.addAll(variants);
             }
             return this;
         }
@@ -422,17 +350,7 @@ public final class CheckoutQuote {
         @java.lang.Override
         public CheckoutQuote build() {
             return new CheckoutQuote(
-                    id,
-                    parentId,
-                    createdAt,
-                    expiresAt,
-                    modality,
-                    priority,
-                    usState,
-                    orderSet,
-                    walkInCollectionNetworks,
-                    lineItems,
-                    additionalProperties);
+                    id, parentId, createdAt, expiresAt, orderSet, variants, payoutTier, additionalProperties);
         }
 
         @java.lang.Override

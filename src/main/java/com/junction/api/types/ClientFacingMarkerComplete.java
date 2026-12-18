@@ -38,6 +38,8 @@ public final class ClientFacingMarkerComplete {
 
     private final Optional<String> providerId;
 
+    private final Optional<String> requiredLabAccountId;
+
     private final Optional<MarkerType> type;
 
     private final Optional<String> unit;
@@ -52,9 +54,25 @@ public final class ClientFacingMarkerComplete {
 
     private final Optional<Integer> worstCaseTatDays;
 
+    private final Optional<Integer> p50TatDaysPast7Days;
+
+    private final Optional<Integer> p50TatDaysPast90Days;
+
+    private final Optional<Integer> p90TatDaysPast7Days;
+
+    private final Optional<Integer> p90TatDaysPast90Days;
+
+    private final Optional<Integer> p95TatDaysPast7Days;
+
+    private final Optional<Integer> p95TatDaysPast90Days;
+
     private final Optional<Boolean> isOrderable;
 
+    private final Optional<List<String>> restrictions;
+
     private final List<ClientFacingResult> expectedResults;
+
+    private final Optional<List<ClientFacingMarkerComplete>> components;
 
     private final Map<String, Object> additionalProperties;
 
@@ -65,6 +83,7 @@ public final class ClientFacingMarkerComplete {
             Optional<String> description,
             Optional<Integer> labId,
             Optional<String> providerId,
+            Optional<String> requiredLabAccountId,
             Optional<MarkerType> type,
             Optional<String> unit,
             Optional<String> price,
@@ -72,8 +91,16 @@ public final class ClientFacingMarkerComplete {
             Optional<Boolean> aLaCarteEnabled,
             Optional<Integer> commonTatDays,
             Optional<Integer> worstCaseTatDays,
+            Optional<Integer> p50TatDaysPast7Days,
+            Optional<Integer> p50TatDaysPast90Days,
+            Optional<Integer> p90TatDaysPast7Days,
+            Optional<Integer> p90TatDaysPast90Days,
+            Optional<Integer> p95TatDaysPast7Days,
+            Optional<Integer> p95TatDaysPast90Days,
             Optional<Boolean> isOrderable,
+            Optional<List<String>> restrictions,
             List<ClientFacingResult> expectedResults,
+            Optional<List<ClientFacingMarkerComplete>> components,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.name = name;
@@ -81,6 +108,7 @@ public final class ClientFacingMarkerComplete {
         this.description = description;
         this.labId = labId;
         this.providerId = providerId;
+        this.requiredLabAccountId = requiredLabAccountId;
         this.type = type;
         this.unit = unit;
         this.price = price;
@@ -88,8 +116,16 @@ public final class ClientFacingMarkerComplete {
         this.aLaCarteEnabled = aLaCarteEnabled;
         this.commonTatDays = commonTatDays;
         this.worstCaseTatDays = worstCaseTatDays;
+        this.p50TatDaysPast7Days = p50TatDaysPast7Days;
+        this.p50TatDaysPast90Days = p50TatDaysPast90Days;
+        this.p90TatDaysPast7Days = p90TatDaysPast7Days;
+        this.p90TatDaysPast90Days = p90TatDaysPast90Days;
+        this.p95TatDaysPast7Days = p95TatDaysPast7Days;
+        this.p95TatDaysPast90Days = p95TatDaysPast90Days;
         this.isOrderable = isOrderable;
+        this.restrictions = restrictions;
         this.expectedResults = expectedResults;
+        this.components = components;
         this.additionalProperties = additionalProperties;
     }
 
@@ -132,6 +168,14 @@ public final class ClientFacingMarkerComplete {
         return providerId;
     }
 
+    @JsonIgnore
+    public Optional<String> getRequiredLabAccountId() {
+        if (requiredLabAccountId == null) {
+            return Optional.empty();
+        }
+        return requiredLabAccountId;
+    }
+
     /**
      * @return ℹ️ This enum is non-exhaustive.
      */
@@ -172,6 +216,9 @@ public final class ClientFacingMarkerComplete {
         return aLaCarteEnabled;
     }
 
+    /**
+     * @return Common turnaround time for this marker, in days. Uses the legacy estimate, or <code>p90_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.
+     */
     @JsonIgnore
     public Optional<Integer> getCommonTatDays() {
         if (commonTatDays == null) {
@@ -180,12 +227,81 @@ public final class ClientFacingMarkerComplete {
         return commonTatDays;
     }
 
+    /**
+     * @return Worst-case turnaround time for this marker, in days. Uses the legacy estimate, or <code>p95_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.
+     */
     @JsonIgnore
     public Optional<Integer> getWorstCaseTatDays() {
         if (worstCaseTatDays == null) {
             return Optional.empty();
         }
         return worstCaseTatDays;
+    }
+
+    /**
+     * @return 50th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.
+     */
+    @JsonIgnore
+    public Optional<Integer> getP50TatDaysPast7Days() {
+        if (p50TatDaysPast7Days == null) {
+            return Optional.empty();
+        }
+        return p50TatDaysPast7Days;
+    }
+
+    /**
+     * @return 50th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.
+     */
+    @JsonIgnore
+    public Optional<Integer> getP50TatDaysPast90Days() {
+        if (p50TatDaysPast90Days == null) {
+            return Optional.empty();
+        }
+        return p50TatDaysPast90Days;
+    }
+
+    /**
+     * @return 90th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.
+     */
+    @JsonIgnore
+    public Optional<Integer> getP90TatDaysPast7Days() {
+        if (p90TatDaysPast7Days == null) {
+            return Optional.empty();
+        }
+        return p90TatDaysPast7Days;
+    }
+
+    /**
+     * @return 90th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.
+     */
+    @JsonIgnore
+    public Optional<Integer> getP90TatDaysPast90Days() {
+        if (p90TatDaysPast90Days == null) {
+            return Optional.empty();
+        }
+        return p90TatDaysPast90Days;
+    }
+
+    /**
+     * @return 95th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.
+     */
+    @JsonIgnore
+    public Optional<Integer> getP95TatDaysPast7Days() {
+        if (p95TatDaysPast7Days == null) {
+            return Optional.empty();
+        }
+        return p95TatDaysPast7Days;
+    }
+
+    /**
+     * @return 95th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.
+     */
+    @JsonIgnore
+    public Optional<Integer> getP95TatDaysPast90Days() {
+        if (p95TatDaysPast90Days == null) {
+            return Optional.empty();
+        }
+        return p95TatDaysPast90Days;
     }
 
     @JsonIgnore
@@ -196,9 +312,28 @@ public final class ClientFacingMarkerComplete {
         return isOrderable;
     }
 
+    /**
+     * @return Catalog restrictions evaluated for the effective lab account. Currently reports at-home phlebotomy unavailability across all states. Null when not evaluated; an empty list means no supported catalog restriction applies. Patient-specific restrictions are checked when ordering.
+     */
+    @JsonIgnore
+    public Optional<List<String>> getRestrictions() {
+        if (restrictions == null) {
+            return Optional.empty();
+        }
+        return restrictions;
+    }
+
     @JsonProperty("expected_results")
     public List<ClientFacingResult> getExpectedResults() {
         return expectedResults;
+    }
+
+    @JsonIgnore
+    public Optional<List<ClientFacingMarkerComplete>> getComponents() {
+        if (components == null) {
+            return Optional.empty();
+        }
+        return components;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -217,6 +352,12 @@ public final class ClientFacingMarkerComplete {
     @JsonProperty("provider_id")
     private Optional<String> _getProviderId() {
         return providerId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("required_lab_account_id")
+    private Optional<String> _getRequiredLabAccountId() {
+        return requiredLabAccountId;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -256,9 +397,57 @@ public final class ClientFacingMarkerComplete {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p50_tat_days_past_7_days")
+    private Optional<Integer> _getP50TatDaysPast7Days() {
+        return p50TatDaysPast7Days;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p50_tat_days_past_90_days")
+    private Optional<Integer> _getP50TatDaysPast90Days() {
+        return p50TatDaysPast90Days;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p90_tat_days_past_7_days")
+    private Optional<Integer> _getP90TatDaysPast7Days() {
+        return p90TatDaysPast7Days;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p90_tat_days_past_90_days")
+    private Optional<Integer> _getP90TatDaysPast90Days() {
+        return p90TatDaysPast90Days;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p95_tat_days_past_7_days")
+    private Optional<Integer> _getP95TatDaysPast7Days() {
+        return p95TatDaysPast7Days;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p95_tat_days_past_90_days")
+    private Optional<Integer> _getP95TatDaysPast90Days() {
+        return p95TatDaysPast90Days;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("is_orderable")
     private Optional<Boolean> _getIsOrderable() {
         return isOrderable;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("restrictions")
+    private Optional<List<String>> _getRestrictions() {
+        return restrictions;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("components")
+    private Optional<List<ClientFacingMarkerComplete>> _getComponents() {
+        return components;
     }
 
     @java.lang.Override
@@ -279,6 +468,7 @@ public final class ClientFacingMarkerComplete {
                 && description.equals(other.description)
                 && labId.equals(other.labId)
                 && providerId.equals(other.providerId)
+                && requiredLabAccountId.equals(other.requiredLabAccountId)
                 && type.equals(other.type)
                 && unit.equals(other.unit)
                 && price.equals(other.price)
@@ -286,8 +476,16 @@ public final class ClientFacingMarkerComplete {
                 && aLaCarteEnabled.equals(other.aLaCarteEnabled)
                 && commonTatDays.equals(other.commonTatDays)
                 && worstCaseTatDays.equals(other.worstCaseTatDays)
+                && p50TatDaysPast7Days.equals(other.p50TatDaysPast7Days)
+                && p50TatDaysPast90Days.equals(other.p50TatDaysPast90Days)
+                && p90TatDaysPast7Days.equals(other.p90TatDaysPast7Days)
+                && p90TatDaysPast90Days.equals(other.p90TatDaysPast90Days)
+                && p95TatDaysPast7Days.equals(other.p95TatDaysPast7Days)
+                && p95TatDaysPast90Days.equals(other.p95TatDaysPast90Days)
                 && isOrderable.equals(other.isOrderable)
-                && expectedResults.equals(other.expectedResults);
+                && restrictions.equals(other.restrictions)
+                && expectedResults.equals(other.expectedResults)
+                && components.equals(other.components);
     }
 
     @java.lang.Override
@@ -299,6 +497,7 @@ public final class ClientFacingMarkerComplete {
                 this.description,
                 this.labId,
                 this.providerId,
+                this.requiredLabAccountId,
                 this.type,
                 this.unit,
                 this.price,
@@ -306,8 +505,16 @@ public final class ClientFacingMarkerComplete {
                 this.aLaCarteEnabled,
                 this.commonTatDays,
                 this.worstCaseTatDays,
+                this.p50TatDaysPast7Days,
+                this.p50TatDaysPast90Days,
+                this.p90TatDaysPast7Days,
+                this.p90TatDaysPast90Days,
+                this.p95TatDaysPast7Days,
+                this.p95TatDaysPast90Days,
                 this.isOrderable,
-                this.expectedResults);
+                this.restrictions,
+                this.expectedResults,
+                this.components);
     }
 
     @java.lang.Override
@@ -358,6 +565,12 @@ public final class ClientFacingMarkerComplete {
 
         _FinalStage providerId(Nullable<String> providerId);
 
+        _FinalStage requiredLabAccountId(Optional<String> requiredLabAccountId);
+
+        _FinalStage requiredLabAccountId(String requiredLabAccountId);
+
+        _FinalStage requiredLabAccountId(Nullable<String> requiredLabAccountId);
+
         /**
          * <p>ℹ️ This enum is non-exhaustive.</p>
          */
@@ -389,17 +602,77 @@ public final class ClientFacingMarkerComplete {
 
         _FinalStage aLaCarteEnabled(Boolean aLaCarteEnabled);
 
+        /**
+         * <p>Common turnaround time for this marker, in days. Uses the legacy estimate, or <code>p90_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.</p>
+         */
         _FinalStage commonTatDays(Optional<Integer> commonTatDays);
 
         _FinalStage commonTatDays(Integer commonTatDays);
 
         _FinalStage commonTatDays(Nullable<Integer> commonTatDays);
 
+        /**
+         * <p>Worst-case turnaround time for this marker, in days. Uses the legacy estimate, or <code>p95_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.</p>
+         */
         _FinalStage worstCaseTatDays(Optional<Integer> worstCaseTatDays);
 
         _FinalStage worstCaseTatDays(Integer worstCaseTatDays);
 
         _FinalStage worstCaseTatDays(Nullable<Integer> worstCaseTatDays);
+
+        /**
+         * <p>50th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        _FinalStage p50TatDaysPast7Days(Optional<Integer> p50TatDaysPast7Days);
+
+        _FinalStage p50TatDaysPast7Days(Integer p50TatDaysPast7Days);
+
+        _FinalStage p50TatDaysPast7Days(Nullable<Integer> p50TatDaysPast7Days);
+
+        /**
+         * <p>50th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        _FinalStage p50TatDaysPast90Days(Optional<Integer> p50TatDaysPast90Days);
+
+        _FinalStage p50TatDaysPast90Days(Integer p50TatDaysPast90Days);
+
+        _FinalStage p50TatDaysPast90Days(Nullable<Integer> p50TatDaysPast90Days);
+
+        /**
+         * <p>90th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        _FinalStage p90TatDaysPast7Days(Optional<Integer> p90TatDaysPast7Days);
+
+        _FinalStage p90TatDaysPast7Days(Integer p90TatDaysPast7Days);
+
+        _FinalStage p90TatDaysPast7Days(Nullable<Integer> p90TatDaysPast7Days);
+
+        /**
+         * <p>90th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        _FinalStage p90TatDaysPast90Days(Optional<Integer> p90TatDaysPast90Days);
+
+        _FinalStage p90TatDaysPast90Days(Integer p90TatDaysPast90Days);
+
+        _FinalStage p90TatDaysPast90Days(Nullable<Integer> p90TatDaysPast90Days);
+
+        /**
+         * <p>95th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        _FinalStage p95TatDaysPast7Days(Optional<Integer> p95TatDaysPast7Days);
+
+        _FinalStage p95TatDaysPast7Days(Integer p95TatDaysPast7Days);
+
+        _FinalStage p95TatDaysPast7Days(Nullable<Integer> p95TatDaysPast7Days);
+
+        /**
+         * <p>95th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        _FinalStage p95TatDaysPast90Days(Optional<Integer> p95TatDaysPast90Days);
+
+        _FinalStage p95TatDaysPast90Days(Integer p95TatDaysPast90Days);
+
+        _FinalStage p95TatDaysPast90Days(Nullable<Integer> p95TatDaysPast90Days);
 
         _FinalStage isOrderable(Optional<Boolean> isOrderable);
 
@@ -407,11 +680,26 @@ public final class ClientFacingMarkerComplete {
 
         _FinalStage isOrderable(Nullable<Boolean> isOrderable);
 
+        /**
+         * <p>Catalog restrictions evaluated for the effective lab account. Currently reports at-home phlebotomy unavailability across all states. Null when not evaluated; an empty list means no supported catalog restriction applies. Patient-specific restrictions are checked when ordering.</p>
+         */
+        _FinalStage restrictions(Optional<List<String>> restrictions);
+
+        _FinalStage restrictions(List<String> restrictions);
+
+        _FinalStage restrictions(Nullable<List<String>> restrictions);
+
         _FinalStage expectedResults(List<ClientFacingResult> expectedResults);
 
         _FinalStage addExpectedResults(ClientFacingResult expectedResults);
 
         _FinalStage addAllExpectedResults(List<ClientFacingResult> expectedResults);
+
+        _FinalStage components(Optional<List<ClientFacingMarkerComplete>> components);
+
+        _FinalStage components(List<ClientFacingMarkerComplete> components);
+
+        _FinalStage components(Nullable<List<ClientFacingMarkerComplete>> components);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -422,9 +710,25 @@ public final class ClientFacingMarkerComplete {
 
         private String slug;
 
+        private Optional<List<ClientFacingMarkerComplete>> components = Optional.empty();
+
         private List<ClientFacingResult> expectedResults = new ArrayList<>();
 
+        private Optional<List<String>> restrictions = Optional.empty();
+
         private Optional<Boolean> isOrderable = Optional.empty();
+
+        private Optional<Integer> p95TatDaysPast90Days = Optional.empty();
+
+        private Optional<Integer> p95TatDaysPast7Days = Optional.empty();
+
+        private Optional<Integer> p90TatDaysPast90Days = Optional.empty();
+
+        private Optional<Integer> p90TatDaysPast7Days = Optional.empty();
+
+        private Optional<Integer> p50TatDaysPast90Days = Optional.empty();
+
+        private Optional<Integer> p50TatDaysPast7Days = Optional.empty();
 
         private Optional<Integer> worstCaseTatDays = Optional.empty();
 
@@ -439,6 +743,8 @@ public final class ClientFacingMarkerComplete {
         private Optional<String> unit = Optional.empty();
 
         private Optional<MarkerType> type = Optional.empty();
+
+        private Optional<String> requiredLabAccountId = Optional.empty();
 
         private Optional<String> providerId = Optional.empty();
 
@@ -459,6 +765,7 @@ public final class ClientFacingMarkerComplete {
             description(other.getDescription());
             labId(other.getLabId());
             providerId(other.getProviderId());
+            requiredLabAccountId(other.getRequiredLabAccountId());
             type(other.getType());
             unit(other.getUnit());
             price(other.getPrice());
@@ -466,8 +773,16 @@ public final class ClientFacingMarkerComplete {
             aLaCarteEnabled(other.getALaCarteEnabled());
             commonTatDays(other.getCommonTatDays());
             worstCaseTatDays(other.getWorstCaseTatDays());
+            p50TatDaysPast7Days(other.getP50TatDaysPast7Days());
+            p50TatDaysPast90Days(other.getP50TatDaysPast90Days());
+            p90TatDaysPast7Days(other.getP90TatDaysPast7Days());
+            p90TatDaysPast90Days(other.getP90TatDaysPast90Days());
+            p95TatDaysPast7Days(other.getP95TatDaysPast7Days());
+            p95TatDaysPast90Days(other.getP95TatDaysPast90Days());
             isOrderable(other.getIsOrderable());
+            restrictions(other.getRestrictions());
             expectedResults(other.getExpectedResults());
+            components(other.getComponents());
             return this;
         }
 
@@ -493,6 +808,31 @@ public final class ClientFacingMarkerComplete {
         }
 
         @java.lang.Override
+        public _FinalStage components(Nullable<List<ClientFacingMarkerComplete>> components) {
+            if (components.isNull()) {
+                this.components = null;
+            } else if (components.isEmpty()) {
+                this.components = Optional.empty();
+            } else {
+                this.components = Optional.of(components.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage components(List<ClientFacingMarkerComplete> components) {
+            this.components = Optional.ofNullable(components);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "components", nulls = Nulls.SKIP)
+        public _FinalStage components(Optional<List<ClientFacingMarkerComplete>> components) {
+            this.components = components;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage addAllExpectedResults(List<ClientFacingResult> expectedResults) {
             if (expectedResults != null) {
                 this.expectedResults.addAll(expectedResults);
@@ -513,6 +853,42 @@ public final class ClientFacingMarkerComplete {
             if (expectedResults != null) {
                 this.expectedResults.addAll(expectedResults);
             }
+            return this;
+        }
+
+        /**
+         * <p>Catalog restrictions evaluated for the effective lab account. Currently reports at-home phlebotomy unavailability across all states. Null when not evaluated; an empty list means no supported catalog restriction applies. Patient-specific restrictions are checked when ordering.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage restrictions(Nullable<List<String>> restrictions) {
+            if (restrictions.isNull()) {
+                this.restrictions = null;
+            } else if (restrictions.isEmpty()) {
+                this.restrictions = Optional.empty();
+            } else {
+                this.restrictions = Optional.of(restrictions.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Catalog restrictions evaluated for the effective lab account. Currently reports at-home phlebotomy unavailability across all states. Null when not evaluated; an empty list means no supported catalog restriction applies. Patient-specific restrictions are checked when ordering.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage restrictions(List<String> restrictions) {
+            this.restrictions = Optional.ofNullable(restrictions);
+            return this;
+        }
+
+        /**
+         * <p>Catalog restrictions evaluated for the effective lab account. Currently reports at-home phlebotomy unavailability across all states. Null when not evaluated; an empty list means no supported catalog restriction applies. Patient-specific restrictions are checked when ordering.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "restrictions", nulls = Nulls.SKIP)
+        public _FinalStage restrictions(Optional<List<String>> restrictions) {
+            this.restrictions = restrictions;
             return this;
         }
 
@@ -541,6 +917,226 @@ public final class ClientFacingMarkerComplete {
             return this;
         }
 
+        /**
+         * <p>95th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p95TatDaysPast90Days(Nullable<Integer> p95TatDaysPast90Days) {
+            if (p95TatDaysPast90Days.isNull()) {
+                this.p95TatDaysPast90Days = null;
+            } else if (p95TatDaysPast90Days.isEmpty()) {
+                this.p95TatDaysPast90Days = Optional.empty();
+            } else {
+                this.p95TatDaysPast90Days = Optional.of(p95TatDaysPast90Days.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>95th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p95TatDaysPast90Days(Integer p95TatDaysPast90Days) {
+            this.p95TatDaysPast90Days = Optional.ofNullable(p95TatDaysPast90Days);
+            return this;
+        }
+
+        /**
+         * <p>95th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "p95_tat_days_past_90_days", nulls = Nulls.SKIP)
+        public _FinalStage p95TatDaysPast90Days(Optional<Integer> p95TatDaysPast90Days) {
+            this.p95TatDaysPast90Days = p95TatDaysPast90Days;
+            return this;
+        }
+
+        /**
+         * <p>95th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p95TatDaysPast7Days(Nullable<Integer> p95TatDaysPast7Days) {
+            if (p95TatDaysPast7Days.isNull()) {
+                this.p95TatDaysPast7Days = null;
+            } else if (p95TatDaysPast7Days.isEmpty()) {
+                this.p95TatDaysPast7Days = Optional.empty();
+            } else {
+                this.p95TatDaysPast7Days = Optional.of(p95TatDaysPast7Days.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>95th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p95TatDaysPast7Days(Integer p95TatDaysPast7Days) {
+            this.p95TatDaysPast7Days = Optional.ofNullable(p95TatDaysPast7Days);
+            return this;
+        }
+
+        /**
+         * <p>95th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "p95_tat_days_past_7_days", nulls = Nulls.SKIP)
+        public _FinalStage p95TatDaysPast7Days(Optional<Integer> p95TatDaysPast7Days) {
+            this.p95TatDaysPast7Days = p95TatDaysPast7Days;
+            return this;
+        }
+
+        /**
+         * <p>90th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p90TatDaysPast90Days(Nullable<Integer> p90TatDaysPast90Days) {
+            if (p90TatDaysPast90Days.isNull()) {
+                this.p90TatDaysPast90Days = null;
+            } else if (p90TatDaysPast90Days.isEmpty()) {
+                this.p90TatDaysPast90Days = Optional.empty();
+            } else {
+                this.p90TatDaysPast90Days = Optional.of(p90TatDaysPast90Days.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>90th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p90TatDaysPast90Days(Integer p90TatDaysPast90Days) {
+            this.p90TatDaysPast90Days = Optional.ofNullable(p90TatDaysPast90Days);
+            return this;
+        }
+
+        /**
+         * <p>90th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "p90_tat_days_past_90_days", nulls = Nulls.SKIP)
+        public _FinalStage p90TatDaysPast90Days(Optional<Integer> p90TatDaysPast90Days) {
+            this.p90TatDaysPast90Days = p90TatDaysPast90Days;
+            return this;
+        }
+
+        /**
+         * <p>90th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p90TatDaysPast7Days(Nullable<Integer> p90TatDaysPast7Days) {
+            if (p90TatDaysPast7Days.isNull()) {
+                this.p90TatDaysPast7Days = null;
+            } else if (p90TatDaysPast7Days.isEmpty()) {
+                this.p90TatDaysPast7Days = Optional.empty();
+            } else {
+                this.p90TatDaysPast7Days = Optional.of(p90TatDaysPast7Days.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>90th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p90TatDaysPast7Days(Integer p90TatDaysPast7Days) {
+            this.p90TatDaysPast7Days = Optional.ofNullable(p90TatDaysPast7Days);
+            return this;
+        }
+
+        /**
+         * <p>90th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "p90_tat_days_past_7_days", nulls = Nulls.SKIP)
+        public _FinalStage p90TatDaysPast7Days(Optional<Integer> p90TatDaysPast7Days) {
+            this.p90TatDaysPast7Days = p90TatDaysPast7Days;
+            return this;
+        }
+
+        /**
+         * <p>50th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p50TatDaysPast90Days(Nullable<Integer> p50TatDaysPast90Days) {
+            if (p50TatDaysPast90Days.isNull()) {
+                this.p50TatDaysPast90Days = null;
+            } else if (p50TatDaysPast90Days.isEmpty()) {
+                this.p50TatDaysPast90Days = Optional.empty();
+            } else {
+                this.p50TatDaysPast90Days = Optional.of(p50TatDaysPast90Days.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>50th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p50TatDaysPast90Days(Integer p50TatDaysPast90Days) {
+            this.p50TatDaysPast90Days = Optional.ofNullable(p50TatDaysPast90Days);
+            return this;
+        }
+
+        /**
+         * <p>50th percentile marker turnaround time for the 90-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "p50_tat_days_past_90_days", nulls = Nulls.SKIP)
+        public _FinalStage p50TatDaysPast90Days(Optional<Integer> p50TatDaysPast90Days) {
+            this.p50TatDaysPast90Days = p50TatDaysPast90Days;
+            return this;
+        }
+
+        /**
+         * <p>50th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p50TatDaysPast7Days(Nullable<Integer> p50TatDaysPast7Days) {
+            if (p50TatDaysPast7Days.isNull()) {
+                this.p50TatDaysPast7Days = null;
+            } else if (p50TatDaysPast7Days.isEmpty()) {
+                this.p50TatDaysPast7Days = Optional.empty();
+            } else {
+                this.p50TatDaysPast7Days = Optional.of(p50TatDaysPast7Days.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>50th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage p50TatDaysPast7Days(Integer p50TatDaysPast7Days) {
+            this.p50TatDaysPast7Days = Optional.ofNullable(p50TatDaysPast7Days);
+            return this;
+        }
+
+        /**
+         * <p>50th percentile marker turnaround time for the 7-day window, rounded up to days without a buffer. Omitted for legacy estimates; null when unavailable.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "p50_tat_days_past_7_days", nulls = Nulls.SKIP)
+        public _FinalStage p50TatDaysPast7Days(Optional<Integer> p50TatDaysPast7Days) {
+            this.p50TatDaysPast7Days = p50TatDaysPast7Days;
+            return this;
+        }
+
+        /**
+         * <p>Worst-case turnaround time for this marker, in days. Uses the legacy estimate, or <code>p95_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage worstCaseTatDays(Nullable<Integer> worstCaseTatDays) {
             if (worstCaseTatDays.isNull()) {
@@ -553,12 +1149,19 @@ public final class ClientFacingMarkerComplete {
             return this;
         }
 
+        /**
+         * <p>Worst-case turnaround time for this marker, in days. Uses the legacy estimate, or <code>p95_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage worstCaseTatDays(Integer worstCaseTatDays) {
             this.worstCaseTatDays = Optional.ofNullable(worstCaseTatDays);
             return this;
         }
 
+        /**
+         * <p>Worst-case turnaround time for this marker, in days. Uses the legacy estimate, or <code>p95_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "worst_case_tat_days", nulls = Nulls.SKIP)
         public _FinalStage worstCaseTatDays(Optional<Integer> worstCaseTatDays) {
@@ -566,6 +1169,10 @@ public final class ClientFacingMarkerComplete {
             return this;
         }
 
+        /**
+         * <p>Common turnaround time for this marker, in days. Uses the legacy estimate, or <code>p90_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage commonTatDays(Nullable<Integer> commonTatDays) {
             if (commonTatDays.isNull()) {
@@ -578,12 +1185,19 @@ public final class ClientFacingMarkerComplete {
             return this;
         }
 
+        /**
+         * <p>Common turnaround time for this marker, in days. Uses the legacy estimate, or <code>p90_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage commonTatDays(Integer commonTatDays) {
             this.commonTatDays = Optional.ofNullable(commonTatDays);
             return this;
         }
 
+        /**
+         * <p>Common turnaround time for this marker, in days. Uses the legacy estimate, or <code>p90_tat_days_past_90_days</code> when percentile fields are included. Null when unavailable.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "common_tat_days", nulls = Nulls.SKIP)
         public _FinalStage commonTatDays(Optional<Integer> commonTatDays) {
@@ -716,6 +1330,31 @@ public final class ClientFacingMarkerComplete {
         }
 
         @java.lang.Override
+        public _FinalStage requiredLabAccountId(Nullable<String> requiredLabAccountId) {
+            if (requiredLabAccountId.isNull()) {
+                this.requiredLabAccountId = null;
+            } else if (requiredLabAccountId.isEmpty()) {
+                this.requiredLabAccountId = Optional.empty();
+            } else {
+                this.requiredLabAccountId = Optional.of(requiredLabAccountId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage requiredLabAccountId(String requiredLabAccountId) {
+            this.requiredLabAccountId = Optional.ofNullable(requiredLabAccountId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "required_lab_account_id", nulls = Nulls.SKIP)
+        public _FinalStage requiredLabAccountId(Optional<String> requiredLabAccountId) {
+            this.requiredLabAccountId = requiredLabAccountId;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage providerId(Nullable<String> providerId) {
             if (providerId.isNull()) {
                 this.providerId = null;
@@ -799,6 +1438,7 @@ public final class ClientFacingMarkerComplete {
                     description,
                     labId,
                     providerId,
+                    requiredLabAccountId,
                     type,
                     unit,
                     price,
@@ -806,8 +1446,16 @@ public final class ClientFacingMarkerComplete {
                     aLaCarteEnabled,
                     commonTatDays,
                     worstCaseTatDays,
+                    p50TatDaysPast7Days,
+                    p50TatDaysPast90Days,
+                    p90TatDaysPast7Days,
+                    p90TatDaysPast90Days,
+                    p95TatDaysPast7Days,
+                    p95TatDaysPast90Days,
                     isOrderable,
+                    restrictions,
                     expectedResults,
+                    components,
                     additionalProperties);
         }
 
