@@ -15,30 +15,53 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.junction.api.core.Nullable;
 import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
+import com.junction.api.types.PhlebotomyAppointmentCancellationReasonCode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest.Builder.class)
 public final class ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest {
-    private final String cancellationReasonId;
+    private final Optional<PhlebotomyAppointmentCancellationReasonCode> cancellationReason;
+
+    private final Optional<String> cancellationReasonId;
 
     private final Optional<String> notes;
 
     private final Map<String, Object> additionalProperties;
 
     private ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest(
-            String cancellationReasonId, Optional<String> notes, Map<String, Object> additionalProperties) {
+            Optional<PhlebotomyAppointmentCancellationReasonCode> cancellationReason,
+            Optional<String> cancellationReasonId,
+            Optional<String> notes,
+            Map<String, Object> additionalProperties) {
+        this.cancellationReason = cancellationReason;
         this.cancellationReasonId = cancellationReasonId;
         this.notes = notes;
         this.additionalProperties = additionalProperties;
     }
 
-    @JsonProperty("cancellation_reason_id")
-    public String getCancellationReasonId() {
+    /**
+     * @return Why the appointment is being cancelled: a <code>code</code> from the order's cancellation reasons. Unrelated to the <code>cancellation_reason</code> of a cancelled appointment event, which has its own values. ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<PhlebotomyAppointmentCancellationReasonCode> getCancellationReason() {
+        if (cancellationReason == null) {
+            return Optional.empty();
+        }
+        return cancellationReason;
+    }
+
+    /**
+     * @return Deprecated. Use <code>cancellation_reason</code> instead. Mutually exclusive with <code>cancellation_reason</code>.
+     */
+    @JsonIgnore
+    public Optional<String> getCancellationReasonId() {
+        if (cancellationReasonId == null) {
+            return Optional.empty();
+        }
         return cancellationReasonId;
     }
 
@@ -48,6 +71,18 @@ public final class ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCa
             return Optional.empty();
         }
         return notes;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cancellation_reason")
+    private Optional<PhlebotomyAppointmentCancellationReasonCode> _getCancellationReason() {
+        return cancellationReason;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cancellation_reason_id")
+    private Optional<String> _getCancellationReasonId() {
+        return cancellationReasonId;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -69,12 +104,14 @@ public final class ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCa
     }
 
     private boolean equalTo(ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest other) {
-        return cancellationReasonId.equals(other.cancellationReasonId) && notes.equals(other.notes);
+        return cancellationReason.equals(other.cancellationReason)
+                && cancellationReasonId.equals(other.cancellationReasonId)
+                && notes.equals(other.notes);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.cancellationReasonId, this.notes);
+        return Objects.hash(this.cancellationReason, this.cancellationReasonId, this.notes);
     }
 
     @java.lang.Override
@@ -82,33 +119,15 @@ public final class ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCa
         return ObjectMappers.stringify(this);
     }
 
-    public static CancellationReasonIdStage builder() {
+    public static Builder builder() {
         return new Builder();
     }
 
-    public interface CancellationReasonIdStage {
-        _FinalStage cancellationReasonId(@NotNull String cancellationReasonId);
-
-        Builder from(ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest other);
-    }
-
-    public interface _FinalStage {
-        ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        _FinalStage notes(Optional<String> notes);
-
-        _FinalStage notes(String notes);
-
-        _FinalStage notes(Nullable<String> notes);
-    }
-
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements CancellationReasonIdStage, _FinalStage {
-        private String cancellationReasonId;
+    public static final class Builder {
+        private Optional<PhlebotomyAppointmentCancellationReasonCode> cancellationReason = Optional.empty();
+
+        private Optional<String> cancellationReasonId = Optional.empty();
 
         private Optional<String> notes = Optional.empty();
 
@@ -117,23 +136,75 @@ public final class ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCa
 
         private Builder() {}
 
-        @java.lang.Override
         public Builder from(ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest other) {
+            cancellationReason(other.getCancellationReason());
             cancellationReasonId(other.getCancellationReasonId());
             notes(other.getNotes());
             return this;
         }
 
-        @java.lang.Override
-        @JsonSetter("cancellation_reason_id")
-        public _FinalStage cancellationReasonId(@NotNull String cancellationReasonId) {
-            this.cancellationReasonId =
-                    Objects.requireNonNull(cancellationReasonId, "cancellationReasonId must not be null");
+        /**
+         * <p>Why the appointment is being cancelled: a <code>code</code> from the order's cancellation reasons. Unrelated to the <code>cancellation_reason</code> of a cancelled appointment event, which has its own values. ℹ️ This enum is non-exhaustive.</p>
+         */
+        @JsonSetter(value = "cancellation_reason", nulls = Nulls.SKIP)
+        public Builder cancellationReason(Optional<PhlebotomyAppointmentCancellationReasonCode> cancellationReason) {
+            this.cancellationReason = cancellationReason;
             return this;
         }
 
-        @java.lang.Override
-        public _FinalStage notes(Nullable<String> notes) {
+        public Builder cancellationReason(PhlebotomyAppointmentCancellationReasonCode cancellationReason) {
+            this.cancellationReason = Optional.ofNullable(cancellationReason);
+            return this;
+        }
+
+        public Builder cancellationReason(Nullable<PhlebotomyAppointmentCancellationReasonCode> cancellationReason) {
+            if (cancellationReason.isNull()) {
+                this.cancellationReason = null;
+            } else if (cancellationReason.isEmpty()) {
+                this.cancellationReason = Optional.empty();
+            } else {
+                this.cancellationReason = Optional.of(cancellationReason.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Deprecated. Use <code>cancellation_reason</code> instead. Mutually exclusive with <code>cancellation_reason</code>.</p>
+         */
+        @JsonSetter(value = "cancellation_reason_id", nulls = Nulls.SKIP)
+        public Builder cancellationReasonId(Optional<String> cancellationReasonId) {
+            this.cancellationReasonId = cancellationReasonId;
+            return this;
+        }
+
+        public Builder cancellationReasonId(String cancellationReasonId) {
+            this.cancellationReasonId = Optional.ofNullable(cancellationReasonId);
+            return this;
+        }
+
+        public Builder cancellationReasonId(Nullable<String> cancellationReasonId) {
+            if (cancellationReasonId.isNull()) {
+                this.cancellationReasonId = null;
+            } else if (cancellationReasonId.isEmpty()) {
+                this.cancellationReasonId = Optional.empty();
+            } else {
+                this.cancellationReasonId = Optional.of(cancellationReasonId.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "notes", nulls = Nulls.SKIP)
+        public Builder notes(Optional<String> notes) {
+            this.notes = notes;
+            return this;
+        }
+
+        public Builder notes(String notes) {
+            this.notes = Optional.ofNullable(notes);
+            return this;
+        }
+
+        public Builder notes(Nullable<String> notes) {
             if (notes.isNull()) {
                 this.notes = null;
             } else if (notes.isEmpty()) {
@@ -144,32 +215,16 @@ public final class ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCa
             return this;
         }
 
-        @java.lang.Override
-        public _FinalStage notes(String notes) {
-            this.notes = Optional.ofNullable(notes);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "notes", nulls = Nulls.SKIP)
-        public _FinalStage notes(Optional<String> notes) {
-            this.notes = notes;
-            return this;
-        }
-
-        @java.lang.Override
         public ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest build() {
             return new ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest(
-                    cancellationReasonId, notes, additionalProperties);
+                    cancellationReason, cancellationReasonId, notes, additionalProperties);
         }
 
-        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
-        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

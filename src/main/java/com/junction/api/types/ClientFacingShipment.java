@@ -64,7 +64,7 @@ public final class ClientFacingShipment {
     }
 
     /**
-     * @return The Vital Shipment ID
+     * @return The Junction Shipment ID
      */
     @JsonProperty("id")
     public String getId() {
@@ -138,7 +138,7 @@ public final class ClientFacingShipment {
     }
 
     /**
-     * @return Notes associated to the Vital shipment
+     * @return Notes associated to the Junction shipment
      */
     @JsonIgnore
     public Optional<String> getNotes() {
@@ -236,7 +236,7 @@ public final class ClientFacingShipment {
 
     public interface IdStage {
         /**
-         * <p>The Vital Shipment ID</p>
+         * <p>The Junction Shipment ID</p>
          */
         _FinalStage id(@NotNull String id);
 
@@ -305,7 +305,7 @@ public final class ClientFacingShipment {
         _FinalStage inboundCourier(Nullable<String> inboundCourier);
 
         /**
-         * <p>Notes associated to the Vital shipment</p>
+         * <p>Notes associated to the Junction shipment</p>
          */
         _FinalStage notes(Optional<String> notes);
 
@@ -351,7 +351,7 @@ public final class ClientFacingShipment {
         }
 
         /**
-         * <p>The Vital Shipment ID</p>
+         * <p>The Junction Shipment ID</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -362,7 +362,7 @@ public final class ClientFacingShipment {
         }
 
         /**
-         * <p>Notes associated to the Vital shipment</p>
+         * <p>Notes associated to the Junction shipment</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -378,7 +378,7 @@ public final class ClientFacingShipment {
         }
 
         /**
-         * <p>Notes associated to the Vital shipment</p>
+         * <p>Notes associated to the Junction shipment</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -388,7 +388,7 @@ public final class ClientFacingShipment {
         }
 
         /**
-         * <p>Notes associated to the Vital shipment</p>
+         * <p>Notes associated to the Junction shipment</p>
          */
         @java.lang.Override
         @JsonSetter(value = "notes", nulls = Nulls.SKIP)

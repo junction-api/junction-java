@@ -29,16 +29,20 @@ public final class AcceptUnmatchedResultBody {
 
     private final Optional<String> note;
 
+    private final Optional<Boolean> useResultDemographics;
+
     private final Map<String, Object> additionalProperties;
 
     private AcceptUnmatchedResultBody(
             Optional<String> userId,
             Optional<String> orderId,
             Optional<String> note,
+            Optional<Boolean> useResultDemographics,
             Map<String, Object> additionalProperties) {
         this.userId = userId;
         this.orderId = orderId;
         this.note = note;
+        this.useResultDemographics = useResultDemographics;
         this.additionalProperties = additionalProperties;
     }
 
@@ -64,6 +68,11 @@ public final class AcceptUnmatchedResultBody {
             return Optional.empty();
         }
         return note;
+    }
+
+    @JsonProperty("use_result_demographics")
+    public Optional<Boolean> getUseResultDemographics() {
+        return useResultDemographics;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -96,12 +105,15 @@ public final class AcceptUnmatchedResultBody {
     }
 
     private boolean equalTo(AcceptUnmatchedResultBody other) {
-        return userId.equals(other.userId) && orderId.equals(other.orderId) && note.equals(other.note);
+        return userId.equals(other.userId)
+                && orderId.equals(other.orderId)
+                && note.equals(other.note)
+                && useResultDemographics.equals(other.useResultDemographics);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.userId, this.orderId, this.note);
+        return Objects.hash(this.userId, this.orderId, this.note, this.useResultDemographics);
     }
 
     @java.lang.Override
@@ -121,6 +133,8 @@ public final class AcceptUnmatchedResultBody {
 
         private Optional<String> note = Optional.empty();
 
+        private Optional<Boolean> useResultDemographics = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -130,6 +144,7 @@ public final class AcceptUnmatchedResultBody {
             userId(other.getUserId());
             orderId(other.getOrderId());
             note(other.getNote());
+            useResultDemographics(other.getUseResultDemographics());
             return this;
         }
 
@@ -199,8 +214,19 @@ public final class AcceptUnmatchedResultBody {
             return this;
         }
 
+        @JsonSetter(value = "use_result_demographics", nulls = Nulls.SKIP)
+        public Builder useResultDemographics(Optional<Boolean> useResultDemographics) {
+            this.useResultDemographics = useResultDemographics;
+            return this;
+        }
+
+        public Builder useResultDemographics(Boolean useResultDemographics) {
+            this.useResultDemographics = Optional.ofNullable(useResultDemographics);
+            return this;
+        }
+
         public AcceptUnmatchedResultBody build() {
-            return new AcceptUnmatchedResultBody(userId, orderId, note, additionalProperties);
+            return new AcceptUnmatchedResultBody(userId, orderId, note, useResultDemographics, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

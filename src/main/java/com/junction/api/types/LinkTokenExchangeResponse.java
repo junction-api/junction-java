@@ -32,7 +32,7 @@ public final class LinkTokenExchangeResponse {
     }
 
     /**
-     * @return A short-lived Vital Link token for your Custom Link Widget to communicate with the Vital API.
+     * @return A short-lived Junction Link token for your Custom Link Widget to communicate with the Junction API.
      */
     @JsonProperty("link_token")
     public String getLinkToken() {
@@ -40,7 +40,7 @@ public final class LinkTokenExchangeResponse {
     }
 
     /**
-     * @return The web browser link to launch the default Vital Link experience. If you requested the token for one specific provider, the link would redirect directly to the provider authentication flow. Otherwise, the user would be presented with a list of providers based on your team and token configurations.
+     * @return The web browser link to launch the default Junction Link experience. If you requested the token for one specific provider, the link would redirect directly to the provider authentication flow. Otherwise, the user would be presented with a list of providers based on your team and token configurations.
      */
     @JsonProperty("link_web_url")
     public String getLinkWebUrl() {
@@ -78,7 +78,7 @@ public final class LinkTokenExchangeResponse {
 
     public interface LinkTokenStage {
         /**
-         * <p>A short-lived Vital Link token for your Custom Link Widget to communicate with the Vital API.</p>
+         * <p>A short-lived Junction Link token for your Custom Link Widget to communicate with the Junction API.</p>
          */
         LinkWebUrlStage linkToken(@NotNull String linkToken);
 
@@ -87,7 +87,7 @@ public final class LinkTokenExchangeResponse {
 
     public interface LinkWebUrlStage {
         /**
-         * <p>The web browser link to launch the default Vital Link experience. If you requested the token for one specific provider, the link would redirect directly to the provider authentication flow. Otherwise, the user would be presented with a list of providers based on your team and token configurations.</p>
+         * <p>The web browser link to launch the default Junction Link experience. If you requested the token for one specific provider, the link would redirect directly to the provider authentication flow. Otherwise, the user would be presented with a list of providers based on your team and token configurations.</p>
          */
         _FinalStage linkWebUrl(@NotNull String linkWebUrl);
     }
@@ -119,7 +119,7 @@ public final class LinkTokenExchangeResponse {
         }
 
         /**
-         * <p>A short-lived Vital Link token for your Custom Link Widget to communicate with the Vital API.</p>
+         * <p>A short-lived Junction Link token for your Custom Link Widget to communicate with the Junction API.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -130,7 +130,7 @@ public final class LinkTokenExchangeResponse {
         }
 
         /**
-         * <p>The web browser link to launch the default Vital Link experience. If you requested the token for one specific provider, the link would redirect directly to the provider authentication flow. Otherwise, the user would be presented with a list of providers based on your team and token configurations.</p>
+         * <p>The web browser link to launch the default Junction Link experience. If you requested the token for one specific provider, the link would redirect directly to the provider authentication flow. Otherwise, the user would be presented with a list of providers based on your team and token configurations.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

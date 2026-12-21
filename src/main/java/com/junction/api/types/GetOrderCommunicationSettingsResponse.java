@@ -23,12 +23,15 @@ public final class GetOrderCommunicationSettingsResponse {
 
     private final boolean smsEnabled;
 
+    private final boolean smsRemindersEnabled;
+
     private final Map<String, Object> additionalProperties;
 
     private GetOrderCommunicationSettingsResponse(
-            String orderId, boolean smsEnabled, Map<String, Object> additionalProperties) {
+            String orderId, boolean smsEnabled, boolean smsRemindersEnabled, Map<String, Object> additionalProperties) {
         this.orderId = orderId;
         this.smsEnabled = smsEnabled;
+        this.smsRemindersEnabled = smsRemindersEnabled;
         this.additionalProperties = additionalProperties;
     }
 
@@ -40,6 +43,11 @@ public final class GetOrderCommunicationSettingsResponse {
     @JsonProperty("sms_enabled")
     public boolean getSmsEnabled() {
         return smsEnabled;
+    }
+
+    @JsonProperty("sms_reminders_enabled")
+    public boolean getSmsRemindersEnabled() {
+        return smsRemindersEnabled;
     }
 
     @java.lang.Override
@@ -55,12 +63,14 @@ public final class GetOrderCommunicationSettingsResponse {
     }
 
     private boolean equalTo(GetOrderCommunicationSettingsResponse other) {
-        return orderId.equals(other.orderId) && smsEnabled == other.smsEnabled;
+        return orderId.equals(other.orderId)
+                && smsEnabled == other.smsEnabled
+                && smsRemindersEnabled == other.smsRemindersEnabled;
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.orderId, this.smsEnabled);
+        return Objects.hash(this.orderId, this.smsEnabled, this.smsRemindersEnabled);
     }
 
     @java.lang.Override
@@ -79,7 +89,11 @@ public final class GetOrderCommunicationSettingsResponse {
     }
 
     public interface SmsEnabledStage {
-        _FinalStage smsEnabled(boolean smsEnabled);
+        SmsRemindersEnabledStage smsEnabled(boolean smsEnabled);
+    }
+
+    public interface SmsRemindersEnabledStage {
+        _FinalStage smsRemindersEnabled(boolean smsRemindersEnabled);
     }
 
     public interface _FinalStage {
@@ -91,10 +105,12 @@ public final class GetOrderCommunicationSettingsResponse {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements OrderIdStage, SmsEnabledStage, _FinalStage {
+    public static final class Builder implements OrderIdStage, SmsEnabledStage, SmsRemindersEnabledStage, _FinalStage {
         private String orderId;
 
         private boolean smsEnabled;
+
+        private boolean smsRemindersEnabled;
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -105,6 +121,7 @@ public final class GetOrderCommunicationSettingsResponse {
         public Builder from(GetOrderCommunicationSettingsResponse other) {
             orderId(other.getOrderId());
             smsEnabled(other.getSmsEnabled());
+            smsRemindersEnabled(other.getSmsRemindersEnabled());
             return this;
         }
 
@@ -117,14 +134,22 @@ public final class GetOrderCommunicationSettingsResponse {
 
         @java.lang.Override
         @JsonSetter("sms_enabled")
-        public _FinalStage smsEnabled(boolean smsEnabled) {
+        public SmsRemindersEnabledStage smsEnabled(boolean smsEnabled) {
             this.smsEnabled = smsEnabled;
             return this;
         }
 
         @java.lang.Override
+        @JsonSetter("sms_reminders_enabled")
+        public _FinalStage smsRemindersEnabled(boolean smsRemindersEnabled) {
+            this.smsRemindersEnabled = smsRemindersEnabled;
+            return this;
+        }
+
+        @java.lang.Override
         public GetOrderCommunicationSettingsResponse build() {
-            return new GetOrderCommunicationSettingsResponse(orderId, smsEnabled, additionalProperties);
+            return new GetOrderCommunicationSettingsResponse(
+                    orderId, smsEnabled, smsRemindersEnabled, additionalProperties);
         }
 
         @java.lang.Override

@@ -30,16 +30,20 @@ public final class SimulationFlags {
 
     private final Optional<Boolean> hasMissingResults;
 
+    private final Optional<SimulationDataSource> dataSource;
+
     private final Map<String, Object> additionalProperties;
 
     private SimulationFlags(
             Optional<Interpretation> interpretation,
             Optional<List<ResultType>> resultTypes,
             Optional<Boolean> hasMissingResults,
+            Optional<SimulationDataSource> dataSource,
             Map<String, Object> additionalProperties) {
         this.interpretation = interpretation;
         this.resultTypes = resultTypes;
         this.hasMissingResults = hasMissingResults;
+        this.dataSource = dataSource;
         this.additionalProperties = additionalProperties;
     }
 
@@ -65,6 +69,14 @@ public final class SimulationFlags {
             return Optional.empty();
         }
         return hasMissingResults;
+    }
+
+    /**
+     * @return ℹ️ This enum is non-exhaustive.
+     */
+    @JsonProperty("data_source")
+    public Optional<SimulationDataSource> getDataSource() {
+        return dataSource;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -93,12 +105,13 @@ public final class SimulationFlags {
     private boolean equalTo(SimulationFlags other) {
         return interpretation.equals(other.interpretation)
                 && resultTypes.equals(other.resultTypes)
-                && hasMissingResults.equals(other.hasMissingResults);
+                && hasMissingResults.equals(other.hasMissingResults)
+                && dataSource.equals(other.dataSource);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.interpretation, this.resultTypes, this.hasMissingResults);
+        return Objects.hash(this.interpretation, this.resultTypes, this.hasMissingResults, this.dataSource);
     }
 
     @java.lang.Override
@@ -118,6 +131,8 @@ public final class SimulationFlags {
 
         private Optional<Boolean> hasMissingResults = Optional.empty();
 
+        private Optional<SimulationDataSource> dataSource = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -127,6 +142,7 @@ public final class SimulationFlags {
             interpretation(other.getInterpretation());
             resultTypes(other.getResultTypes());
             hasMissingResults(other.getHasMissingResults());
+            dataSource(other.getDataSource());
             return this;
         }
 
@@ -188,8 +204,23 @@ public final class SimulationFlags {
             return this;
         }
 
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        @JsonSetter(value = "data_source", nulls = Nulls.SKIP)
+        public Builder dataSource(Optional<SimulationDataSource> dataSource) {
+            this.dataSource = dataSource;
+            return this;
+        }
+
+        public Builder dataSource(SimulationDataSource dataSource) {
+            this.dataSource = Optional.ofNullable(dataSource);
+            return this;
+        }
+
         public SimulationFlags build() {
-            return new SimulationFlags(interpretation, resultTypes, hasMissingResults, additionalProperties);
+            return new SimulationFlags(
+                    interpretation, resultTypes, hasMissingResults, dataSource, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

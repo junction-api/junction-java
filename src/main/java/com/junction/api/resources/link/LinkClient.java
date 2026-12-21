@@ -97,9 +97,9 @@ public class LinkClient {
     }
 
     /**
-     * Endpoint to generate a user link token, to be used throughout the vital
-     * link process. The vital link token is a one time use token, that
-     * expires after 10 minutes. If you would like vital-link widget to launch
+     * Endpoint to generate a user link token, to be used throughout the Junction
+     * link process. The Junction link token is a one time use token, that
+     * expires after 10 minutes. If you would like Junction Link widget to launch
      * with a specific provider, pass in a provider in the body. If you would
      * like to redirect to a custom url after successful or error connection,
      * pass in your own custom redirect_url parameter.
@@ -109,9 +109,9 @@ public class LinkClient {
     }
 
     /**
-     * Endpoint to generate a user link token, to be used throughout the vital
-     * link process. The vital link token is a one time use token, that
-     * expires after 10 minutes. If you would like vital-link widget to launch
+     * Endpoint to generate a user link token, to be used throughout the Junction
+     * link process. The Junction link token is a one time use token, that
+     * expires after 10 minutes. If you would like Junction Link widget to launch
      * with a specific provider, pass in a provider in the body. If you would
      * like to redirect to a custom url after successful or error connection,
      * pass in your own custom redirect_url parameter.
@@ -121,14 +121,14 @@ public class LinkClient {
     }
 
     /**
-     * Generate a token to invite a user of Vital mobile app to your team
+     * Generate a token to invite a user of Junction mobile app to your team
      */
     public VitalTokenCreatedResponse codeCreate(CodeCreateLinkRequest request) {
         return this.rawClient.codeCreate(request).body();
     }
 
     /**
-     * Generate a token to invite a user of Vital mobile app to your team
+     * Generate a token to invite a user of Junction mobile app to your team
      */
     public VitalTokenCreatedResponse codeCreate(CodeCreateLinkRequest request, RequestOptions requestOptions) {
         return this.rawClient.codeCreate(request, requestOptions).body();
@@ -246,14 +246,14 @@ public class LinkClient {
     }
 
     /**
-     * POST Connect the given Vital user to a demo provider.
+     * POST Connect the given Junction user to a demo provider.
      */
     public DemoConnectionStatus connectDemoProvider(DemoConnectionCreationPayload request) {
         return this.rawClient.connectDemoProvider(request).body();
     }
 
     /**
-     * POST Connect the given Vital user to a demo provider.
+     * POST Connect the given Junction user to a demo provider.
      */
     public DemoConnectionStatus connectDemoProvider(
             DemoConnectionCreationPayload request, RequestOptions requestOptions) {

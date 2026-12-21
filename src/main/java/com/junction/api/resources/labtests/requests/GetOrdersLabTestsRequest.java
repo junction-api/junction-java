@@ -40,6 +40,10 @@ public final class GetOrdersLabTestsRequest {
 
     private final Optional<List<String>> orderIds;
 
+    private final Optional<List<Integer>> labIds;
+
+    private final Optional<List<String>> labTestIds;
+
     private final Optional<String> searchInput;
 
     private final Optional<OffsetDateTime> startDate;
@@ -64,6 +68,8 @@ public final class GetOrdersLabTestsRequest {
 
     private final Optional<String> shippingRecipientName;
 
+    private final Optional<String> labAccountId;
+
     private final Optional<String> orderTransactionId;
 
     private final Optional<Integer> page;
@@ -77,6 +83,8 @@ public final class GetOrdersLabTestsRequest {
             Optional<List<LabTestCollectionMethod>> orderType,
             Optional<List<OrderActivationType>> orderActivationTypes,
             Optional<List<String>> orderIds,
+            Optional<List<Integer>> labIds,
+            Optional<List<String>> labTestIds,
             Optional<String> searchInput,
             Optional<OffsetDateTime> startDate,
             Optional<OffsetDateTime> endDate,
@@ -89,6 +97,7 @@ public final class GetOrdersLabTestsRequest {
             Optional<String> userId,
             Optional<String> patientName,
             Optional<String> shippingRecipientName,
+            Optional<String> labAccountId,
             Optional<String> orderTransactionId,
             Optional<Integer> page,
             Optional<Integer> size,
@@ -97,6 +106,8 @@ public final class GetOrdersLabTestsRequest {
         this.orderType = orderType;
         this.orderActivationTypes = orderActivationTypes;
         this.orderIds = orderIds;
+        this.labIds = labIds;
+        this.labTestIds = labTestIds;
         this.searchInput = searchInput;
         this.startDate = startDate;
         this.endDate = endDate;
@@ -109,6 +120,7 @@ public final class GetOrdersLabTestsRequest {
         this.userId = userId;
         this.patientName = patientName;
         this.shippingRecipientName = shippingRecipientName;
+        this.labAccountId = labAccountId;
         this.orderTransactionId = orderTransactionId;
         this.page = page;
         this.size = size;
@@ -157,6 +169,28 @@ public final class GetOrdersLabTestsRequest {
             return Optional.empty();
         }
         return orderIds;
+    }
+
+    /**
+     * @return Filter by lab partner IDs.
+     */
+    @JsonIgnore
+    public Optional<List<Integer>> getLabIds() {
+        if (labIds == null) {
+            return Optional.empty();
+        }
+        return labIds;
+    }
+
+    /**
+     * @return Filter by lab test IDs.
+     */
+    @JsonIgnore
+    public Optional<List<String>> getLabTestIds() {
+        if (labTestIds == null) {
+            return Optional.empty();
+        }
+        return labTestIds;
     }
 
     /**
@@ -292,6 +326,17 @@ public final class GetOrdersLabTestsRequest {
     }
 
     /**
+     * @return Filter by lab account ID.
+     */
+    @JsonIgnore
+    public Optional<String> getLabAccountId() {
+        if (labAccountId == null) {
+            return Optional.empty();
+        }
+        return labAccountId;
+    }
+
+    /**
      * @return Filter by order transaction ID
      */
     @JsonIgnore
@@ -340,6 +385,18 @@ public final class GetOrdersLabTestsRequest {
     @JsonProperty("order_ids")
     private Optional<List<String>> _getOrderIds() {
         return orderIds;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_ids")
+    private Optional<List<Integer>> _getLabIds() {
+        return labIds;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_test_ids")
+    private Optional<List<String>> _getLabTestIds() {
+        return labTestIds;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -415,6 +472,12 @@ public final class GetOrdersLabTestsRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_account_id")
+    private Optional<String> _getLabAccountId() {
+        return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("order_transaction_id")
     private Optional<String> _getOrderTransactionId() {
         return orderTransactionId;
@@ -448,6 +511,8 @@ public final class GetOrdersLabTestsRequest {
                 && orderType.equals(other.orderType)
                 && orderActivationTypes.equals(other.orderActivationTypes)
                 && orderIds.equals(other.orderIds)
+                && labIds.equals(other.labIds)
+                && labTestIds.equals(other.labTestIds)
                 && searchInput.equals(other.searchInput)
                 && startDate.equals(other.startDate)
                 && endDate.equals(other.endDate)
@@ -460,6 +525,7 @@ public final class GetOrdersLabTestsRequest {
                 && userId.equals(other.userId)
                 && patientName.equals(other.patientName)
                 && shippingRecipientName.equals(other.shippingRecipientName)
+                && labAccountId.equals(other.labAccountId)
                 && orderTransactionId.equals(other.orderTransactionId)
                 && page.equals(other.page)
                 && size.equals(other.size);
@@ -472,6 +538,8 @@ public final class GetOrdersLabTestsRequest {
                 this.orderType,
                 this.orderActivationTypes,
                 this.orderIds,
+                this.labIds,
+                this.labTestIds,
                 this.searchInput,
                 this.startDate,
                 this.endDate,
@@ -484,6 +552,7 @@ public final class GetOrdersLabTestsRequest {
                 this.userId,
                 this.patientName,
                 this.shippingRecipientName,
+                this.labAccountId,
                 this.orderTransactionId,
                 this.page,
                 this.size);
@@ -507,6 +576,10 @@ public final class GetOrdersLabTestsRequest {
         private Optional<List<OrderActivationType>> orderActivationTypes = Optional.empty();
 
         private Optional<List<String>> orderIds = Optional.empty();
+
+        private Optional<List<Integer>> labIds = Optional.empty();
+
+        private Optional<List<String>> labTestIds = Optional.empty();
 
         private Optional<String> searchInput = Optional.empty();
 
@@ -532,6 +605,8 @@ public final class GetOrdersLabTestsRequest {
 
         private Optional<String> shippingRecipientName = Optional.empty();
 
+        private Optional<String> labAccountId = Optional.empty();
+
         private Optional<String> orderTransactionId = Optional.empty();
 
         private Optional<Integer> page = Optional.empty();
@@ -548,6 +623,8 @@ public final class GetOrdersLabTestsRequest {
             orderType(other.getOrderType());
             orderActivationTypes(other.getOrderActivationTypes());
             orderIds(other.getOrderIds());
+            labIds(other.getLabIds());
+            labTestIds(other.getLabTestIds());
             searchInput(other.getSearchInput());
             startDate(other.getStartDate());
             endDate(other.getEndDate());
@@ -560,6 +637,7 @@ public final class GetOrdersLabTestsRequest {
             userId(other.getUserId());
             patientName(other.getPatientName());
             shippingRecipientName(other.getShippingRecipientName());
+            labAccountId(other.getLabAccountId());
             orderTransactionId(other.getOrderTransactionId());
             page(other.getPage());
             size(other.getSize());
@@ -683,6 +761,66 @@ public final class GetOrdersLabTestsRequest {
 
         public Builder orderIds(String orderIds) {
             this.orderIds = Optional.of(Collections.singletonList(orderIds));
+            return this;
+        }
+
+        /**
+         * <p>Filter by lab partner IDs.</p>
+         */
+        @JsonSetter(value = "lab_ids", nulls = Nulls.SKIP)
+        public Builder labIds(Optional<List<Integer>> labIds) {
+            this.labIds = labIds;
+            return this;
+        }
+
+        public Builder labIds(List<Integer> labIds) {
+            this.labIds = Optional.ofNullable(labIds);
+            return this;
+        }
+
+        public Builder labIds(Nullable<List<Integer>> labIds) {
+            if (labIds.isNull()) {
+                this.labIds = null;
+            } else if (labIds.isEmpty()) {
+                this.labIds = Optional.empty();
+            } else {
+                this.labIds = Optional.of(labIds.get());
+            }
+            return this;
+        }
+
+        public Builder labIds(Integer labIds) {
+            this.labIds = Optional.of(Collections.singletonList(labIds));
+            return this;
+        }
+
+        /**
+         * <p>Filter by lab test IDs.</p>
+         */
+        @JsonSetter(value = "lab_test_ids", nulls = Nulls.SKIP)
+        public Builder labTestIds(Optional<List<String>> labTestIds) {
+            this.labTestIds = labTestIds;
+            return this;
+        }
+
+        public Builder labTestIds(List<String> labTestIds) {
+            this.labTestIds = Optional.ofNullable(labTestIds);
+            return this;
+        }
+
+        public Builder labTestIds(Nullable<List<String>> labTestIds) {
+            if (labTestIds.isNull()) {
+                this.labTestIds = null;
+            } else if (labTestIds.isEmpty()) {
+                this.labTestIds = Optional.empty();
+            } else {
+                this.labTestIds = Optional.of(labTestIds.get());
+            }
+            return this;
+        }
+
+        public Builder labTestIds(String labTestIds) {
+            this.labTestIds = Optional.of(Collections.singletonList(labTestIds));
             return this;
         }
 
@@ -987,6 +1125,31 @@ public final class GetOrdersLabTestsRequest {
         }
 
         /**
+         * <p>Filter by lab account ID.</p>
+         */
+        @JsonSetter(value = "lab_account_id", nulls = Nulls.SKIP)
+        public Builder labAccountId(Optional<String> labAccountId) {
+            this.labAccountId = labAccountId;
+            return this;
+        }
+
+        public Builder labAccountId(String labAccountId) {
+            this.labAccountId = Optional.ofNullable(labAccountId);
+            return this;
+        }
+
+        public Builder labAccountId(Nullable<String> labAccountId) {
+            if (labAccountId.isNull()) {
+                this.labAccountId = null;
+            } else if (labAccountId.isEmpty()) {
+                this.labAccountId = Optional.empty();
+            } else {
+                this.labAccountId = Optional.of(labAccountId.get());
+            }
+            return this;
+        }
+
+        /**
          * <p>Filter by order transaction ID</p>
          */
         @JsonSetter(value = "order_transaction_id", nulls = Nulls.SKIP)
@@ -1061,6 +1224,8 @@ public final class GetOrdersLabTestsRequest {
                     orderType,
                     orderActivationTypes,
                     orderIds,
+                    labIds,
+                    labTestIds,
                     searchInput,
                     startDate,
                     endDate,
@@ -1073,6 +1238,7 @@ public final class GetOrdersLabTestsRequest {
                     userId,
                     patientName,
                     shippingRecipientName,
+                    labAccountId,
                     orderTransactionId,
                     page,
                     size,

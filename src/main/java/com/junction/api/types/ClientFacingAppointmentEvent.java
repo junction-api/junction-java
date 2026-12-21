@@ -31,16 +31,20 @@ public final class ClientFacingAppointmentEvent {
 
     private final Optional<Map<String, Object>> data;
 
+    private final Optional<AppointmentEventCancellationReason> cancellationReason;
+
     private final Map<String, Object> additionalProperties;
 
     private ClientFacingAppointmentEvent(
             OffsetDateTime createdAt,
             AppointmentEventStatus status,
             Optional<Map<String, Object>> data,
+            Optional<AppointmentEventCancellationReason> cancellationReason,
             Map<String, Object> additionalProperties) {
         this.createdAt = createdAt;
         this.status = status;
         this.data = data;
+        this.cancellationReason = cancellationReason;
         this.additionalProperties = additionalProperties;
     }
 
@@ -65,10 +69,27 @@ public final class ClientFacingAppointmentEvent {
         return data;
     }
 
+    /**
+     * @return Why Junction cancelled the appointment. Only set on cancelled events that Junction initiated for a known reason. ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<AppointmentEventCancellationReason> getCancellationReason() {
+        if (cancellationReason == null) {
+            return Optional.empty();
+        }
+        return cancellationReason;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("data")
     private Optional<Map<String, Object>> _getData() {
         return data;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cancellation_reason")
+    private Optional<AppointmentEventCancellationReason> _getCancellationReason() {
+        return cancellationReason;
     }
 
     @java.lang.Override
@@ -83,12 +104,15 @@ public final class ClientFacingAppointmentEvent {
     }
 
     private boolean equalTo(ClientFacingAppointmentEvent other) {
-        return createdAt.equals(other.createdAt) && status.equals(other.status) && data.equals(other.data);
+        return createdAt.equals(other.createdAt)
+                && status.equals(other.status)
+                && data.equals(other.data)
+                && cancellationReason.equals(other.cancellationReason);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.createdAt, this.status, this.data);
+        return Objects.hash(this.createdAt, this.status, this.data, this.cancellationReason);
     }
 
     @java.lang.Override
@@ -125,6 +149,15 @@ public final class ClientFacingAppointmentEvent {
         _FinalStage data(Map<String, Object> data);
 
         _FinalStage data(Nullable<Map<String, Object>> data);
+
+        /**
+         * <p>Why Junction cancelled the appointment. Only set on cancelled events that Junction initiated for a known reason. ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage cancellationReason(Optional<AppointmentEventCancellationReason> cancellationReason);
+
+        _FinalStage cancellationReason(AppointmentEventCancellationReason cancellationReason);
+
+        _FinalStage cancellationReason(Nullable<AppointmentEventCancellationReason> cancellationReason);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -132,6 +165,8 @@ public final class ClientFacingAppointmentEvent {
         private OffsetDateTime createdAt;
 
         private AppointmentEventStatus status;
+
+        private Optional<AppointmentEventCancellationReason> cancellationReason = Optional.empty();
 
         private Optional<Map<String, Object>> data = Optional.empty();
 
@@ -145,6 +180,7 @@ public final class ClientFacingAppointmentEvent {
             createdAt(other.getCreatedAt());
             status(other.getStatus());
             data(other.getData());
+            cancellationReason(other.getCancellationReason());
             return this;
         }
 
@@ -163,6 +199,42 @@ public final class ClientFacingAppointmentEvent {
         @JsonSetter("status")
         public _FinalStage status(@NotNull AppointmentEventStatus status) {
             this.status = Objects.requireNonNull(status, "status must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Why Junction cancelled the appointment. Only set on cancelled events that Junction initiated for a known reason. ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cancellationReason(Nullable<AppointmentEventCancellationReason> cancellationReason) {
+            if (cancellationReason.isNull()) {
+                this.cancellationReason = null;
+            } else if (cancellationReason.isEmpty()) {
+                this.cancellationReason = Optional.empty();
+            } else {
+                this.cancellationReason = Optional.of(cancellationReason.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Why Junction cancelled the appointment. Only set on cancelled events that Junction initiated for a known reason. ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cancellationReason(AppointmentEventCancellationReason cancellationReason) {
+            this.cancellationReason = Optional.ofNullable(cancellationReason);
+            return this;
+        }
+
+        /**
+         * <p>Why Junction cancelled the appointment. Only set on cancelled events that Junction initiated for a known reason. ℹ️ This enum is non-exhaustive.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cancellation_reason", nulls = Nulls.SKIP)
+        public _FinalStage cancellationReason(Optional<AppointmentEventCancellationReason> cancellationReason) {
+            this.cancellationReason = cancellationReason;
             return this;
         }
 
@@ -193,7 +265,7 @@ public final class ClientFacingAppointmentEvent {
 
         @java.lang.Override
         public ClientFacingAppointmentEvent build() {
-            return new ClientFacingAppointmentEvent(createdAt, status, data, additionalProperties);
+            return new ClientFacingAppointmentEvent(createdAt, status, data, cancellationReason, additionalProperties);
         }
 
         @java.lang.Override

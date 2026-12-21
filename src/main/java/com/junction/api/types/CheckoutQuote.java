@@ -35,17 +35,13 @@ public final class CheckoutQuote {
 
     private final OffsetDateTime expiresAt;
 
-    private final LabTestCollectionMethod modality;
+    private final CheckoutQuoteOrderSet orderSet;
 
-    private final boolean priority;
+    private final Optional<String> labAccountId;
 
-    private final String usState;
+    private final List<CheckoutQuoteVariant> variants;
 
-    private final OrderSetRequest orderSet;
-
-    private final List<WalkInCollectionNetworkSlug> walkInCollectionNetworks;
-
-    private final List<CheckoutQuoteLineItem> lineItems;
+    private final Optional<PayoutTier> payoutTier;
 
     private final Map<String, Object> additionalProperties;
 
@@ -54,23 +50,19 @@ public final class CheckoutQuote {
             Optional<String> parentId,
             OffsetDateTime createdAt,
             OffsetDateTime expiresAt,
-            LabTestCollectionMethod modality,
-            boolean priority,
-            String usState,
-            OrderSetRequest orderSet,
-            List<WalkInCollectionNetworkSlug> walkInCollectionNetworks,
-            List<CheckoutQuoteLineItem> lineItems,
+            CheckoutQuoteOrderSet orderSet,
+            Optional<String> labAccountId,
+            List<CheckoutQuoteVariant> variants,
+            Optional<PayoutTier> payoutTier,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.parentId = parentId;
         this.createdAt = createdAt;
         this.expiresAt = expiresAt;
-        this.modality = modality;
-        this.priority = priority;
-        this.usState = usState;
         this.orderSet = orderSet;
-        this.walkInCollectionNetworks = walkInCollectionNetworks;
-        this.lineItems = lineItems;
+        this.labAccountId = labAccountId;
+        this.variants = variants;
+        this.payoutTier = payoutTier;
         this.additionalProperties = additionalProperties;
     }
 
@@ -97,43 +89,51 @@ public final class CheckoutQuote {
         return expiresAt;
     }
 
-    /**
-     * @return ℹ️ This enum is non-exhaustive.
-     */
-    @JsonProperty("modality")
-    public LabTestCollectionMethod getModality() {
-        return modality;
-    }
-
-    @JsonProperty("priority")
-    public boolean getPriority() {
-        return priority;
-    }
-
-    @JsonProperty("us_state")
-    public String getUsState() {
-        return usState;
-    }
-
     @JsonProperty("order_set")
-    public OrderSetRequest getOrderSet() {
+    public CheckoutQuoteOrderSet getOrderSet() {
         return orderSet;
     }
 
-    @JsonProperty("walk_in_collection_networks")
-    public List<WalkInCollectionNetworkSlug> getWalkInCollectionNetworks() {
-        return walkInCollectionNetworks;
+    @JsonIgnore
+    public Optional<String> getLabAccountId() {
+        if (labAccountId == null) {
+            return Optional.empty();
+        }
+        return labAccountId;
     }
 
-    @JsonProperty("line_items")
-    public List<CheckoutQuoteLineItem> getLineItems() {
-        return lineItems;
+    @JsonProperty("variants")
+    public List<CheckoutQuoteVariant> getVariants() {
+        return variants;
+    }
+
+    /**
+     * @return ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<PayoutTier> getPayoutTier() {
+        if (payoutTier == null) {
+            return Optional.empty();
+        }
+        return payoutTier;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("parent_id")
     private Optional<String> _getParentId() {
         return parentId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_account_id")
+    private Optional<String> _getLabAccountId() {
+        return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payout_tier")
+    private Optional<PayoutTier> _getPayoutTier() {
+        return payoutTier;
     }
 
     @java.lang.Override
@@ -152,12 +152,10 @@ public final class CheckoutQuote {
                 && parentId.equals(other.parentId)
                 && createdAt.equals(other.createdAt)
                 && expiresAt.equals(other.expiresAt)
-                && modality.equals(other.modality)
-                && priority == other.priority
-                && usState.equals(other.usState)
                 && orderSet.equals(other.orderSet)
-                && walkInCollectionNetworks.equals(other.walkInCollectionNetworks)
-                && lineItems.equals(other.lineItems);
+                && labAccountId.equals(other.labAccountId)
+                && variants.equals(other.variants)
+                && payoutTier.equals(other.payoutTier);
     }
 
     @java.lang.Override
@@ -167,12 +165,10 @@ public final class CheckoutQuote {
                 this.parentId,
                 this.createdAt,
                 this.expiresAt,
-                this.modality,
-                this.priority,
-                this.usState,
                 this.orderSet,
-                this.walkInCollectionNetworks,
-                this.lineItems);
+                this.labAccountId,
+                this.variants,
+                this.payoutTier);
     }
 
     @java.lang.Override
@@ -195,26 +191,11 @@ public final class CheckoutQuote {
     }
 
     public interface ExpiresAtStage {
-        ModalityStage expiresAt(@NotNull OffsetDateTime expiresAt);
-    }
-
-    public interface ModalityStage {
-        /**
-         * <p>ℹ️ This enum is non-exhaustive.</p>
-         */
-        PriorityStage modality(@NotNull LabTestCollectionMethod modality);
-    }
-
-    public interface PriorityStage {
-        UsStateStage priority(boolean priority);
-    }
-
-    public interface UsStateStage {
-        OrderSetStage usState(@NotNull String usState);
+        OrderSetStage expiresAt(@NotNull OffsetDateTime expiresAt);
     }
 
     public interface OrderSetStage {
-        _FinalStage orderSet(@NotNull OrderSetRequest orderSet);
+        _FinalStage orderSet(@NotNull CheckoutQuoteOrderSet orderSet);
     }
 
     public interface _FinalStage {
@@ -230,46 +211,43 @@ public final class CheckoutQuote {
 
         _FinalStage parentId(Nullable<String> parentId);
 
-        _FinalStage walkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks);
+        _FinalStage labAccountId(Optional<String> labAccountId);
 
-        _FinalStage addWalkInCollectionNetworks(WalkInCollectionNetworkSlug walkInCollectionNetworks);
+        _FinalStage labAccountId(String labAccountId);
 
-        _FinalStage addAllWalkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks);
+        _FinalStage labAccountId(Nullable<String> labAccountId);
 
-        _FinalStage lineItems(List<CheckoutQuoteLineItem> lineItems);
+        _FinalStage variants(List<CheckoutQuoteVariant> variants);
 
-        _FinalStage addLineItems(CheckoutQuoteLineItem lineItems);
+        _FinalStage addVariants(CheckoutQuoteVariant variants);
 
-        _FinalStage addAllLineItems(List<CheckoutQuoteLineItem> lineItems);
+        _FinalStage addAllVariants(List<CheckoutQuoteVariant> variants);
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage payoutTier(Optional<PayoutTier> payoutTier);
+
+        _FinalStage payoutTier(PayoutTier payoutTier);
+
+        _FinalStage payoutTier(Nullable<PayoutTier> payoutTier);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder
-            implements IdStage,
-                    CreatedAtStage,
-                    ExpiresAtStage,
-                    ModalityStage,
-                    PriorityStage,
-                    UsStateStage,
-                    OrderSetStage,
-                    _FinalStage {
+    public static final class Builder implements IdStage, CreatedAtStage, ExpiresAtStage, OrderSetStage, _FinalStage {
         private String id;
 
         private OffsetDateTime createdAt;
 
         private OffsetDateTime expiresAt;
 
-        private LabTestCollectionMethod modality;
+        private CheckoutQuoteOrderSet orderSet;
 
-        private boolean priority;
+        private Optional<PayoutTier> payoutTier = Optional.empty();
 
-        private String usState;
+        private List<CheckoutQuoteVariant> variants = new ArrayList<>();
 
-        private OrderSetRequest orderSet;
-
-        private List<CheckoutQuoteLineItem> lineItems = new ArrayList<>();
-
-        private List<WalkInCollectionNetworkSlug> walkInCollectionNetworks = new ArrayList<>();
+        private Optional<String> labAccountId = Optional.empty();
 
         private Optional<String> parentId = Optional.empty();
 
@@ -284,12 +262,10 @@ public final class CheckoutQuote {
             parentId(other.getParentId());
             createdAt(other.getCreatedAt());
             expiresAt(other.getExpiresAt());
-            modality(other.getModality());
-            priority(other.getPriority());
-            usState(other.getUsState());
             orderSet(other.getOrderSet());
-            walkInCollectionNetworks(other.getWalkInCollectionNetworks());
-            lineItems(other.getLineItems());
+            labAccountId(other.getLabAccountId());
+            variants(other.getVariants());
+            payoutTier(other.getPayoutTier());
             return this;
         }
 
@@ -309,8 +285,15 @@ public final class CheckoutQuote {
 
         @java.lang.Override
         @JsonSetter("expires_at")
-        public ModalityStage expiresAt(@NotNull OffsetDateTime expiresAt) {
+        public OrderSetStage expiresAt(@NotNull OffsetDateTime expiresAt) {
             this.expiresAt = Objects.requireNonNull(expiresAt, "expiresAt must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("order_set")
+        public _FinalStage orderSet(@NotNull CheckoutQuoteOrderSet orderSet) {
+            this.orderSet = Objects.requireNonNull(orderSet, "orderSet must not be null");
             return this;
         }
 
@@ -319,78 +302,83 @@ public final class CheckoutQuote {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        @JsonSetter("modality")
-        public PriorityStage modality(@NotNull LabTestCollectionMethod modality) {
-            this.modality = Objects.requireNonNull(modality, "modality must not be null");
+        public _FinalStage payoutTier(Nullable<PayoutTier> payoutTier) {
+            if (payoutTier.isNull()) {
+                this.payoutTier = null;
+            } else if (payoutTier.isEmpty()) {
+                this.payoutTier = Optional.empty();
+            } else {
+                this.payoutTier = Optional.of(payoutTier.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payoutTier(PayoutTier payoutTier) {
+            this.payoutTier = Optional.ofNullable(payoutTier);
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payout_tier", nulls = Nulls.SKIP)
+        public _FinalStage payoutTier(Optional<PayoutTier> payoutTier) {
+            this.payoutTier = payoutTier;
             return this;
         }
 
         @java.lang.Override
-        @JsonSetter("priority")
-        public UsStateStage priority(boolean priority) {
-            this.priority = priority;
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("us_state")
-        public OrderSetStage usState(@NotNull String usState) {
-            this.usState = Objects.requireNonNull(usState, "usState must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("order_set")
-        public _FinalStage orderSet(@NotNull OrderSetRequest orderSet) {
-            this.orderSet = Objects.requireNonNull(orderSet, "orderSet must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addAllLineItems(List<CheckoutQuoteLineItem> lineItems) {
-            if (lineItems != null) {
-                this.lineItems.addAll(lineItems);
+        public _FinalStage addAllVariants(List<CheckoutQuoteVariant> variants) {
+            if (variants != null) {
+                this.variants.addAll(variants);
             }
             return this;
         }
 
         @java.lang.Override
-        public _FinalStage addLineItems(CheckoutQuoteLineItem lineItems) {
-            this.lineItems.add(lineItems);
+        public _FinalStage addVariants(CheckoutQuoteVariant variants) {
+            this.variants.add(variants);
             return this;
         }
 
         @java.lang.Override
-        @JsonSetter(value = "line_items", nulls = Nulls.SKIP)
-        public _FinalStage lineItems(List<CheckoutQuoteLineItem> lineItems) {
-            this.lineItems.clear();
-            if (lineItems != null) {
-                this.lineItems.addAll(lineItems);
+        @JsonSetter(value = "variants", nulls = Nulls.SKIP)
+        public _FinalStage variants(List<CheckoutQuoteVariant> variants) {
+            this.variants.clear();
+            if (variants != null) {
+                this.variants.addAll(variants);
             }
             return this;
         }
 
         @java.lang.Override
-        public _FinalStage addAllWalkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks) {
-            if (walkInCollectionNetworks != null) {
-                this.walkInCollectionNetworks.addAll(walkInCollectionNetworks);
+        public _FinalStage labAccountId(Nullable<String> labAccountId) {
+            if (labAccountId.isNull()) {
+                this.labAccountId = null;
+            } else if (labAccountId.isEmpty()) {
+                this.labAccountId = Optional.empty();
+            } else {
+                this.labAccountId = Optional.of(labAccountId.get());
             }
             return this;
         }
 
         @java.lang.Override
-        public _FinalStage addWalkInCollectionNetworks(WalkInCollectionNetworkSlug walkInCollectionNetworks) {
-            this.walkInCollectionNetworks.add(walkInCollectionNetworks);
+        public _FinalStage labAccountId(String labAccountId) {
+            this.labAccountId = Optional.ofNullable(labAccountId);
             return this;
         }
 
         @java.lang.Override
-        @JsonSetter(value = "walk_in_collection_networks", nulls = Nulls.SKIP)
-        public _FinalStage walkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks) {
-            this.walkInCollectionNetworks.clear();
-            if (walkInCollectionNetworks != null) {
-                this.walkInCollectionNetworks.addAll(walkInCollectionNetworks);
-            }
+        @JsonSetter(value = "lab_account_id", nulls = Nulls.SKIP)
+        public _FinalStage labAccountId(Optional<String> labAccountId) {
+            this.labAccountId = labAccountId;
             return this;
         }
 
@@ -426,12 +414,10 @@ public final class CheckoutQuote {
                     parentId,
                     createdAt,
                     expiresAt,
-                    modality,
-                    priority,
-                    usState,
                     orderSet,
-                    walkInCollectionNetworks,
-                    lineItems,
+                    labAccountId,
+                    variants,
+                    payoutTier,
                     additionalProperties);
         }
 

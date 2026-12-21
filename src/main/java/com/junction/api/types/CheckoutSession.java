@@ -31,8 +31,6 @@ public final class CheckoutSession {
 
     private final OffsetDateTime payBefore;
 
-    private final Optional<String> paymentResourceId;
-
     private final Optional<String> orderId;
 
     private final Optional<String> orderTransactionId;
@@ -41,9 +39,9 @@ public final class CheckoutSession {
 
     private final Optional<String> appointmentId;
 
-    private final Optional<String> paymentResourceUrl;
+    private final Optional<CheckoutSptRedemption> sptRedemption;
 
-    private final Optional<String> paymentResourceClientSecret;
+    private final Optional<CheckoutSessionPaymentHandoff> payment;
 
     private final Map<String, Object> additionalProperties;
 
@@ -51,24 +49,22 @@ public final class CheckoutSession {
             String checkoutSessionId,
             CheckoutSessionStatus status,
             OffsetDateTime payBefore,
-            Optional<String> paymentResourceId,
             Optional<String> orderId,
             Optional<String> orderTransactionId,
             Optional<CheckoutAppointmentHoldStatus> appointmentHoldStatus,
             Optional<String> appointmentId,
-            Optional<String> paymentResourceUrl,
-            Optional<String> paymentResourceClientSecret,
+            Optional<CheckoutSptRedemption> sptRedemption,
+            Optional<CheckoutSessionPaymentHandoff> payment,
             Map<String, Object> additionalProperties) {
         this.checkoutSessionId = checkoutSessionId;
         this.status = status;
         this.payBefore = payBefore;
-        this.paymentResourceId = paymentResourceId;
         this.orderId = orderId;
         this.orderTransactionId = orderTransactionId;
         this.appointmentHoldStatus = appointmentHoldStatus;
         this.appointmentId = appointmentId;
-        this.paymentResourceUrl = paymentResourceUrl;
-        this.paymentResourceClientSecret = paymentResourceClientSecret;
+        this.sptRedemption = sptRedemption;
+        this.payment = payment;
         this.additionalProperties = additionalProperties;
     }
 
@@ -88,14 +84,6 @@ public final class CheckoutSession {
     @JsonProperty("pay_before")
     public OffsetDateTime getPayBefore() {
         return payBefore;
-    }
-
-    @JsonIgnore
-    public Optional<String> getPaymentResourceId() {
-        if (paymentResourceId == null) {
-            return Optional.empty();
-        }
-        return paymentResourceId;
     }
 
     @JsonIgnore
@@ -134,25 +122,22 @@ public final class CheckoutSession {
     }
 
     @JsonIgnore
-    public Optional<String> getPaymentResourceUrl() {
-        if (paymentResourceUrl == null) {
+    public Optional<CheckoutSptRedemption> getSptRedemption() {
+        if (sptRedemption == null) {
             return Optional.empty();
         }
-        return paymentResourceUrl;
+        return sptRedemption;
     }
 
+    /**
+     * @return Payment handoff returned by authenticated endpoints only while unpaid. Null in row snapshots and webhooks.
+     */
     @JsonIgnore
-    public Optional<String> getPaymentResourceClientSecret() {
-        if (paymentResourceClientSecret == null) {
+    public Optional<CheckoutSessionPaymentHandoff> getPayment() {
+        if (payment == null) {
             return Optional.empty();
         }
-        return paymentResourceClientSecret;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("payment_resource_id")
-    private Optional<String> _getPaymentResourceId() {
-        return paymentResourceId;
+        return payment;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -180,15 +165,15 @@ public final class CheckoutSession {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("payment_resource_url")
-    private Optional<String> _getPaymentResourceUrl() {
-        return paymentResourceUrl;
+    @JsonProperty("spt_redemption")
+    private Optional<CheckoutSptRedemption> _getSptRedemption() {
+        return sptRedemption;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("payment_resource_client_secret")
-    private Optional<String> _getPaymentResourceClientSecret() {
-        return paymentResourceClientSecret;
+    @JsonProperty("payment")
+    private Optional<CheckoutSessionPaymentHandoff> _getPayment() {
+        return payment;
     }
 
     @java.lang.Override
@@ -206,13 +191,12 @@ public final class CheckoutSession {
         return checkoutSessionId.equals(other.checkoutSessionId)
                 && status.equals(other.status)
                 && payBefore.equals(other.payBefore)
-                && paymentResourceId.equals(other.paymentResourceId)
                 && orderId.equals(other.orderId)
                 && orderTransactionId.equals(other.orderTransactionId)
                 && appointmentHoldStatus.equals(other.appointmentHoldStatus)
                 && appointmentId.equals(other.appointmentId)
-                && paymentResourceUrl.equals(other.paymentResourceUrl)
-                && paymentResourceClientSecret.equals(other.paymentResourceClientSecret);
+                && sptRedemption.equals(other.sptRedemption)
+                && payment.equals(other.payment);
     }
 
     @java.lang.Override
@@ -221,13 +205,12 @@ public final class CheckoutSession {
                 this.checkoutSessionId,
                 this.status,
                 this.payBefore,
-                this.paymentResourceId,
                 this.orderId,
                 this.orderTransactionId,
                 this.appointmentHoldStatus,
                 this.appointmentId,
-                this.paymentResourceUrl,
-                this.paymentResourceClientSecret);
+                this.sptRedemption,
+                this.payment);
     }
 
     @java.lang.Override
@@ -263,12 +246,6 @@ public final class CheckoutSession {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
-        _FinalStage paymentResourceId(Optional<String> paymentResourceId);
-
-        _FinalStage paymentResourceId(String paymentResourceId);
-
-        _FinalStage paymentResourceId(Nullable<String> paymentResourceId);
-
         _FinalStage orderId(Optional<String> orderId);
 
         _FinalStage orderId(String orderId);
@@ -296,17 +273,20 @@ public final class CheckoutSession {
 
         _FinalStage appointmentId(Nullable<String> appointmentId);
 
-        _FinalStage paymentResourceUrl(Optional<String> paymentResourceUrl);
+        _FinalStage sptRedemption(Optional<CheckoutSptRedemption> sptRedemption);
 
-        _FinalStage paymentResourceUrl(String paymentResourceUrl);
+        _FinalStage sptRedemption(CheckoutSptRedemption sptRedemption);
 
-        _FinalStage paymentResourceUrl(Nullable<String> paymentResourceUrl);
+        _FinalStage sptRedemption(Nullable<CheckoutSptRedemption> sptRedemption);
 
-        _FinalStage paymentResourceClientSecret(Optional<String> paymentResourceClientSecret);
+        /**
+         * <p>Payment handoff returned by authenticated endpoints only while unpaid. Null in row snapshots and webhooks.</p>
+         */
+        _FinalStage payment(Optional<CheckoutSessionPaymentHandoff> payment);
 
-        _FinalStage paymentResourceClientSecret(String paymentResourceClientSecret);
+        _FinalStage payment(CheckoutSessionPaymentHandoff payment);
 
-        _FinalStage paymentResourceClientSecret(Nullable<String> paymentResourceClientSecret);
+        _FinalStage payment(Nullable<CheckoutSessionPaymentHandoff> payment);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -317,9 +297,9 @@ public final class CheckoutSession {
 
         private OffsetDateTime payBefore;
 
-        private Optional<String> paymentResourceClientSecret = Optional.empty();
+        private Optional<CheckoutSessionPaymentHandoff> payment = Optional.empty();
 
-        private Optional<String> paymentResourceUrl = Optional.empty();
+        private Optional<CheckoutSptRedemption> sptRedemption = Optional.empty();
 
         private Optional<String> appointmentId = Optional.empty();
 
@@ -328,8 +308,6 @@ public final class CheckoutSession {
         private Optional<String> orderTransactionId = Optional.empty();
 
         private Optional<String> orderId = Optional.empty();
-
-        private Optional<String> paymentResourceId = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -341,13 +319,12 @@ public final class CheckoutSession {
             checkoutSessionId(other.getCheckoutSessionId());
             status(other.getStatus());
             payBefore(other.getPayBefore());
-            paymentResourceId(other.getPaymentResourceId());
             orderId(other.getOrderId());
             orderTransactionId(other.getOrderTransactionId());
             appointmentHoldStatus(other.getAppointmentHoldStatus());
             appointmentId(other.getAppointmentId());
-            paymentResourceUrl(other.getPaymentResourceUrl());
-            paymentResourceClientSecret(other.getPaymentResourceClientSecret());
+            sptRedemption(other.getSptRedemption());
+            payment(other.getPayment());
             return this;
         }
 
@@ -376,53 +353,64 @@ public final class CheckoutSession {
             return this;
         }
 
+        /**
+         * <p>Payment handoff returned by authenticated endpoints only while unpaid. Null in row snapshots and webhooks.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
-        public _FinalStage paymentResourceClientSecret(Nullable<String> paymentResourceClientSecret) {
-            if (paymentResourceClientSecret.isNull()) {
-                this.paymentResourceClientSecret = null;
-            } else if (paymentResourceClientSecret.isEmpty()) {
-                this.paymentResourceClientSecret = Optional.empty();
+        public _FinalStage payment(Nullable<CheckoutSessionPaymentHandoff> payment) {
+            if (payment.isNull()) {
+                this.payment = null;
+            } else if (payment.isEmpty()) {
+                this.payment = Optional.empty();
             } else {
-                this.paymentResourceClientSecret = Optional.of(paymentResourceClientSecret.get());
+                this.payment = Optional.of(payment.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Payment handoff returned by authenticated endpoints only while unpaid. Null in row snapshots and webhooks.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payment(CheckoutSessionPaymentHandoff payment) {
+            this.payment = Optional.ofNullable(payment);
+            return this;
+        }
+
+        /**
+         * <p>Payment handoff returned by authenticated endpoints only while unpaid. Null in row snapshots and webhooks.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payment", nulls = Nulls.SKIP)
+        public _FinalStage payment(Optional<CheckoutSessionPaymentHandoff> payment) {
+            this.payment = payment;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage sptRedemption(Nullable<CheckoutSptRedemption> sptRedemption) {
+            if (sptRedemption.isNull()) {
+                this.sptRedemption = null;
+            } else if (sptRedemption.isEmpty()) {
+                this.sptRedemption = Optional.empty();
+            } else {
+                this.sptRedemption = Optional.of(sptRedemption.get());
             }
             return this;
         }
 
         @java.lang.Override
-        public _FinalStage paymentResourceClientSecret(String paymentResourceClientSecret) {
-            this.paymentResourceClientSecret = Optional.ofNullable(paymentResourceClientSecret);
+        public _FinalStage sptRedemption(CheckoutSptRedemption sptRedemption) {
+            this.sptRedemption = Optional.ofNullable(sptRedemption);
             return this;
         }
 
         @java.lang.Override
-        @JsonSetter(value = "payment_resource_client_secret", nulls = Nulls.SKIP)
-        public _FinalStage paymentResourceClientSecret(Optional<String> paymentResourceClientSecret) {
-            this.paymentResourceClientSecret = paymentResourceClientSecret;
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage paymentResourceUrl(Nullable<String> paymentResourceUrl) {
-            if (paymentResourceUrl.isNull()) {
-                this.paymentResourceUrl = null;
-            } else if (paymentResourceUrl.isEmpty()) {
-                this.paymentResourceUrl = Optional.empty();
-            } else {
-                this.paymentResourceUrl = Optional.of(paymentResourceUrl.get());
-            }
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage paymentResourceUrl(String paymentResourceUrl) {
-            this.paymentResourceUrl = Optional.ofNullable(paymentResourceUrl);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "payment_resource_url", nulls = Nulls.SKIP)
-        public _FinalStage paymentResourceUrl(Optional<String> paymentResourceUrl) {
-            this.paymentResourceUrl = paymentResourceUrl;
+        @JsonSetter(value = "spt_redemption", nulls = Nulls.SKIP)
+        public _FinalStage sptRedemption(Optional<CheckoutSptRedemption> sptRedemption) {
+            this.sptRedemption = sptRedemption;
             return this;
         }
 
@@ -538,43 +526,17 @@ public final class CheckoutSession {
         }
 
         @java.lang.Override
-        public _FinalStage paymentResourceId(Nullable<String> paymentResourceId) {
-            if (paymentResourceId.isNull()) {
-                this.paymentResourceId = null;
-            } else if (paymentResourceId.isEmpty()) {
-                this.paymentResourceId = Optional.empty();
-            } else {
-                this.paymentResourceId = Optional.of(paymentResourceId.get());
-            }
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage paymentResourceId(String paymentResourceId) {
-            this.paymentResourceId = Optional.ofNullable(paymentResourceId);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "payment_resource_id", nulls = Nulls.SKIP)
-        public _FinalStage paymentResourceId(Optional<String> paymentResourceId) {
-            this.paymentResourceId = paymentResourceId;
-            return this;
-        }
-
-        @java.lang.Override
         public CheckoutSession build() {
             return new CheckoutSession(
                     checkoutSessionId,
                     status,
                     payBefore,
-                    paymentResourceId,
                     orderId,
                     orderTransactionId,
                     appointmentHoldStatus,
                     appointmentId,
-                    paymentResourceUrl,
-                    paymentResourceClientSecret,
+                    sptRedemption,
+                    payment,
                     additionalProperties);
         }
 

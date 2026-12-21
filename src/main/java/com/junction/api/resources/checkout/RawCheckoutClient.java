@@ -10,18 +10,29 @@ import com.junction.api.core.JunctionException;
 import com.junction.api.core.JunctionHttpResponse;
 import com.junction.api.core.MediaTypes;
 import com.junction.api.core.ObjectMappers;
+import com.junction.api.core.QueryStringMapper;
 import com.junction.api.core.RequestOptions;
 import com.junction.api.core.RetryInterceptor;
 import com.junction.api.errors.UnprocessableEntityError;
+import com.junction.api.resources.checkout.requests.ArchiveAddendumCheckoutRequest;
 import com.junction.api.resources.checkout.requests.ConfirmCheckoutSessionCheckoutRequest;
+import com.junction.api.resources.checkout.requests.CreateCheckoutAddendumBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutQuoteBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutSessionBody;
+import com.junction.api.resources.checkout.requests.CreateCheckoutSessionReceiptUrlCheckoutRequest;
+import com.junction.api.resources.checkout.requests.GetAddendumCheckoutRequest;
 import com.junction.api.resources.checkout.requests.GetCheckoutSessionCheckoutRequest;
 import com.junction.api.resources.checkout.requests.GetQuoteCheckoutRequest;
+import com.junction.api.resources.checkout.requests.ListAddendaCheckoutRequest;
 import com.junction.api.resources.checkout.requests.RefineCheckoutQuoteBody;
+import com.junction.api.resources.checkout.requests.SubmitAddendumCheckoutRequest;
+import com.junction.api.resources.checkout.requests.UpdateCheckoutAddendumBody;
+import com.junction.api.types.CheckoutAddendum;
 import com.junction.api.types.CheckoutQuote;
 import com.junction.api.types.CheckoutSession;
+import com.junction.api.types.CreateFileUrlResponse;
 import com.junction.api.types.HttpValidationError;
+import com.junction.api.types.ListCheckoutAddendaResponse;
 import java.io.IOException;
 import okhttp3.Headers;
 import okhttp3.HttpUrl;
@@ -168,6 +179,10 @@ public class RawCheckoutClient {
                 .newBuilder()
                 .addPathSegments("checkout/v1/session")
                 .addPathSegment(checkoutSessionId);
+        if (request.getIncludePayment().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "include_payment", request.getIncludePayment().get(), false);
+        }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                 httpUrl.addQueryParameter(_key, _value);
@@ -198,6 +213,115 @@ public class RawCheckoutClient {
             if (response.isSuccessful()) {
                 return new JunctionHttpResponse<>(
                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CheckoutSession.class), response);
+            }
+            try {
+                if (response.code() == 422) {
+                    throw new UnprocessableEntityError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new ApiError("Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new JunctionException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+     * to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+     * the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+     * can differ.</p>
+     */
+    public JunctionHttpResponse<CreateFileUrlResponse> createCheckoutSessionReceiptUrl(String checkoutSessionId) {
+        return createCheckoutSessionReceiptUrl(
+                checkoutSessionId,
+                CreateCheckoutSessionReceiptUrlCheckoutRequest.builder().build());
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+     * to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+     * the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+     * can differ.</p>
+     */
+    public JunctionHttpResponse<CreateFileUrlResponse> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId, RequestOptions requestOptions) {
+        return createCheckoutSessionReceiptUrl(
+                checkoutSessionId,
+                CreateCheckoutSessionReceiptUrlCheckoutRequest.builder().build(),
+                requestOptions);
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+     * to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+     * the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+     * can differ.</p>
+     */
+    public JunctionHttpResponse<CreateFileUrlResponse> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId, CreateCheckoutSessionReceiptUrlCheckoutRequest request) {
+        return createCheckoutSessionReceiptUrl(checkoutSessionId, request, null);
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+     * to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+     * the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+     * can differ.</p>
+     */
+    public JunctionHttpResponse<CreateFileUrlResponse> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId,
+            CreateCheckoutSessionReceiptUrlCheckoutRequest request,
+            RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("checkout/v1/session")
+                .addPathSegment(checkoutSessionId)
+                .addPathSegments("create_receipt_url");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new JunctionHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateFileUrlResponse.class), response);
             }
             try {
                 if (response.code() == 422) {
@@ -293,6 +417,432 @@ public class RawCheckoutClient {
             if (response.isSuccessful()) {
                 return new JunctionHttpResponse<>(
                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CheckoutSession.class), response);
+            }
+            try {
+                if (response.code() == 422) {
+                    throw new UnprocessableEntityError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new ApiError("Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new JunctionException("Network error executing HTTP request", e);
+        }
+    }
+
+    public JunctionHttpResponse<ListCheckoutAddendaResponse> listAddenda() {
+        return listAddenda(ListAddendaCheckoutRequest.builder().build());
+    }
+
+    public JunctionHttpResponse<ListCheckoutAddendaResponse> listAddenda(RequestOptions requestOptions) {
+        return listAddenda(ListAddendaCheckoutRequest.builder().build(), requestOptions);
+    }
+
+    public JunctionHttpResponse<ListCheckoutAddendaResponse> listAddenda(ListAddendaCheckoutRequest request) {
+        return listAddenda(request, null);
+    }
+
+    public JunctionHttpResponse<ListCheckoutAddendaResponse> listAddenda(
+            ListAddendaCheckoutRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("checkout/v1/addendum");
+        if (request.getNextCursor().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "next_cursor", request.getNextCursor().get(), false);
+        }
+        if (request.getLimit().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "limit", request.getLimit().get(), false);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new JunctionHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ListCheckoutAddendaResponse.class),
+                        response);
+            }
+            try {
+                if (response.code() == 422) {
+                    throw new UnprocessableEntityError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new ApiError("Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new JunctionException("Network error executing HTTP request", e);
+        }
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> createAddendum(CreateCheckoutAddendumBody request) {
+        return createAddendum(request, null);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> createAddendum(
+            CreateCheckoutAddendumBody request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("checkout/v1/addendum");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new JunctionHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CheckoutAddendum.class), response);
+            }
+            try {
+                if (response.code() == 422) {
+                    throw new UnprocessableEntityError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new ApiError("Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new JunctionException("Network error executing HTTP request", e);
+        }
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> getAddendum(String addendumId) {
+        return getAddendum(addendumId, GetAddendumCheckoutRequest.builder().build());
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> getAddendum(String addendumId, RequestOptions requestOptions) {
+        return getAddendum(addendumId, GetAddendumCheckoutRequest.builder().build(), requestOptions);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> getAddendum(String addendumId, GetAddendumCheckoutRequest request) {
+        return getAddendum(addendumId, request, null);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> getAddendum(
+            String addendumId, GetAddendumCheckoutRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("checkout/v1/addendum")
+                .addPathSegment(addendumId);
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new JunctionHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CheckoutAddendum.class), response);
+            }
+            try {
+                if (response.code() == 422) {
+                    throw new UnprocessableEntityError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new ApiError("Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new JunctionException("Network error executing HTTP request", e);
+        }
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> updateAddendum(String addendumId) {
+        return updateAddendum(addendumId, UpdateCheckoutAddendumBody.builder().build());
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> updateAddendum(String addendumId, RequestOptions requestOptions) {
+        return updateAddendum(addendumId, UpdateCheckoutAddendumBody.builder().build(), requestOptions);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> updateAddendum(
+            String addendumId, UpdateCheckoutAddendumBody request) {
+        return updateAddendum(addendumId, request, null);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> updateAddendum(
+            String addendumId, UpdateCheckoutAddendumBody request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("checkout/v1/addendum")
+                .addPathSegment(addendumId);
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("PATCH", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new JunctionHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CheckoutAddendum.class), response);
+            }
+            try {
+                if (response.code() == 422) {
+                    throw new UnprocessableEntityError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new ApiError("Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new JunctionException("Network error executing HTTP request", e);
+        }
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> submitAddendum(String addendumId) {
+        return submitAddendum(
+                addendumId, SubmitAddendumCheckoutRequest.builder().build());
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> submitAddendum(String addendumId, RequestOptions requestOptions) {
+        return submitAddendum(
+                addendumId, SubmitAddendumCheckoutRequest.builder().build(), requestOptions);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> submitAddendum(
+            String addendumId, SubmitAddendumCheckoutRequest request) {
+        return submitAddendum(addendumId, request, null);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> submitAddendum(
+            String addendumId, SubmitAddendumCheckoutRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("checkout/v1/addendum")
+                .addPathSegment(addendumId)
+                .addPathSegments("submit");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new JunctionHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CheckoutAddendum.class), response);
+            }
+            try {
+                if (response.code() == 422) {
+                    throw new UnprocessableEntityError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new ApiError("Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new JunctionException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new JunctionException("Network error executing HTTP request", e);
+        }
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> archiveAddendum(String addendumId) {
+        return archiveAddendum(
+                addendumId, ArchiveAddendumCheckoutRequest.builder().build());
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> archiveAddendum(String addendumId, RequestOptions requestOptions) {
+        return archiveAddendum(
+                addendumId, ArchiveAddendumCheckoutRequest.builder().build(), requestOptions);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> archiveAddendum(
+            String addendumId, ArchiveAddendumCheckoutRequest request) {
+        return archiveAddendum(addendumId, request, null);
+    }
+
+    public JunctionHttpResponse<CheckoutAddendum> archiveAddendum(
+            String addendumId, ArchiveAddendumCheckoutRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("checkout/v1/addendum")
+                .addPathSegment(addendumId)
+                .addPathSegments("archive");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", RequestBody.create("", null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new JunctionHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CheckoutAddendum.class), response);
             }
             try {
                 if (response.code() == 422) {

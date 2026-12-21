@@ -10,13 +10,22 @@ import com.junction.api.resources.labtests.requests.ApiApiV1EndpointsVitalApiLab
 import com.junction.api.resources.labtests.requests.BookPhlebotomyAppointmentLabTestsRequest;
 import com.junction.api.resources.labtests.requests.BookPscAppointmentLabTestsRequest;
 import com.junction.api.resources.labtests.requests.CancelOrderLabTestsRequest;
+import com.junction.api.resources.labtests.requests.CreateLabTestCollectionInstructionUrlLabTestsRequest;
 import com.junction.api.resources.labtests.requests.CreateLabTestRequest;
+import com.junction.api.resources.labtests.requests.CreateOrderAbnUrlLabTestsRequest;
+import com.junction.api.resources.labtests.requests.CreateOrderCollectionInstructionUrlLabTestsRequest;
+import com.junction.api.resources.labtests.requests.CreateOrderLabelsUrlLabTestsRequest;
 import com.junction.api.resources.labtests.requests.CreateOrderRequestCompatible;
+import com.junction.api.resources.labtests.requests.CreateOrderRequisitionUrlLabTestsRequest;
+import com.junction.api.resources.labtests.requests.CreateResultUrlLabTestsRequest;
 import com.junction.api.resources.labtests.requests.CreateUnmatchedResultTestBody;
+import com.junction.api.resources.labtests.requests.CreateUnmatchedResultUpdateBody;
 import com.junction.api.resources.labtests.requests.EstimateOrderSetPricingBody;
 import com.junction.api.resources.labtests.requests.GetAreaInfoLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetByIdLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetClinicalReportLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetLabTestCollectionInstructionPdfLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetLabTestCollectionInstructionsLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetLabelsPdfLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetMarkersByLabAndProviderIdLabTestsRequest;
@@ -25,6 +34,7 @@ import com.junction.api.resources.labtests.requests.GetMarkersForOrderSetLabTest
 import com.junction.api.resources.labtests.requests.GetMarkersLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderAbnPdfLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderCollectionInstructionPdfLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetOrderCommunicationsLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderPscInfoLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetOrderRequistionPdfLabTestsRequest;
@@ -33,6 +43,8 @@ import com.junction.api.resources.labtests.requests.GetOrdersLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPaginatedLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPhlebotomyAppointmentAvailabilityLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPhlebotomyAppointmentLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetPhlebotomyCancellationReasonsLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetPromotionSourceLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPscAppointmentAvailabilityLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPscAppointmentLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetPscInfoLabTestsRequest;
@@ -41,11 +53,16 @@ import com.junction.api.resources.labtests.requests.GetResultPdfLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetResultRawLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetUnmatchedResultLabTestsRequest;
 import com.junction.api.resources.labtests.requests.GetUnmatchedResultTestLabTestsRequest;
+import com.junction.api.resources.labtests.requests.GetVersionHistoryLabTestsRequest;
 import com.junction.api.resources.labtests.requests.ImportOrderBody;
+import com.junction.api.resources.labtests.requests.ListPromotionsLabTestsRequest;
+import com.junction.api.resources.labtests.requests.ListUnmatchedResultPhysiciansLabTestsRequest;
+import com.junction.api.resources.labtests.requests.ListUnmatchedResultUpdatesLabTestsRequest;
 import com.junction.api.resources.labtests.requests.ListUnmatchedResultsLabTestsRequest;
 import com.junction.api.resources.labtests.requests.RequestAppointmentRequest;
 import com.junction.api.resources.labtests.requests.ReschedulePhlebotomyAppointmentLabTestsRequest;
 import com.junction.api.resources.labtests.requests.ReschedulePscAppointmentLabTestsRequest;
+import com.junction.api.resources.labtests.requests.ResolveOrgTemplateLabTestLabTestsRequest;
 import com.junction.api.resources.labtests.requests.ResolveUnmatchedResultBody;
 import com.junction.api.resources.labtests.requests.SimulateOrderProcessLabTestsRequest;
 import com.junction.api.resources.labtests.requests.UpdateLabTestRequest;
@@ -62,21 +79,31 @@ import com.junction.api.types.ClientFacingLab;
 import com.junction.api.types.ClientFacingLabTest;
 import com.junction.api.types.ClientFacingMarker;
 import com.junction.api.types.ClientFacingOrder;
+import com.junction.api.types.ClientFacingPhlebotomyAppointmentCancellationReason;
+import com.junction.api.types.CreateFileUrlResponse;
 import com.junction.api.types.CreateUnmatchedResultTestResponse;
 import com.junction.api.types.EstimateOrderSetPricingResponse;
+import com.junction.api.types.GetLabTestCollectionInstructionsResponse;
+import com.junction.api.types.GetLabTestVersionHistoryResponse;
 import com.junction.api.types.GetMarkersResponse;
+import com.junction.api.types.GetOrderClinicalReportResponse;
+import com.junction.api.types.GetOrderCommunicationsResponse;
 import com.junction.api.types.GetOrdersResponse;
-import com.junction.api.types.GetUnmatchedResultResponse;
 import com.junction.api.types.GetUnmatchedResultTestResponse;
 import com.junction.api.types.LabResultsMetadata;
 import com.junction.api.types.LabResultsRaw;
+import com.junction.api.types.LabTestPromotion;
+import com.junction.api.types.LabTestPromotionSource;
 import com.junction.api.types.LabTestResourcesResponse;
+import com.junction.api.types.ListUnmatchedResultPhysiciansResponse;
 import com.junction.api.types.ListUnmatchedResultResponse;
 import com.junction.api.types.ListUnmatchedResultTestCasesResponse;
+import com.junction.api.types.ListUnmatchedResultUpdatesResponse;
 import com.junction.api.types.OrderSetRequest;
 import com.junction.api.types.OrderTracking;
 import com.junction.api.types.PostOrderResponse;
 import com.junction.api.types.PscInfo;
+import com.junction.api.types.ResolveLabTestTemplateResponse;
 import com.junction.api.types.UnmatchedResult;
 import com.junction.api.types.UsAddress;
 import com.junction.api.types.ValidateIcdCodesResponse;
@@ -316,6 +343,79 @@ public class AsyncLabTestsClient {
         return this.rawClient.getLabs(requestOptions).thenApply(response -> response.body());
     }
 
+    /**
+     * List immutable marker-set versions under the established lab-tests resource.
+     */
+    public CompletableFuture<GetLabTestVersionHistoryResponse> getVersionHistory(String labTestId) {
+        return this.rawClient.getVersionHistory(labTestId).thenApply(response -> response.body());
+    }
+
+    /**
+     * List immutable marker-set versions under the established lab-tests resource.
+     */
+    public CompletableFuture<GetLabTestVersionHistoryResponse> getVersionHistory(
+            String labTestId, RequestOptions requestOptions) {
+        return this.rawClient.getVersionHistory(labTestId, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * List immutable marker-set versions under the established lab-tests resource.
+     */
+    public CompletableFuture<GetLabTestVersionHistoryResponse> getVersionHistory(
+            String labTestId, GetVersionHistoryLabTestsRequest request) {
+        return this.rawClient.getVersionHistory(labTestId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * List immutable marker-set versions under the established lab-tests resource.
+     */
+    public CompletableFuture<GetLabTestVersionHistoryResponse> getVersionHistory(
+            String labTestId, GetVersionHistoryLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .getVersionHistory(labTestId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<List<LabTestPromotion>> listPromotions() {
+        return this.rawClient.listPromotions().thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<List<LabTestPromotion>> listPromotions(RequestOptions requestOptions) {
+        return this.rawClient.listPromotions(requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<List<LabTestPromotion>> listPromotions(ListPromotionsLabTestsRequest request) {
+        return this.rawClient.listPromotions(request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<List<LabTestPromotion>> listPromotions(
+            ListPromotionsLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.listPromotions(request, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ResolveLabTestTemplateResponse> resolveOrgTemplateLabTest(String templateId) {
+        return this.rawClient.resolveOrgTemplateLabTest(templateId).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ResolveLabTestTemplateResponse> resolveOrgTemplateLabTest(
+            String templateId, RequestOptions requestOptions) {
+        return this.rawClient
+                .resolveOrgTemplateLabTest(templateId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ResolveLabTestTemplateResponse> resolveOrgTemplateLabTest(
+            String templateId, ResolveOrgTemplateLabTestLabTestsRequest request) {
+        return this.rawClient.resolveOrgTemplateLabTest(templateId, request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ResolveLabTestTemplateResponse> resolveOrgTemplateLabTest(
+            String templateId, ResolveOrgTemplateLabTestLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .resolveOrgTemplateLabTest(templateId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
     public CompletableFuture<EstimateOrderSetPricingResponse> estimateOrderSetPricing(
             EstimateOrderSetPricingBody request) {
         return this.rawClient.estimateOrderSetPricing(request).thenApply(response -> response.body());
@@ -355,10 +455,62 @@ public class AsyncLabTestsClient {
         return this.rawClient.getPaginated(request, requestOptions).thenApply(response -> response.body());
     }
 
+    /**
+     * Get the tube count for an at-home phlebotomy lab test.
+     * <p>Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+     * account. Other labs may also generate and store a collection-instructions PDF.</p>
+     */
+    public CompletableFuture<GetLabTestCollectionInstructionsResponse> getLabTestCollectionInstructions(
+            String labTestId) {
+        return this.rawClient.getLabTestCollectionInstructions(labTestId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Get the tube count for an at-home phlebotomy lab test.
+     * <p>Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+     * account. Other labs may also generate and store a collection-instructions PDF.</p>
+     */
+    public CompletableFuture<GetLabTestCollectionInstructionsResponse> getLabTestCollectionInstructions(
+            String labTestId, RequestOptions requestOptions) {
+        return this.rawClient
+                .getLabTestCollectionInstructions(labTestId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Get the tube count for an at-home phlebotomy lab test.
+     * <p>Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+     * account. Other labs may also generate and store a collection-instructions PDF.</p>
+     */
+    public CompletableFuture<GetLabTestCollectionInstructionsResponse> getLabTestCollectionInstructions(
+            String labTestId, GetLabTestCollectionInstructionsLabTestsRequest request) {
+        return this.rawClient
+                .getLabTestCollectionInstructions(labTestId, request)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Get the tube count for an at-home phlebotomy lab test.
+     * <p>Requires enable_approxdraw. Labcorp reuses a saved count or refreshes it with an eligible
+     * account. Other labs may also generate and store a collection-instructions PDF.</p>
+     */
+    public CompletableFuture<GetLabTestCollectionInstructionsResponse> getLabTestCollectionInstructions(
+            String labTestId, GetLabTestCollectionInstructionsLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .getLabTestCollectionInstructions(labTestId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * GET collection instructions for a lab test. Deprecated: use <code>POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url</code>.
+     */
     public CompletableFuture<InputStream> getLabTestCollectionInstructionPdf(String labTestId) {
         return this.rawClient.getLabTestCollectionInstructionPdf(labTestId).thenApply(response -> response.body());
     }
 
+    /**
+     * GET collection instructions for a lab test. Deprecated: use <code>POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url</code>.
+     */
     public CompletableFuture<InputStream> getLabTestCollectionInstructionPdf(
             String labTestId, RequestOptions requestOptions) {
         return this.rawClient
@@ -366,6 +518,9 @@ public class AsyncLabTestsClient {
                 .thenApply(response -> response.body());
     }
 
+    /**
+     * GET collection instructions for a lab test. Deprecated: use <code>POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url</code>.
+     */
     public CompletableFuture<InputStream> getLabTestCollectionInstructionPdf(
             String labTestId, GetLabTestCollectionInstructionPdfLabTestsRequest request) {
         return this.rawClient
@@ -373,12 +528,75 @@ public class AsyncLabTestsClient {
                 .thenApply(response -> response.body());
     }
 
+    /**
+     * GET collection instructions for a lab test. Deprecated: use <code>POST /v3/lab_test/{lab_test_id}/create_collection_instruction_url</code>.
+     */
     public CompletableFuture<InputStream> getLabTestCollectionInstructionPdf(
             String labTestId,
             GetLabTestCollectionInstructionPdfLabTestsRequest request,
             RequestOptions requestOptions) {
         return this.rawClient
                 .getLabTestCollectionInstructionPdf(labTestId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for a lab test's collection instructions PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createLabTestCollectionInstructionUrl(String labTestId) {
+        return this.rawClient.createLabTestCollectionInstructionUrl(labTestId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for a lab test's collection instructions PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createLabTestCollectionInstructionUrl(
+            String labTestId, RequestOptions requestOptions) {
+        return this.rawClient
+                .createLabTestCollectionInstructionUrl(labTestId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for a lab test's collection instructions PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createLabTestCollectionInstructionUrl(
+            String labTestId, CreateLabTestCollectionInstructionUrlLabTestsRequest request) {
+        return this.rawClient
+                .createLabTestCollectionInstructionUrl(labTestId, request)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for a lab test's collection instructions PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createLabTestCollectionInstructionUrl(
+            String labTestId,
+            CreateLabTestCollectionInstructionUrlLabTestsRequest request,
+            RequestOptions requestOptions) {
+        return this.rawClient
+                .createLabTestCollectionInstructionUrl(labTestId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<LabTestPromotionSource> getPromotionSource(String labTestId) {
+        return this.rawClient.getPromotionSource(labTestId).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<LabTestPromotionSource> getPromotionSource(
+            String labTestId, RequestOptions requestOptions) {
+        return this.rawClient.getPromotionSource(labTestId, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<LabTestPromotionSource> getPromotionSource(
+            String labTestId, GetPromotionSourceLabTestsRequest request) {
+        return this.rawClient.getPromotionSource(labTestId, request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<LabTestPromotionSource> getPromotionSource(
+            String labTestId, GetPromotionSourceLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .getPromotionSource(labTestId, request, requestOptions)
                 .thenApply(response -> response.body());
     }
 
@@ -507,6 +725,23 @@ public class AsyncLabTestsClient {
     /**
      * Cancel a previously booked at-home phlebotomy appointment.
      */
+    public CompletableFuture<ClientFacingAppointment> cancelPhlebotomyAppointment(String orderId) {
+        return this.rawClient.cancelPhlebotomyAppointment(orderId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Cancel a previously booked at-home phlebotomy appointment.
+     */
+    public CompletableFuture<ClientFacingAppointment> cancelPhlebotomyAppointment(
+            String orderId, RequestOptions requestOptions) {
+        return this.rawClient
+                .cancelPhlebotomyAppointment(orderId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Cancel a previously booked at-home phlebotomy appointment.
+     */
     public CompletableFuture<ClientFacingAppointment> cancelPhlebotomyAppointment(
             String orderId, ApiApiV1EndpointsVitalApiLabTestingOrdersHelpersAppointmentCancelRequest request) {
         return this.rawClient.cancelPhlebotomyAppointment(orderId, request).thenApply(response -> response.body());
@@ -525,7 +760,8 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * Get the list of reasons for cancelling an at-home phlebotomy appointment.
+     * Get the list of reasons for cancelling an at-home phlebotomy appointment booked with GetLabs.
+     * <p>Use the order's cancellation reasons instead, which are the ones its appointment accepts.</p>
      */
     public CompletableFuture<List<ClientFacingAppointmentCancellationReason>>
             getPhlebotomyAppointmentCancellationReason() {
@@ -533,12 +769,52 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * Get the list of reasons for cancelling an at-home phlebotomy appointment.
+     * Get the list of reasons for cancelling an at-home phlebotomy appointment booked with GetLabs.
+     * <p>Use the order's cancellation reasons instead, which are the ones its appointment accepts.</p>
      */
     public CompletableFuture<List<ClientFacingAppointmentCancellationReason>>
             getPhlebotomyAppointmentCancellationReason(RequestOptions requestOptions) {
         return this.rawClient
                 .getPhlebotomyAppointmentCancellationReason(requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+     */
+    public CompletableFuture<List<ClientFacingPhlebotomyAppointmentCancellationReason>>
+            getPhlebotomyCancellationReasons(String orderId) {
+        return this.rawClient.getPhlebotomyCancellationReasons(orderId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+     */
+    public CompletableFuture<List<ClientFacingPhlebotomyAppointmentCancellationReason>>
+            getPhlebotomyCancellationReasons(String orderId, RequestOptions requestOptions) {
+        return this.rawClient
+                .getPhlebotomyCancellationReasons(orderId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+     */
+    public CompletableFuture<List<ClientFacingPhlebotomyAppointmentCancellationReason>>
+            getPhlebotomyCancellationReasons(String orderId, GetPhlebotomyCancellationReasonsLabTestsRequest request) {
+        return this.rawClient.getPhlebotomyCancellationReasons(orderId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.
+     */
+    public CompletableFuture<List<ClientFacingPhlebotomyAppointmentCancellationReason>>
+            getPhlebotomyCancellationReasons(
+                    String orderId,
+                    GetPhlebotomyCancellationReasonsLabTestsRequest request,
+                    RequestOptions requestOptions) {
+        return this.rawClient
+                .getPhlebotomyCancellationReasons(orderId, request, requestOptions)
                 .thenApply(response -> response.body());
     }
 
@@ -625,32 +901,62 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * This endpoint returns the lab results for the order.
+     * This endpoint returns the lab results for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_result_url</code>.
      */
     public CompletableFuture<InputStream> getResultPdf(String orderId) {
         return this.rawClient.getResultPdf(orderId).thenApply(response -> response.body());
     }
 
     /**
-     * This endpoint returns the lab results for the order.
+     * This endpoint returns the lab results for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_result_url</code>.
      */
     public CompletableFuture<InputStream> getResultPdf(String orderId, RequestOptions requestOptions) {
         return this.rawClient.getResultPdf(orderId, requestOptions).thenApply(response -> response.body());
     }
 
     /**
-     * This endpoint returns the lab results for the order.
+     * This endpoint returns the lab results for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_result_url</code>.
      */
     public CompletableFuture<InputStream> getResultPdf(String orderId, GetResultPdfLabTestsRequest request) {
         return this.rawClient.getResultPdf(orderId, request).thenApply(response -> response.body());
     }
 
     /**
-     * This endpoint returns the lab results for the order.
+     * This endpoint returns the lab results for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_result_url</code>.
      */
     public CompletableFuture<InputStream> getResultPdf(
             String orderId, GetResultPdfLabTestsRequest request, RequestOptions requestOptions) {
         return this.rawClient.getResultPdf(orderId, request, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the order's result PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createResultUrl(String orderId) {
+        return this.rawClient.createResultUrl(orderId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the order's result PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createResultUrl(String orderId, RequestOptions requestOptions) {
+        return this.rawClient.createResultUrl(orderId, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the order's result PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createResultUrl(
+            String orderId, CreateResultUrlLabTestsRequest request) {
+        return this.rawClient.createResultUrl(orderId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the order's result PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createResultUrl(
+            String orderId, CreateResultUrlLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.createResultUrl(orderId, request, requestOptions).thenApply(response -> response.body());
     }
 
     /**
@@ -719,18 +1025,77 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * This endpoint returns the printed labels for the order.
+     * Return the current released Labcorp clinical report, including preliminary reports.
+     * <p>The saved report preserves the lab's specimen, test, observation, and note
+     * structure. Lab times retain their source precision and have no inferred timezone.</p>
+     */
+    public CompletableFuture<GetOrderClinicalReportResponse> getClinicalReport(String orderId) {
+        return this.rawClient.getClinicalReport(orderId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Return the current released Labcorp clinical report, including preliminary reports.
+     * <p>The saved report preserves the lab's specimen, test, observation, and note
+     * structure. Lab times retain their source precision and have no inferred timezone.</p>
+     */
+    public CompletableFuture<GetOrderClinicalReportResponse> getClinicalReport(
+            String orderId, RequestOptions requestOptions) {
+        return this.rawClient.getClinicalReport(orderId, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * Return the current released Labcorp clinical report, including preliminary reports.
+     * <p>The saved report preserves the lab's specimen, test, observation, and note
+     * structure. Lab times retain their source precision and have no inferred timezone.</p>
+     */
+    public CompletableFuture<GetOrderClinicalReportResponse> getClinicalReport(
+            String orderId, GetClinicalReportLabTestsRequest request) {
+        return this.rawClient.getClinicalReport(orderId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * Return the current released Labcorp clinical report, including preliminary reports.
+     * <p>The saved report preserves the lab's specimen, test, observation, and note
+     * structure. Lab times retain their source precision and have no inferred timezone.</p>
+     */
+    public CompletableFuture<GetOrderClinicalReportResponse> getClinicalReport(
+            String orderId, GetClinicalReportLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .getClinicalReport(orderId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * This endpoint returns the printed labels for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_labels_url</code>.
      */
     public CompletableFuture<InputStream> getLabelsPdf(String orderId, GetLabelsPdfLabTestsRequest request) {
         return this.rawClient.getLabelsPdf(orderId, request).thenApply(response -> response.body());
     }
 
     /**
-     * This endpoint returns the printed labels for the order.
+     * This endpoint returns the printed labels for the order. Deprecated: use <code>POST /v3/order/{order_id}/create_labels_url</code>.
      */
     public CompletableFuture<InputStream> getLabelsPdf(
             String orderId, GetLabelsPdfLabTestsRequest request, RequestOptions requestOptions) {
         return this.rawClient.getLabelsPdf(orderId, request, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the order's printed labels PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderLabelsUrl(
+            String orderId, CreateOrderLabelsUrlLabTestsRequest request) {
+        return this.rawClient.createOrderLabelsUrl(orderId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the order's printed labels PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderLabelsUrl(
+            String orderId, CreateOrderLabelsUrlLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .createOrderLabelsUrl(orderId, request, requestOptions)
+                .thenApply(response -> response.body());
     }
 
     public CompletableFuture<AppointmentAvailabilitySlots> getPscAppointmentAvailability(
@@ -866,14 +1231,47 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * GET collection instructions for an order
+     * List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+     */
+    public CompletableFuture<GetOrderCommunicationsResponse> getOrderCommunications(String orderId) {
+        return this.rawClient.getOrderCommunications(orderId).thenApply(response -> response.body());
+    }
+
+    /**
+     * List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+     */
+    public CompletableFuture<GetOrderCommunicationsResponse> getOrderCommunications(
+            String orderId, RequestOptions requestOptions) {
+        return this.rawClient.getOrderCommunications(orderId, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+     */
+    public CompletableFuture<GetOrderCommunicationsResponse> getOrderCommunications(
+            String orderId, GetOrderCommunicationsLabTestsRequest request) {
+        return this.rawClient.getOrderCommunications(orderId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.
+     */
+    public CompletableFuture<GetOrderCommunicationsResponse> getOrderCommunications(
+            String orderId, GetOrderCommunicationsLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .getOrderCommunications(orderId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * GET collection instructions for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_collection_instruction_url</code>.
      */
     public CompletableFuture<InputStream> getOrderCollectionInstructionPdf(String orderId) {
         return this.rawClient.getOrderCollectionInstructionPdf(orderId).thenApply(response -> response.body());
     }
 
     /**
-     * GET collection instructions for an order
+     * GET collection instructions for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_collection_instruction_url</code>.
      */
     public CompletableFuture<InputStream> getOrderCollectionInstructionPdf(
             String orderId, RequestOptions requestOptions) {
@@ -883,7 +1281,7 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * GET collection instructions for an order
+     * GET collection instructions for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_collection_instruction_url</code>.
      */
     public CompletableFuture<InputStream> getOrderCollectionInstructionPdf(
             String orderId, GetOrderCollectionInstructionPdfLabTestsRequest request) {
@@ -891,7 +1289,7 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * GET collection instructions for an order
+     * GET collection instructions for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_collection_instruction_url</code>.
      */
     public CompletableFuture<InputStream> getOrderCollectionInstructionPdf(
             String orderId, GetOrderCollectionInstructionPdfLabTestsRequest request, RequestOptions requestOptions) {
@@ -901,21 +1299,58 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * GET requisition pdf for an order
+     * Create a short-lived download URL for an order's collection instructions PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderCollectionInstructionUrl(String orderId) {
+        return this.rawClient.createOrderCollectionInstructionUrl(orderId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's collection instructions PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderCollectionInstructionUrl(
+            String orderId, RequestOptions requestOptions) {
+        return this.rawClient
+                .createOrderCollectionInstructionUrl(orderId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's collection instructions PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderCollectionInstructionUrl(
+            String orderId, CreateOrderCollectionInstructionUrlLabTestsRequest request) {
+        return this.rawClient
+                .createOrderCollectionInstructionUrl(orderId, request)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's collection instructions PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderCollectionInstructionUrl(
+            String orderId, CreateOrderCollectionInstructionUrlLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .createOrderCollectionInstructionUrl(orderId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * GET requisition pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_requisition_url</code>.
      */
     public CompletableFuture<InputStream> getOrderRequistionPdf(String orderId) {
         return this.rawClient.getOrderRequistionPdf(orderId).thenApply(response -> response.body());
     }
 
     /**
-     * GET requisition pdf for an order
+     * GET requisition pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_requisition_url</code>.
      */
     public CompletableFuture<InputStream> getOrderRequistionPdf(String orderId, RequestOptions requestOptions) {
         return this.rawClient.getOrderRequistionPdf(orderId, requestOptions).thenApply(response -> response.body());
     }
 
     /**
-     * GET requisition pdf for an order
+     * GET requisition pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_requisition_url</code>.
      */
     public CompletableFuture<InputStream> getOrderRequistionPdf(
             String orderId, GetOrderRequistionPdfLabTestsRequest request) {
@@ -923,7 +1358,7 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * GET requisition pdf for an order
+     * GET requisition pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_requisition_url</code>.
      */
     public CompletableFuture<InputStream> getOrderRequistionPdf(
             String orderId, GetOrderRequistionPdfLabTestsRequest request, RequestOptions requestOptions) {
@@ -933,32 +1368,97 @@ public class AsyncLabTestsClient {
     }
 
     /**
-     * GET ABN pdf for an order
+     * Create a short-lived download URL for an order's requisition PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderRequisitionUrl(String orderId) {
+        return this.rawClient.createOrderRequisitionUrl(orderId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's requisition PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderRequisitionUrl(
+            String orderId, RequestOptions requestOptions) {
+        return this.rawClient.createOrderRequisitionUrl(orderId, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's requisition PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderRequisitionUrl(
+            String orderId, CreateOrderRequisitionUrlLabTestsRequest request) {
+        return this.rawClient.createOrderRequisitionUrl(orderId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's requisition PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderRequisitionUrl(
+            String orderId, CreateOrderRequisitionUrlLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .createOrderRequisitionUrl(orderId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * GET ABN pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_abn_url</code>.
      */
     public CompletableFuture<InputStream> getOrderAbnPdf(String orderId) {
         return this.rawClient.getOrderAbnPdf(orderId).thenApply(response -> response.body());
     }
 
     /**
-     * GET ABN pdf for an order
+     * GET ABN pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_abn_url</code>.
      */
     public CompletableFuture<InputStream> getOrderAbnPdf(String orderId, RequestOptions requestOptions) {
         return this.rawClient.getOrderAbnPdf(orderId, requestOptions).thenApply(response -> response.body());
     }
 
     /**
-     * GET ABN pdf for an order
+     * GET ABN pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_abn_url</code>.
      */
     public CompletableFuture<InputStream> getOrderAbnPdf(String orderId, GetOrderAbnPdfLabTestsRequest request) {
         return this.rawClient.getOrderAbnPdf(orderId, request).thenApply(response -> response.body());
     }
 
     /**
-     * GET ABN pdf for an order
+     * GET ABN pdf for an order. Deprecated: use <code>POST /v3/order/{order_id}/create_abn_url</code>.
      */
     public CompletableFuture<InputStream> getOrderAbnPdf(
             String orderId, GetOrderAbnPdfLabTestsRequest request, RequestOptions requestOptions) {
         return this.rawClient.getOrderAbnPdf(orderId, request, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's ABN PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderAbnUrl(String orderId) {
+        return this.rawClient.createOrderAbnUrl(orderId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's ABN PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderAbnUrl(String orderId, RequestOptions requestOptions) {
+        return this.rawClient.createOrderAbnUrl(orderId, requestOptions).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's ABN PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderAbnUrl(
+            String orderId, CreateOrderAbnUrlLabTestsRequest request) {
+        return this.rawClient.createOrderAbnUrl(orderId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for an order's ABN PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createOrderAbnUrl(
+            String orderId, CreateOrderAbnUrlLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .createOrderAbnUrl(orderId, request, requestOptions)
+                .thenApply(response -> response.body());
     }
 
     /**
@@ -1175,6 +1675,27 @@ public class AsyncLabTestsClient {
                 .thenApply(response -> response.body());
     }
 
+    public CompletableFuture<ListUnmatchedResultPhysiciansResponse> listUnmatchedResultPhysicians() {
+        return this.rawClient.listUnmatchedResultPhysicians().thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListUnmatchedResultPhysiciansResponse> listUnmatchedResultPhysicians(
+            RequestOptions requestOptions) {
+        return this.rawClient.listUnmatchedResultPhysicians(requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListUnmatchedResultPhysiciansResponse> listUnmatchedResultPhysicians(
+            ListUnmatchedResultPhysiciansLabTestsRequest request) {
+        return this.rawClient.listUnmatchedResultPhysicians(request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListUnmatchedResultPhysiciansResponse> listUnmatchedResultPhysicians(
+            ListUnmatchedResultPhysiciansLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .listUnmatchedResultPhysicians(request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
     public CompletableFuture<ListUnmatchedResultTestCasesResponse> listUnmatchedResultTestCases() {
         return this.rawClient.listUnmatchedResultTestCases().thenApply(response -> response.body());
     }
@@ -1233,21 +1754,20 @@ public class AsyncLabTestsClient {
         return this.rawClient.listUnmatchedResults(request, requestOptions).thenApply(response -> response.body());
     }
 
-    public CompletableFuture<GetUnmatchedResultResponse> getUnmatchedResult(String rawResultId) {
+    public CompletableFuture<UnmatchedResult> getUnmatchedResult(String rawResultId) {
         return this.rawClient.getUnmatchedResult(rawResultId).thenApply(response -> response.body());
     }
 
-    public CompletableFuture<GetUnmatchedResultResponse> getUnmatchedResult(
-            String rawResultId, RequestOptions requestOptions) {
+    public CompletableFuture<UnmatchedResult> getUnmatchedResult(String rawResultId, RequestOptions requestOptions) {
         return this.rawClient.getUnmatchedResult(rawResultId, requestOptions).thenApply(response -> response.body());
     }
 
-    public CompletableFuture<GetUnmatchedResultResponse> getUnmatchedResult(
+    public CompletableFuture<UnmatchedResult> getUnmatchedResult(
             String rawResultId, GetUnmatchedResultLabTestsRequest request) {
         return this.rawClient.getUnmatchedResult(rawResultId, request).thenApply(response -> response.body());
     }
 
-    public CompletableFuture<GetUnmatchedResultResponse> getUnmatchedResult(
+    public CompletableFuture<UnmatchedResult> getUnmatchedResult(
             String rawResultId, GetUnmatchedResultLabTestsRequest request, RequestOptions requestOptions) {
         return this.rawClient
                 .getUnmatchedResult(rawResultId, request, requestOptions)
@@ -1284,6 +1804,52 @@ public class AsyncLabTestsClient {
             String rawResultId, ResolveUnmatchedResultBody request, RequestOptions requestOptions) {
         return this.rawClient
                 .resolveUnmatchedResult(rawResultId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListUnmatchedResultUpdatesResponse> listUnmatchedResultUpdates(String rawResultId) {
+        return this.rawClient.listUnmatchedResultUpdates(rawResultId).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListUnmatchedResultUpdatesResponse> listUnmatchedResultUpdates(
+            String rawResultId, RequestOptions requestOptions) {
+        return this.rawClient
+                .listUnmatchedResultUpdates(rawResultId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListUnmatchedResultUpdatesResponse> listUnmatchedResultUpdates(
+            String rawResultId, ListUnmatchedResultUpdatesLabTestsRequest request) {
+        return this.rawClient.listUnmatchedResultUpdates(rawResultId, request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListUnmatchedResultUpdatesResponse> listUnmatchedResultUpdates(
+            String rawResultId, ListUnmatchedResultUpdatesLabTestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .listUnmatchedResultUpdates(rawResultId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<UnmatchedResult> createUnmatchedResultUpdate(String rawResultId) {
+        return this.rawClient.createUnmatchedResultUpdate(rawResultId).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<UnmatchedResult> createUnmatchedResultUpdate(
+            String rawResultId, RequestOptions requestOptions) {
+        return this.rawClient
+                .createUnmatchedResultUpdate(rawResultId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<UnmatchedResult> createUnmatchedResultUpdate(
+            String rawResultId, CreateUnmatchedResultUpdateBody request) {
+        return this.rawClient.createUnmatchedResultUpdate(rawResultId, request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<UnmatchedResult> createUnmatchedResultUpdate(
+            String rawResultId, CreateUnmatchedResultUpdateBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .createUnmatchedResultUpdate(rawResultId, request, requestOptions)
                 .thenApply(response -> response.body());
     }
 

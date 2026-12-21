@@ -5,9 +5,11 @@ package com.junction.api.resources.ordertransaction;
 
 import com.junction.api.core.ClientOptions;
 import com.junction.api.core.RequestOptions;
+import com.junction.api.resources.ordertransaction.requests.CreateTransactionResultUrlOrderTransactionRequest;
 import com.junction.api.resources.ordertransaction.requests.GetTransactionOrderTransactionRequest;
 import com.junction.api.resources.ordertransaction.requests.GetTransactionResultOrderTransactionRequest;
 import com.junction.api.resources.ordertransaction.requests.GetTransactionResultPdfOrderTransactionRequest;
+import com.junction.api.types.CreateFileUrlResponse;
 import com.junction.api.types.GetOrderTransactionResponse;
 import com.junction.api.types.LabResultsRaw;
 import java.io.InputStream;
@@ -73,27 +75,76 @@ public class AsyncOrderTransactionClient {
                 .thenApply(response -> response.body());
     }
 
+    /**
+     * Deprecated: use <code>POST /v3/order_transaction/{transaction_id}/create_result_url</code>.
+     */
     public CompletableFuture<InputStream> getTransactionResultPdf(String transactionId) {
         return this.rawClient.getTransactionResultPdf(transactionId).thenApply(response -> response.body());
     }
 
+    /**
+     * Deprecated: use <code>POST /v3/order_transaction/{transaction_id}/create_result_url</code>.
+     */
     public CompletableFuture<InputStream> getTransactionResultPdf(String transactionId, RequestOptions requestOptions) {
         return this.rawClient
                 .getTransactionResultPdf(transactionId, requestOptions)
                 .thenApply(response -> response.body());
     }
 
+    /**
+     * Deprecated: use <code>POST /v3/order_transaction/{transaction_id}/create_result_url</code>.
+     */
     public CompletableFuture<InputStream> getTransactionResultPdf(
             String transactionId, GetTransactionResultPdfOrderTransactionRequest request) {
         return this.rawClient.getTransactionResultPdf(transactionId, request).thenApply(response -> response.body());
     }
 
+    /**
+     * Deprecated: use <code>POST /v3/order_transaction/{transaction_id}/create_result_url</code>.
+     */
     public CompletableFuture<InputStream> getTransactionResultPdf(
             String transactionId,
             GetTransactionResultPdfOrderTransactionRequest request,
             RequestOptions requestOptions) {
         return this.rawClient
                 .getTransactionResultPdf(transactionId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the transaction's merged result PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createTransactionResultUrl(String transactionId) {
+        return this.rawClient.createTransactionResultUrl(transactionId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the transaction's merged result PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createTransactionResultUrl(
+            String transactionId, RequestOptions requestOptions) {
+        return this.rawClient
+                .createTransactionResultUrl(transactionId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the transaction's merged result PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createTransactionResultUrl(
+            String transactionId, CreateTransactionResultUrlOrderTransactionRequest request) {
+        return this.rawClient.createTransactionResultUrl(transactionId, request).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the transaction's merged result PDF.
+     */
+    public CompletableFuture<CreateFileUrlResponse> createTransactionResultUrl(
+            String transactionId,
+            CreateTransactionResultUrlOrderTransactionRequest request,
+            RequestOptions requestOptions) {
+        return this.rawClient
+                .createTransactionResultUrl(transactionId, request, requestOptions)
                 .thenApply(response -> response.body());
     }
 }

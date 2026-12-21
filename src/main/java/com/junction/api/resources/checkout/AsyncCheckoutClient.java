@@ -5,14 +5,24 @@ package com.junction.api.resources.checkout;
 
 import com.junction.api.core.ClientOptions;
 import com.junction.api.core.RequestOptions;
+import com.junction.api.resources.checkout.requests.ArchiveAddendumCheckoutRequest;
 import com.junction.api.resources.checkout.requests.ConfirmCheckoutSessionCheckoutRequest;
+import com.junction.api.resources.checkout.requests.CreateCheckoutAddendumBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutQuoteBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutSessionBody;
+import com.junction.api.resources.checkout.requests.CreateCheckoutSessionReceiptUrlCheckoutRequest;
+import com.junction.api.resources.checkout.requests.GetAddendumCheckoutRequest;
 import com.junction.api.resources.checkout.requests.GetCheckoutSessionCheckoutRequest;
 import com.junction.api.resources.checkout.requests.GetQuoteCheckoutRequest;
+import com.junction.api.resources.checkout.requests.ListAddendaCheckoutRequest;
 import com.junction.api.resources.checkout.requests.RefineCheckoutQuoteBody;
+import com.junction.api.resources.checkout.requests.SubmitAddendumCheckoutRequest;
+import com.junction.api.resources.checkout.requests.UpdateCheckoutAddendumBody;
+import com.junction.api.types.CheckoutAddendum;
 import com.junction.api.types.CheckoutQuote;
 import com.junction.api.types.CheckoutSession;
+import com.junction.api.types.CreateFileUrlResponse;
+import com.junction.api.types.ListCheckoutAddendaResponse;
 import java.util.concurrent.CompletableFuture;
 
 public class AsyncCheckoutClient {
@@ -103,6 +113,65 @@ public class AsyncCheckoutClient {
     }
 
     /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+     * to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+     * the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+     * can differ.</p>
+     */
+    public CompletableFuture<CreateFileUrlResponse> createCheckoutSessionReceiptUrl(String checkoutSessionId) {
+        return this.rawClient.createCheckoutSessionReceiptUrl(checkoutSessionId).thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+     * to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+     * the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+     * can differ.</p>
+     */
+    public CompletableFuture<CreateFileUrlResponse> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId, RequestOptions requestOptions) {
+        return this.rawClient
+                .createCheckoutSessionReceiptUrl(checkoutSessionId, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+     * to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+     * the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+     * can differ.</p>
+     */
+    public CompletableFuture<CreateFileUrlResponse> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId, CreateCheckoutSessionReceiptUrlCheckoutRequest request) {
+        return this.rawClient
+                .createCheckoutSessionReceiptUrl(checkoutSessionId, request)
+                .thenApply(response -> response.body());
+    }
+
+    /**
+     * Create a short-lived download URL for the checkout session's receipt PDF.
+     * <p>The receipt is available once the card payment is captured. Until then the card is only authorized and this
+     * returns 404. It shows the tests ordered and the lab performing them, then the quote's lines, with those paid directly
+     * to the lab grouped under its name, with their subtotal when there is more than one. Then the subtotal, sales tax,
+     * the total and who to contact with questions. A receipt keeps the layout it was first created with, so older receipts
+     * can differ.</p>
+     */
+    public CompletableFuture<CreateFileUrlResponse> createCheckoutSessionReceiptUrl(
+            String checkoutSessionId,
+            CreateCheckoutSessionReceiptUrlCheckoutRequest request,
+            RequestOptions requestOptions) {
+        return this.rawClient
+                .createCheckoutSessionReceiptUrl(checkoutSessionId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    /**
      * Confirm the checkout session after completing payment.
      * <p>In-flight sessions verify payment against the channel (Stripe) and report
      * order progress; terminal sessions return the persisted snapshot untouched.</p>
@@ -142,6 +211,108 @@ public class AsyncCheckoutClient {
             String checkoutSessionId, ConfirmCheckoutSessionCheckoutRequest request, RequestOptions requestOptions) {
         return this.rawClient
                 .confirmCheckoutSession(checkoutSessionId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListCheckoutAddendaResponse> listAddenda() {
+        return this.rawClient.listAddenda().thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListCheckoutAddendaResponse> listAddenda(RequestOptions requestOptions) {
+        return this.rawClient.listAddenda(requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListCheckoutAddendaResponse> listAddenda(ListAddendaCheckoutRequest request) {
+        return this.rawClient.listAddenda(request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<ListCheckoutAddendaResponse> listAddenda(
+            ListAddendaCheckoutRequest request, RequestOptions requestOptions) {
+        return this.rawClient.listAddenda(request, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> createAddendum(CreateCheckoutAddendumBody request) {
+        return this.rawClient.createAddendum(request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> createAddendum(
+            CreateCheckoutAddendumBody request, RequestOptions requestOptions) {
+        return this.rawClient.createAddendum(request, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> getAddendum(String addendumId) {
+        return this.rawClient.getAddendum(addendumId).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> getAddendum(String addendumId, RequestOptions requestOptions) {
+        return this.rawClient.getAddendum(addendumId, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> getAddendum(String addendumId, GetAddendumCheckoutRequest request) {
+        return this.rawClient.getAddendum(addendumId, request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> getAddendum(
+            String addendumId, GetAddendumCheckoutRequest request, RequestOptions requestOptions) {
+        return this.rawClient.getAddendum(addendumId, request, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> updateAddendum(String addendumId) {
+        return this.rawClient.updateAddendum(addendumId).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> updateAddendum(String addendumId, RequestOptions requestOptions) {
+        return this.rawClient.updateAddendum(addendumId, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> updateAddendum(String addendumId, UpdateCheckoutAddendumBody request) {
+        return this.rawClient.updateAddendum(addendumId, request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> updateAddendum(
+            String addendumId, UpdateCheckoutAddendumBody request, RequestOptions requestOptions) {
+        return this.rawClient
+                .updateAddendum(addendumId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> submitAddendum(String addendumId) {
+        return this.rawClient.submitAddendum(addendumId).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> submitAddendum(String addendumId, RequestOptions requestOptions) {
+        return this.rawClient.submitAddendum(addendumId, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> submitAddendum(
+            String addendumId, SubmitAddendumCheckoutRequest request) {
+        return this.rawClient.submitAddendum(addendumId, request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> submitAddendum(
+            String addendumId, SubmitAddendumCheckoutRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .submitAddendum(addendumId, request, requestOptions)
+                .thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> archiveAddendum(String addendumId) {
+        return this.rawClient.archiveAddendum(addendumId).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> archiveAddendum(String addendumId, RequestOptions requestOptions) {
+        return this.rawClient.archiveAddendum(addendumId, requestOptions).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> archiveAddendum(
+            String addendumId, ArchiveAddendumCheckoutRequest request) {
+        return this.rawClient.archiveAddendum(addendumId, request).thenApply(response -> response.body());
+    }
+
+    public CompletableFuture<CheckoutAddendum> archiveAddendum(
+            String addendumId, ArchiveAddendumCheckoutRequest request, RequestOptions requestOptions) {
+        return this.rawClient
+                .archiveAddendum(addendumId, request, requestOptions)
                 .thenApply(response -> response.body());
     }
 

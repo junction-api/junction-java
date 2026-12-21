@@ -6,18 +6,18 @@ package com.junction.api.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class ClientFacingOrderChangedEventType {
-    public static final ClientFacingOrderChangedEventType LABTEST_ORDER_CREATED =
-            new ClientFacingOrderChangedEventType(Value.LABTEST_ORDER_CREATED, "labtest.order.created");
+public final class ClientFacingAssignedOrderChangedEventType {
+    public static final ClientFacingAssignedOrderChangedEventType LABTEST_ORDER_CREATED =
+            new ClientFacingAssignedOrderChangedEventType(Value.LABTEST_ORDER_CREATED, "labtest.order.created");
 
-    public static final ClientFacingOrderChangedEventType LABTEST_ORDER_UPDATED =
-            new ClientFacingOrderChangedEventType(Value.LABTEST_ORDER_UPDATED, "labtest.order.updated");
+    public static final ClientFacingAssignedOrderChangedEventType LABTEST_ORDER_UPDATED =
+            new ClientFacingAssignedOrderChangedEventType(Value.LABTEST_ORDER_UPDATED, "labtest.order.updated");
 
     private final Value value;
 
     private final String string;
 
-    ClientFacingOrderChangedEventType(Value value, String string) {
+    ClientFacingAssignedOrderChangedEventType(Value value, String string) {
         this.value = value;
         this.string = string;
     }
@@ -35,8 +35,8 @@ public final class ClientFacingOrderChangedEventType {
     @java.lang.Override
     public boolean equals(Object other) {
         return (this == other)
-                || (other instanceof ClientFacingOrderChangedEventType
-                        && this.string.equals(((ClientFacingOrderChangedEventType) other).string));
+                || (other instanceof ClientFacingAssignedOrderChangedEventType
+                        && this.string.equals(((ClientFacingAssignedOrderChangedEventType) other).string));
     }
 
     @java.lang.Override
@@ -57,14 +57,14 @@ public final class ClientFacingOrderChangedEventType {
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static ClientFacingOrderChangedEventType valueOf(String value) {
+    public static ClientFacingAssignedOrderChangedEventType valueOf(String value) {
         switch (value) {
             case "labtest.order.created":
                 return LABTEST_ORDER_CREATED;
             case "labtest.order.updated":
                 return LABTEST_ORDER_UPDATED;
             default:
-                return new ClientFacingOrderChangedEventType(Value.UNKNOWN, value);
+                return new ClientFacingAssignedOrderChangedEventType(Value.UNKNOWN, value);
         }
     }
 

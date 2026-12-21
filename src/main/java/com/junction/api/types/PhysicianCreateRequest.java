@@ -29,11 +29,11 @@ public final class PhysicianCreateRequest {
 
     private final String lastName;
 
-    private final Optional<String> email;
-
     private final String npi;
 
     private final Optional<List<String>> licensedStates;
+
+    private final Optional<String> email;
 
     private final Optional<PhysicianCreateRequestSignatureImage> signatureImage;
 
@@ -42,16 +42,16 @@ public final class PhysicianCreateRequest {
     private PhysicianCreateRequest(
             String firstName,
             String lastName,
-            Optional<String> email,
             String npi,
             Optional<List<String>> licensedStates,
+            Optional<String> email,
             Optional<PhysicianCreateRequestSignatureImage> signatureImage,
             Map<String, Object> additionalProperties) {
         this.firstName = firstName;
         this.lastName = lastName;
-        this.email = email;
         this.npi = npi;
         this.licensedStates = licensedStates;
+        this.email = email;
         this.signatureImage = signatureImage;
         this.additionalProperties = additionalProperties;
     }
@@ -66,14 +66,6 @@ public final class PhysicianCreateRequest {
         return lastName;
     }
 
-    @JsonIgnore
-    public Optional<String> getEmail() {
-        if (email == null) {
-            return Optional.empty();
-        }
-        return email;
-    }
-
     @JsonProperty("npi")
     public String getNpi() {
         return npi;
@@ -82,6 +74,14 @@ public final class PhysicianCreateRequest {
     @JsonProperty("licensed_states")
     public Optional<List<String>> getLicensedStates() {
         return licensedStates;
+    }
+
+    @JsonIgnore
+    public Optional<String> getEmail() {
+        if (email == null) {
+            return Optional.empty();
+        }
+        return email;
     }
 
     /**
@@ -121,16 +121,16 @@ public final class PhysicianCreateRequest {
     private boolean equalTo(PhysicianCreateRequest other) {
         return firstName.equals(other.firstName)
                 && lastName.equals(other.lastName)
-                && email.equals(other.email)
                 && npi.equals(other.npi)
                 && licensedStates.equals(other.licensedStates)
+                && email.equals(other.email)
                 && signatureImage.equals(other.signatureImage);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.firstName, this.lastName, this.email, this.npi, this.licensedStates, this.signatureImage);
+                this.firstName, this.lastName, this.npi, this.licensedStates, this.email, this.signatureImage);
     }
 
     @java.lang.Override
@@ -163,15 +163,15 @@ public final class PhysicianCreateRequest {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        _FinalStage licensedStates(Optional<List<String>> licensedStates);
+
+        _FinalStage licensedStates(List<String> licensedStates);
+
         _FinalStage email(Optional<String> email);
 
         _FinalStage email(String email);
 
         _FinalStage email(Nullable<String> email);
-
-        _FinalStage licensedStates(Optional<List<String>> licensedStates);
-
-        _FinalStage licensedStates(List<String> licensedStates);
 
         /**
          * <p>An image of the physician signature for health insurance billing</p>
@@ -193,9 +193,9 @@ public final class PhysicianCreateRequest {
 
         private Optional<PhysicianCreateRequestSignatureImage> signatureImage = Optional.empty();
 
-        private Optional<List<String>> licensedStates = Optional.empty();
-
         private Optional<String> email = Optional.empty();
+
+        private Optional<List<String>> licensedStates = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -206,9 +206,9 @@ public final class PhysicianCreateRequest {
         public Builder from(PhysicianCreateRequest other) {
             firstName(other.getFirstName());
             lastName(other.getLastName());
-            email(other.getEmail());
             npi(other.getNpi());
             licensedStates(other.getLicensedStates());
+            email(other.getEmail());
             signatureImage(other.getSignatureImage());
             return this;
         }
@@ -271,19 +271,6 @@ public final class PhysicianCreateRequest {
         }
 
         @java.lang.Override
-        public _FinalStage licensedStates(List<String> licensedStates) {
-            this.licensedStates = Optional.ofNullable(licensedStates);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "licensed_states", nulls = Nulls.SKIP)
-        public _FinalStage licensedStates(Optional<List<String>> licensedStates) {
-            this.licensedStates = licensedStates;
-            return this;
-        }
-
-        @java.lang.Override
         public _FinalStage email(Nullable<String> email) {
             if (email.isNull()) {
                 this.email = null;
@@ -309,9 +296,22 @@ public final class PhysicianCreateRequest {
         }
 
         @java.lang.Override
+        public _FinalStage licensedStates(List<String> licensedStates) {
+            this.licensedStates = Optional.ofNullable(licensedStates);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "licensed_states", nulls = Nulls.SKIP)
+        public _FinalStage licensedStates(Optional<List<String>> licensedStates) {
+            this.licensedStates = licensedStates;
+            return this;
+        }
+
+        @java.lang.Override
         public PhysicianCreateRequest build() {
             return new PhysicianCreateRequest(
-                    firstName, lastName, email, npi, licensedStates, signatureImage, additionalProperties);
+                    firstName, lastName, npi, licensedStates, email, signatureImage, additionalProperties);
         }
 
         @java.lang.Override

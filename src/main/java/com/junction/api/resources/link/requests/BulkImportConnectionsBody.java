@@ -61,7 +61,7 @@ public final class BulkImportConnectionsBody {
      * @return Whether or not the endpoint should wait for the Bulk Op to complete before responding.
      * <p>When <code>wait_for_completion</code> is enabled, the endpoint may respond 200 OK if the Bulk Op takes less than 20 seconds to complete.</p>
      * <p>Otherwise, the endpoint always responds with 202 Created once the submitted data have been enqueued successfully. You can use
-     * the <a href="https://docs.tryvital.io/api-reference/link/list-bulk-ops">List Bulk Ops</a> endpoint to inspect the progress of the Bulk Op.</p>
+     * the <a href="https://docs.junction.com/api-reference/link/list-bulk-ops">List Bulk Ops</a> endpoint to inspect the progress of the Bulk Op.</p>
      */
     @JsonProperty("wait_for_completion")
     public Optional<Boolean> getWaitForCompletion() {
@@ -125,7 +125,7 @@ public final class BulkImportConnectionsBody {
          * <p>Whether or not the endpoint should wait for the Bulk Op to complete before responding.</p>
          * <p>When <code>wait_for_completion</code> is enabled, the endpoint may respond 200 OK if the Bulk Op takes less than 20 seconds to complete.</p>
          * <p>Otherwise, the endpoint always responds with 202 Created once the submitted data have been enqueued successfully. You can use
-         * the <a href="https://docs.tryvital.io/api-reference/link/list-bulk-ops">List Bulk Ops</a> endpoint to inspect the progress of the Bulk Op.</p>
+         * the <a href="https://docs.junction.com/api-reference/link/list-bulk-ops">List Bulk Ops</a> endpoint to inspect the progress of the Bulk Op.</p>
          */
         _FinalStage waitForCompletion(Optional<Boolean> waitForCompletion);
 
@@ -168,7 +168,7 @@ public final class BulkImportConnectionsBody {
          * <p>Whether or not the endpoint should wait for the Bulk Op to complete before responding.</p>
          * <p>When <code>wait_for_completion</code> is enabled, the endpoint may respond 200 OK if the Bulk Op takes less than 20 seconds to complete.</p>
          * <p>Otherwise, the endpoint always responds with 202 Created once the submitted data have been enqueued successfully. You can use
-         * the <a href="https://docs.tryvital.io/api-reference/link/list-bulk-ops">List Bulk Ops</a> endpoint to inspect the progress of the Bulk Op.</p>
+         * the <a href="https://docs.junction.com/api-reference/link/list-bulk-ops">List Bulk Ops</a> endpoint to inspect the progress of the Bulk Op.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -181,7 +181,7 @@ public final class BulkImportConnectionsBody {
          * <p>Whether or not the endpoint should wait for the Bulk Op to complete before responding.</p>
          * <p>When <code>wait_for_completion</code> is enabled, the endpoint may respond 200 OK if the Bulk Op takes less than 20 seconds to complete.</p>
          * <p>Otherwise, the endpoint always responds with 202 Created once the submitted data have been enqueued successfully. You can use
-         * the <a href="https://docs.tryvital.io/api-reference/link/list-bulk-ops">List Bulk Ops</a> endpoint to inspect the progress of the Bulk Op.</p>
+         * the <a href="https://docs.junction.com/api-reference/link/list-bulk-ops">List Bulk Ops</a> endpoint to inspect the progress of the Bulk Op.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "wait_for_completion", nulls = Nulls.SKIP)

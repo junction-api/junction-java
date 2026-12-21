@@ -102,7 +102,7 @@ public final class ClientFacingBody {
     }
 
     /**
-     * @return User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.
+     * @return User id returned by Junction create user request. This id should be stored in your database against the user and used for all interactions with the Junction API.
      */
     @JsonProperty("user_id")
     public String getUserId() {
@@ -352,7 +352,7 @@ public final class ClientFacingBody {
 
     public interface UserIdStage {
         /**
-         * <p>User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.</p>
+         * <p>User id returned by Junction create user request. This id should be stored in your database against the user and used for all interactions with the Junction API.</p>
          */
         DateStage userId(@NotNull String userId);
     }
@@ -539,7 +539,7 @@ public final class ClientFacingBody {
         }
 
         /**
-         * <p>User id returned by vital create user request. This id should be stored in your database against the user and used for all interactions with the vital api.</p>
+         * <p>User id returned by Junction create user request. This id should be stored in your database against the user and used for all interactions with the Junction API.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

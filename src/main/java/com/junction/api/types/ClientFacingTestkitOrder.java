@@ -49,7 +49,7 @@ public final class ClientFacingTestkitOrder {
     }
 
     /**
-     * @return The Vital TestKit Order ID
+     * @return The Junction TestKit Order ID
      */
     @JsonProperty("id")
     public String getId() {
@@ -117,7 +117,7 @@ public final class ClientFacingTestkitOrder {
 
     public interface IdStage {
         /**
-         * <p>The Vital TestKit Order ID</p>
+         * <p>The Junction TestKit Order ID</p>
          */
         CreatedAtStage id(@NotNull String id);
 
@@ -174,7 +174,7 @@ public final class ClientFacingTestkitOrder {
         }
 
         /**
-         * <p>The Vital TestKit Order ID</p>
+         * <p>The Junction TestKit Order ID</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
