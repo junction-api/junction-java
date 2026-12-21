@@ -1,3 +1,30 @@
+## 3.0.0 - 2026-12-18
+
+### Added
+
+* **Test-kit fulfillment** — added sync and async clients for creating, retrieving, listing, and cancelling fulfillments and listing their orders, with models and webhook events for unregistered test kits.
+* **Unassigned order lifecycle** — added assigned and unassigned order webhook variants so orders created before registration can be represented without user identifiers.
+* **Lab operations** — added methods for clinical reports, collection instructions, ABNs, labels, requisitions, result files, order communications, promotions, test version history, phlebotomy cancellation reasons, unmatched-result activity and physicians, and organization-template resolution.
+* **Typed service errors** — added `ConflictError`, `InternalServerError`, and `ServiceUnavailableError`.
+* **Historical-pull progress** — added in-progress webhook models for supported timeseries resources.
+
+### Changed
+
+* **Orders awaiting registration** — `ClientFacingOrder.userId` is now optional and returns `Optional.empty()` until an unregistered test-kit order is assigned to a user.
+* **Order webhook typing** — `ClientFacingOrderChanged` now represents assigned and unassigned variants. Assigned-order webhook payloads retain their existing fields; inspect the event variant before reading user identifiers.
+* **Unmatched results** — `LabTestsClient.getUnmatchedResult()` now returns `UnmatchedResult`; the model adds physician, lab-account, critical-review, activity, accession-number, and collection-date details.
+* **Returned lab data** — lab-test, communication-settings, lab-account, and team lab-account responses include newly required metadata fields.
+
+### Removed
+
+* **Unmatched-result staleness flag** — removed `UnmatchedResult.isStale`; use the result's current review and activity state.
+
+### Beta
+
+* **Checkout payments** — replaced payment `method` with `flow` and moved hosted-checkout URLs and PaymentIntent secrets into a payment handoff. Added patient-experience and shared-payment-token controls, receipt URLs, and appointment and payee details.
+* **Checkout quotes** — replaced quote-level collection and pricing fields with condition-keyed `variants`, added `labAccountId`, and narrowed `orderSet` to a discriminated single-lab-test order set.
+
+
 ## 2.0.0 - 2026-09-24
 
 ### Added

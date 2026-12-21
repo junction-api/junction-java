@@ -57,7 +57,7 @@ public final class ConnectionRecipe {
     }
 
     /**
-     * @return Vital User ID. The user must be created ahead of the bulk import operation.
+     * @return Junction User ID. The user must be created ahead of the bulk import operation.
      */
     @JsonProperty("user_id")
     public String getUserId() {
@@ -65,10 +65,7 @@ public final class ConnectionRecipe {
     }
 
     /**
-     * @return <ul>
-     * <li>OAuth 2.0 providers (Fitbit, etc): The latest Access Token.</li>
-     * <li>OAuth 1.0 providers (Garmin): The Access Token.</li>
-     * </ul>
+     * @return The latest OAuth 2.0 Access Token, including for Garmin.
      */
     @JsonProperty("access_token")
     public String getAccessToken() {
@@ -76,10 +73,7 @@ public final class ConnectionRecipe {
     }
 
     /**
-     * @return <ul>
-     * <li>OAuth 2.0 providers (Fitbit, etc): The latest Refresh Token.</li>
-     * <li>OAuth 1.0 providers (Garmin): The Token Secret.</li>
-     * </ul>
+     * @return The latest OAuth 2.0 Refresh Token, including for Garmin.
      */
     @JsonProperty("refresh_token")
     public String getRefreshToken() {
@@ -100,10 +94,7 @@ public final class ConnectionRecipe {
 
     /**
      * @return Access token expiry date, in terms of UNIX epoch seconds.
-     * <ul>
-     * <li>OAuth 2.0 providers (Fitbit, etc): The latest expiry date on your record.</li>
-     * <li>OAuth 1.0 providers (Garmin): Use the constant value <code>2147483647</code>.</li>
-     * </ul>
+     * <p>Use the latest expiry date on your record, including for Garmin.</p>
      */
     @JsonProperty("expires_at")
     public int getExpiresAt() {
@@ -113,10 +104,7 @@ public final class ConnectionRecipe {
     /**
      * @return OAuth scopes of the data provider. Specify <code>null</code> if you do not
      * have any scopes on record.
-     * <ul>
-     * <li>Fitbit: Has scopes</li>
-     * <li>Garmin: No scope</li>
-     * </ul>
+     * <p>Specify the granted OAuth 2.0 scopes when available.</p>
      */
     @JsonIgnore
     public Optional<List<String>> getOauthScopes() {
@@ -169,7 +157,7 @@ public final class ConnectionRecipe {
 
     public interface UserIdStage {
         /**
-         * <p>Vital User ID. The user must be created ahead of the bulk import operation.</p>
+         * <p>Junction User ID. The user must be created ahead of the bulk import operation.</p>
          */
         AccessTokenStage userId(@NotNull String userId);
 
@@ -178,20 +166,14 @@ public final class ConnectionRecipe {
 
     public interface AccessTokenStage {
         /**
-         * <ul>
-         * <li>OAuth 2.0 providers (Fitbit, etc): The latest Access Token.</li>
-         * <li>OAuth 1.0 providers (Garmin): The Access Token.</li>
-         * </ul>
+         * <p>The latest OAuth 2.0 Access Token, including for Garmin.</p>
          */
         RefreshTokenStage accessToken(@NotNull String accessToken);
     }
 
     public interface RefreshTokenStage {
         /**
-         * <ul>
-         * <li>OAuth 2.0 providers (Fitbit, etc): The latest Refresh Token.</li>
-         * <li>OAuth 1.0 providers (Garmin): The Token Secret.</li>
-         * </ul>
+         * <p>The latest OAuth 2.0 Refresh Token, including for Garmin.</p>
          */
         ProviderIdStage refreshToken(@NotNull String refreshToken);
     }
@@ -210,10 +192,7 @@ public final class ConnectionRecipe {
     public interface ExpiresAtStage {
         /**
          * <p>Access token expiry date, in terms of UNIX epoch seconds.</p>
-         * <ul>
-         * <li>OAuth 2.0 providers (Fitbit, etc): The latest expiry date on your record.</li>
-         * <li>OAuth 1.0 providers (Garmin): Use the constant value <code>2147483647</code>.</li>
-         * </ul>
+         * <p>Use the latest expiry date on your record, including for Garmin.</p>
          */
         _FinalStage expiresAt(int expiresAt);
     }
@@ -228,10 +207,7 @@ public final class ConnectionRecipe {
         /**
          * <p>OAuth scopes of the data provider. Specify <code>null</code> if you do not
          * have any scopes on record.</p>
-         * <ul>
-         * <li>Fitbit: Has scopes</li>
-         * <li>Garmin: No scope</li>
-         * </ul>
+         * <p>Specify the granted OAuth 2.0 scopes when available.</p>
          */
         _FinalStage oauthScopes(Optional<List<String>> oauthScopes);
 
@@ -272,7 +248,7 @@ public final class ConnectionRecipe {
         }
 
         /**
-         * <p>Vital User ID. The user must be created ahead of the bulk import operation.</p>
+         * <p>Junction User ID. The user must be created ahead of the bulk import operation.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -283,10 +259,7 @@ public final class ConnectionRecipe {
         }
 
         /**
-         * <ul>
-         * <li>OAuth 2.0 providers (Fitbit, etc): The latest Access Token.</li>
-         * <li>OAuth 1.0 providers (Garmin): The Access Token.</li>
-         * </ul>
+         * <p>The latest OAuth 2.0 Access Token, including for Garmin.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -297,10 +270,7 @@ public final class ConnectionRecipe {
         }
 
         /**
-         * <ul>
-         * <li>OAuth 2.0 providers (Fitbit, etc): The latest Refresh Token.</li>
-         * <li>OAuth 1.0 providers (Garmin): The Token Secret.</li>
-         * </ul>
+         * <p>The latest OAuth 2.0 Refresh Token, including for Garmin.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -327,10 +297,7 @@ public final class ConnectionRecipe {
 
         /**
          * <p>Access token expiry date, in terms of UNIX epoch seconds.</p>
-         * <ul>
-         * <li>OAuth 2.0 providers (Fitbit, etc): The latest expiry date on your record.</li>
-         * <li>OAuth 1.0 providers (Garmin): Use the constant value <code>2147483647</code>.</li>
-         * </ul>
+         * <p>Use the latest expiry date on your record, including for Garmin.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -343,10 +310,7 @@ public final class ConnectionRecipe {
         /**
          * <p>OAuth scopes of the data provider. Specify <code>null</code> if you do not
          * have any scopes on record.</p>
-         * <ul>
-         * <li>Fitbit: Has scopes</li>
-         * <li>Garmin: No scope</li>
-         * </ul>
+         * <p>Specify the granted OAuth 2.0 scopes when available.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -364,10 +328,7 @@ public final class ConnectionRecipe {
         /**
          * <p>OAuth scopes of the data provider. Specify <code>null</code> if you do not
          * have any scopes on record.</p>
-         * <ul>
-         * <li>Fitbit: Has scopes</li>
-         * <li>Garmin: No scope</li>
-         * </ul>
+         * <p>Specify the granted OAuth 2.0 scopes when available.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -379,10 +340,7 @@ public final class ConnectionRecipe {
         /**
          * <p>OAuth scopes of the data provider. Specify <code>null</code> if you do not
          * have any scopes on record.</p>
-         * <ul>
-         * <li>Fitbit: Has scopes</li>
-         * <li>Garmin: No scope</li>
-         * </ul>
+         * <p>Specify the granted OAuth 2.0 scopes when available.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "oauth_scopes", nulls = Nulls.SKIP)

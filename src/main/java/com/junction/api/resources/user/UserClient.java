@@ -84,14 +84,14 @@ public class UserClient {
     }
 
     /**
-     * POST Create a Vital user given a client_user_id and returns the user_id.
+     * POST Create a Junction user given a client_user_id and returns the user_id.
      */
     public ClientFacingUser create(UserCreateBody request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * POST Create a Vital user given a client_user_id and returns the user_id.
+     * POST Create a Junction user given a client_user_id and returns the user_id.
      */
     public ClientFacingUser create(UserCreateBody request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();

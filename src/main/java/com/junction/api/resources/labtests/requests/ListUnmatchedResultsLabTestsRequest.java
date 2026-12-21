@@ -17,7 +17,9 @@ import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import com.junction.api.types.MatchDecisionCode;
 import com.junction.api.types.MatchReviewStatusFilter;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,6 +27,10 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListUnmatchedResultsLabTestsRequest.Builder.class)
 public final class ListUnmatchedResultsLabTestsRequest {
+    private final Optional<List<String>> physicianNpis;
+
+    private final Optional<List<String>> excludePhysicianNpis;
+
     private final Optional<Integer> limit;
 
     private final Optional<String> nextCursor;
@@ -41,9 +47,17 @@ public final class ListUnmatchedResultsLabTestsRequest {
 
     private final Optional<String> searchInput;
 
+    private final Optional<Boolean> criticalOnly;
+
+    private final Optional<String> physicianNpi;
+
+    private final Optional<String> labAccountId;
+
     private final Map<String, Object> additionalProperties;
 
     private ListUnmatchedResultsLabTestsRequest(
+            Optional<List<String>> physicianNpis,
+            Optional<List<String>> excludePhysicianNpis,
             Optional<Integer> limit,
             Optional<String> nextCursor,
             Optional<MatchDecisionCode> decisionCode,
@@ -52,7 +66,12 @@ public final class ListUnmatchedResultsLabTestsRequest {
             Optional<String> createdAtStart,
             Optional<String> createdAtEnd,
             Optional<String> searchInput,
+            Optional<Boolean> criticalOnly,
+            Optional<String> physicianNpi,
+            Optional<String> labAccountId,
             Map<String, Object> additionalProperties) {
+        this.physicianNpis = physicianNpis;
+        this.excludePhysicianNpis = excludePhysicianNpis;
         this.limit = limit;
         this.nextCursor = nextCursor;
         this.decisionCode = decisionCode;
@@ -61,7 +80,32 @@ public final class ListUnmatchedResultsLabTestsRequest {
         this.createdAtStart = createdAtStart;
         this.createdAtEnd = createdAtEnd;
         this.searchInput = searchInput;
+        this.criticalOnly = criticalOnly;
+        this.physicianNpi = physicianNpi;
+        this.labAccountId = labAccountId;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Filter by several lab-reported ordering physician NPIs; a result matches any of them. Repeat the parameter for each NPI.
+     */
+    @JsonIgnore
+    public Optional<List<String>> getPhysicianNpis() {
+        if (physicianNpis == null) {
+            return Optional.empty();
+        }
+        return physicianNpis;
+    }
+
+    /**
+     * @return Exclude results whose lab-reported ordering physician NPI is listed. Repeat the parameter for each NPI. Results without a reported physician are kept.
+     */
+    @JsonIgnore
+    public Optional<List<String>> getExcludePhysicianNpis() {
+        if (excludePhysicianNpis == null) {
+            return Optional.empty();
+        }
+        return excludePhysicianNpis;
     }
 
     @JsonIgnore
@@ -106,7 +150,7 @@ public final class ListUnmatchedResultsLabTestsRequest {
     }
 
     /**
-     * @return Filter by review status. <code>pending_customer_review</code> returns items awaiting your action; <code>pending_ops_review</code> returns items you have escalated for review.
+     * @return Filter by review status. <code>pending_customer_review</code> returns items awaiting your action; <code>pending_customer_review:in_progress</code> returns items your team is working on; <code>pending_ops_review</code> returns items you have escalated for review.
      */
     @JsonIgnore
     public Optional<MatchReviewStatusFilter> getStatus() {
@@ -139,7 +183,7 @@ public final class ListUnmatchedResultsLabTestsRequest {
     }
 
     /**
-     * @return Search by patient first name, last name, or date of birth (e.g. <code>Alice</code>, <code>Smith</code>, or <code>1990-01-15</code>).
+     * @return Search by patient first name, last name, or date of birth (e.g. <code>Alice</code>, <code>Smith</code>, or <code>1990-01-15</code>), or by the raw result ID, order ID, or Junction user ID.
      */
     @JsonIgnore
     public Optional<String> getSearchInput() {
@@ -147,6 +191,51 @@ public final class ListUnmatchedResultsLabTestsRequest {
             return Optional.empty();
         }
         return searchInput;
+    }
+
+    /**
+     * @return Return only critical unmatched results.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getCriticalOnly() {
+        if (criticalOnly == null) {
+            return Optional.empty();
+        }
+        return criticalOnly;
+    }
+
+    /**
+     * @return Filter by the NPI of the ordering physician reported by the lab on the result.
+     */
+    @JsonIgnore
+    public Optional<String> getPhysicianNpi() {
+        if (physicianNpi == null) {
+            return Optional.empty();
+        }
+        return physicianNpi;
+    }
+
+    /**
+     * @return Filter by the lab account reported on the result.
+     */
+    @JsonIgnore
+    public Optional<String> getLabAccountId() {
+        if (labAccountId == null) {
+            return Optional.empty();
+        }
+        return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("physician_npis")
+    private Optional<List<String>> _getPhysicianNpis() {
+        return physicianNpis;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("exclude_physician_npis")
+    private Optional<List<String>> _getExcludePhysicianNpis() {
+        return excludePhysicianNpis;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -197,6 +286,24 @@ public final class ListUnmatchedResultsLabTestsRequest {
         return searchInput;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("critical_only")
+    private Optional<Boolean> _getCriticalOnly() {
+        return criticalOnly;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("physician_npi")
+    private Optional<String> _getPhysicianNpi() {
+        return physicianNpi;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_account_id")
+    private Optional<String> _getLabAccountId() {
+        return labAccountId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -210,19 +317,26 @@ public final class ListUnmatchedResultsLabTestsRequest {
     }
 
     private boolean equalTo(ListUnmatchedResultsLabTestsRequest other) {
-        return limit.equals(other.limit)
+        return physicianNpis.equals(other.physicianNpis)
+                && excludePhysicianNpis.equals(other.excludePhysicianNpis)
+                && limit.equals(other.limit)
                 && nextCursor.equals(other.nextCursor)
                 && decisionCode.equals(other.decisionCode)
                 && labSlug.equals(other.labSlug)
                 && status.equals(other.status)
                 && createdAtStart.equals(other.createdAtStart)
                 && createdAtEnd.equals(other.createdAtEnd)
-                && searchInput.equals(other.searchInput);
+                && searchInput.equals(other.searchInput)
+                && criticalOnly.equals(other.criticalOnly)
+                && physicianNpi.equals(other.physicianNpi)
+                && labAccountId.equals(other.labAccountId);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.physicianNpis,
+                this.excludePhysicianNpis,
                 this.limit,
                 this.nextCursor,
                 this.decisionCode,
@@ -230,7 +344,10 @@ public final class ListUnmatchedResultsLabTestsRequest {
                 this.status,
                 this.createdAtStart,
                 this.createdAtEnd,
-                this.searchInput);
+                this.searchInput,
+                this.criticalOnly,
+                this.physicianNpi,
+                this.labAccountId);
     }
 
     @java.lang.Override
@@ -244,6 +361,10 @@ public final class ListUnmatchedResultsLabTestsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<List<String>> physicianNpis = Optional.empty();
+
+        private Optional<List<String>> excludePhysicianNpis = Optional.empty();
+
         private Optional<Integer> limit = Optional.empty();
 
         private Optional<String> nextCursor = Optional.empty();
@@ -260,12 +381,20 @@ public final class ListUnmatchedResultsLabTestsRequest {
 
         private Optional<String> searchInput = Optional.empty();
 
+        private Optional<Boolean> criticalOnly = Optional.empty();
+
+        private Optional<String> physicianNpi = Optional.empty();
+
+        private Optional<String> labAccountId = Optional.empty();
+
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         public Builder from(ListUnmatchedResultsLabTestsRequest other) {
+            physicianNpis(other.getPhysicianNpis());
+            excludePhysicianNpis(other.getExcludePhysicianNpis());
             limit(other.getLimit());
             nextCursor(other.getNextCursor());
             decisionCode(other.getDecisionCode());
@@ -274,6 +403,69 @@ public final class ListUnmatchedResultsLabTestsRequest {
             createdAtStart(other.getCreatedAtStart());
             createdAtEnd(other.getCreatedAtEnd());
             searchInput(other.getSearchInput());
+            criticalOnly(other.getCriticalOnly());
+            physicianNpi(other.getPhysicianNpi());
+            labAccountId(other.getLabAccountId());
+            return this;
+        }
+
+        /**
+         * <p>Filter by several lab-reported ordering physician NPIs; a result matches any of them. Repeat the parameter for each NPI.</p>
+         */
+        @JsonSetter(value = "physician_npis", nulls = Nulls.SKIP)
+        public Builder physicianNpis(Optional<List<String>> physicianNpis) {
+            this.physicianNpis = physicianNpis;
+            return this;
+        }
+
+        public Builder physicianNpis(List<String> physicianNpis) {
+            this.physicianNpis = Optional.ofNullable(physicianNpis);
+            return this;
+        }
+
+        public Builder physicianNpis(Nullable<List<String>> physicianNpis) {
+            if (physicianNpis.isNull()) {
+                this.physicianNpis = null;
+            } else if (physicianNpis.isEmpty()) {
+                this.physicianNpis = Optional.empty();
+            } else {
+                this.physicianNpis = Optional.of(physicianNpis.get());
+            }
+            return this;
+        }
+
+        public Builder physicianNpis(String physicianNpis) {
+            this.physicianNpis = Optional.of(Collections.singletonList(physicianNpis));
+            return this;
+        }
+
+        /**
+         * <p>Exclude results whose lab-reported ordering physician NPI is listed. Repeat the parameter for each NPI. Results without a reported physician are kept.</p>
+         */
+        @JsonSetter(value = "exclude_physician_npis", nulls = Nulls.SKIP)
+        public Builder excludePhysicianNpis(Optional<List<String>> excludePhysicianNpis) {
+            this.excludePhysicianNpis = excludePhysicianNpis;
+            return this;
+        }
+
+        public Builder excludePhysicianNpis(List<String> excludePhysicianNpis) {
+            this.excludePhysicianNpis = Optional.ofNullable(excludePhysicianNpis);
+            return this;
+        }
+
+        public Builder excludePhysicianNpis(Nullable<List<String>> excludePhysicianNpis) {
+            if (excludePhysicianNpis.isNull()) {
+                this.excludePhysicianNpis = null;
+            } else if (excludePhysicianNpis.isEmpty()) {
+                this.excludePhysicianNpis = Optional.empty();
+            } else {
+                this.excludePhysicianNpis = Optional.of(excludePhysicianNpis.get());
+            }
+            return this;
+        }
+
+        public Builder excludePhysicianNpis(String excludePhysicianNpis) {
+            this.excludePhysicianNpis = Optional.of(Collections.singletonList(excludePhysicianNpis));
             return this;
         }
 
@@ -375,7 +567,7 @@ public final class ListUnmatchedResultsLabTestsRequest {
         }
 
         /**
-         * <p>Filter by review status. <code>pending_customer_review</code> returns items awaiting your action; <code>pending_ops_review</code> returns items you have escalated for review.</p>
+         * <p>Filter by review status. <code>pending_customer_review</code> returns items awaiting your action; <code>pending_customer_review:in_progress</code> returns items your team is working on; <code>pending_ops_review</code> returns items you have escalated for review.</p>
          */
         @JsonSetter(value = "status", nulls = Nulls.SKIP)
         public Builder status(Optional<MatchReviewStatusFilter> status) {
@@ -450,7 +642,7 @@ public final class ListUnmatchedResultsLabTestsRequest {
         }
 
         /**
-         * <p>Search by patient first name, last name, or date of birth (e.g. <code>Alice</code>, <code>Smith</code>, or <code>1990-01-15</code>).</p>
+         * <p>Search by patient first name, last name, or date of birth (e.g. <code>Alice</code>, <code>Smith</code>, or <code>1990-01-15</code>), or by the raw result ID, order ID, or Junction user ID.</p>
          */
         @JsonSetter(value = "search_input", nulls = Nulls.SKIP)
         public Builder searchInput(Optional<String> searchInput) {
@@ -474,8 +666,85 @@ public final class ListUnmatchedResultsLabTestsRequest {
             return this;
         }
 
+        /**
+         * <p>Return only critical unmatched results.</p>
+         */
+        @JsonSetter(value = "critical_only", nulls = Nulls.SKIP)
+        public Builder criticalOnly(Optional<Boolean> criticalOnly) {
+            this.criticalOnly = criticalOnly;
+            return this;
+        }
+
+        public Builder criticalOnly(Boolean criticalOnly) {
+            this.criticalOnly = Optional.ofNullable(criticalOnly);
+            return this;
+        }
+
+        public Builder criticalOnly(Nullable<Boolean> criticalOnly) {
+            if (criticalOnly.isNull()) {
+                this.criticalOnly = null;
+            } else if (criticalOnly.isEmpty()) {
+                this.criticalOnly = Optional.empty();
+            } else {
+                this.criticalOnly = Optional.of(criticalOnly.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Filter by the NPI of the ordering physician reported by the lab on the result.</p>
+         */
+        @JsonSetter(value = "physician_npi", nulls = Nulls.SKIP)
+        public Builder physicianNpi(Optional<String> physicianNpi) {
+            this.physicianNpi = physicianNpi;
+            return this;
+        }
+
+        public Builder physicianNpi(String physicianNpi) {
+            this.physicianNpi = Optional.ofNullable(physicianNpi);
+            return this;
+        }
+
+        public Builder physicianNpi(Nullable<String> physicianNpi) {
+            if (physicianNpi.isNull()) {
+                this.physicianNpi = null;
+            } else if (physicianNpi.isEmpty()) {
+                this.physicianNpi = Optional.empty();
+            } else {
+                this.physicianNpi = Optional.of(physicianNpi.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Filter by the lab account reported on the result.</p>
+         */
+        @JsonSetter(value = "lab_account_id", nulls = Nulls.SKIP)
+        public Builder labAccountId(Optional<String> labAccountId) {
+            this.labAccountId = labAccountId;
+            return this;
+        }
+
+        public Builder labAccountId(String labAccountId) {
+            this.labAccountId = Optional.ofNullable(labAccountId);
+            return this;
+        }
+
+        public Builder labAccountId(Nullable<String> labAccountId) {
+            if (labAccountId.isNull()) {
+                this.labAccountId = null;
+            } else if (labAccountId.isEmpty()) {
+                this.labAccountId = Optional.empty();
+            } else {
+                this.labAccountId = Optional.of(labAccountId.get());
+            }
+            return this;
+        }
+
         public ListUnmatchedResultsLabTestsRequest build() {
             return new ListUnmatchedResultsLabTestsRequest(
+                    physicianNpis,
+                    excludePhysicianNpis,
                     limit,
                     nextCursor,
                     decisionCode,
@@ -484,6 +753,9 @@ public final class ListUnmatchedResultsLabTestsRequest {
                     createdAtStart,
                     createdAtEnd,
                     searchInput,
+                    criticalOnly,
+                    physicianNpi,
+                    labAccountId,
                     additionalProperties);
         }
 

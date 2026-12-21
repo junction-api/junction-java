@@ -23,6 +23,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = GetMarkersForLabTestLabTestsRequest.Builder.class)
 public final class GetMarkersForLabTestLabTestsRequest {
+    private final Optional<Integer> version;
+
     private final Optional<String> labAccountId;
 
     private final Optional<Integer> page;
@@ -32,14 +34,27 @@ public final class GetMarkersForLabTestLabTestsRequest {
     private final Map<String, Object> additionalProperties;
 
     private GetMarkersForLabTestLabTestsRequest(
+            Optional<Integer> version,
             Optional<String> labAccountId,
             Optional<Integer> page,
             Optional<Integer> size,
             Map<String, Object> additionalProperties) {
+        this.version = version;
         this.labAccountId = labAccountId;
         this.page = page;
         this.size = size;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Immutable marker-set version. Omit to read the latest version.
+     */
+    @JsonIgnore
+    public Optional<Integer> getVersion() {
+        if (version == null) {
+            return Optional.empty();
+        }
+        return version;
     }
 
     /**
@@ -67,6 +82,12 @@ public final class GetMarkersForLabTestLabTestsRequest {
             return Optional.empty();
         }
         return size;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("version")
+    private Optional<Integer> _getVersion() {
+        return version;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -100,12 +121,15 @@ public final class GetMarkersForLabTestLabTestsRequest {
     }
 
     private boolean equalTo(GetMarkersForLabTestLabTestsRequest other) {
-        return labAccountId.equals(other.labAccountId) && page.equals(other.page) && size.equals(other.size);
+        return version.equals(other.version)
+                && labAccountId.equals(other.labAccountId)
+                && page.equals(other.page)
+                && size.equals(other.size);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.labAccountId, this.page, this.size);
+        return Objects.hash(this.version, this.labAccountId, this.page, this.size);
     }
 
     @java.lang.Override
@@ -119,6 +143,8 @@ public final class GetMarkersForLabTestLabTestsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<Integer> version = Optional.empty();
+
         private Optional<String> labAccountId = Optional.empty();
 
         private Optional<Integer> page = Optional.empty();
@@ -131,9 +157,35 @@ public final class GetMarkersForLabTestLabTestsRequest {
         private Builder() {}
 
         public Builder from(GetMarkersForLabTestLabTestsRequest other) {
+            version(other.getVersion());
             labAccountId(other.getLabAccountId());
             page(other.getPage());
             size(other.getSize());
+            return this;
+        }
+
+        /**
+         * <p>Immutable marker-set version. Omit to read the latest version.</p>
+         */
+        @JsonSetter(value = "version", nulls = Nulls.SKIP)
+        public Builder version(Optional<Integer> version) {
+            this.version = version;
+            return this;
+        }
+
+        public Builder version(Integer version) {
+            this.version = Optional.ofNullable(version);
+            return this;
+        }
+
+        public Builder version(Nullable<Integer> version) {
+            if (version.isNull()) {
+                this.version = null;
+            } else if (version.isEmpty()) {
+                this.version = Optional.empty();
+            } else {
+                this.version = Optional.of(version.get());
+            }
             return this;
         }
 
@@ -207,7 +259,7 @@ public final class GetMarkersForLabTestLabTestsRequest {
         }
 
         public GetMarkersForLabTestLabTestsRequest build() {
-            return new GetMarkersForLabTestLabTestsRequest(labAccountId, page, size, additionalProperties);
+            return new GetMarkersForLabTestLabTestsRequest(version, labAccountId, page, size, additionalProperties);
         }
 
         public Builder additionalProperty(String key, Object value) {

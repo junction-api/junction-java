@@ -7,6 +7,10 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class ClientFacingConnectionErrorDetailsErrorType {
+    public static final ClientFacingConnectionErrorDetailsErrorType PROVIDER_SUBSCRIPTION_REQUIRED =
+            new ClientFacingConnectionErrorDetailsErrorType(
+                    Value.PROVIDER_SUBSCRIPTION_REQUIRED, "provider_subscription_required");
+
     public static final ClientFacingConnectionErrorDetailsErrorType USER_NOT_FOUND =
             new ClientFacingConnectionErrorDetailsErrorType(Value.USER_NOT_FOUND, "user_not_found");
 
@@ -69,6 +73,8 @@ public final class ClientFacingConnectionErrorDetailsErrorType {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case PROVIDER_SUBSCRIPTION_REQUIRED:
+                return visitor.visitProviderSubscriptionRequired();
             case USER_NOT_FOUND:
                 return visitor.visitUserNotFound();
             case PROVIDER_CREDENTIAL_ERROR:
@@ -94,6 +100,8 @@ public final class ClientFacingConnectionErrorDetailsErrorType {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ClientFacingConnectionErrorDetailsErrorType valueOf(String value) {
         switch (value) {
+            case "provider_subscription_required":
+                return PROVIDER_SUBSCRIPTION_REQUIRED;
             case "user_not_found":
                 return USER_NOT_FOUND;
             case "provider_credential_error":
@@ -130,6 +138,8 @@ public final class ClientFacingConnectionErrorDetailsErrorType {
 
         PROVIDER_PASSWORD_EXPIRED,
 
+        PROVIDER_SUBSCRIPTION_REQUIRED,
+
         UNKNOWN,
 
         _UNKNOWN
@@ -149,6 +159,8 @@ public final class ClientFacingConnectionErrorDetailsErrorType {
         T visitProviderCredentialError();
 
         T visitProviderPasswordExpired();
+
+        T visitProviderSubscriptionRequired();
 
         T visitUnknown();
 

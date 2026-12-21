@@ -43,7 +43,7 @@ public final class BookPscAppointmentLabTestsRequest {
     }
 
     /**
-     * @return [!] This feature (Idempotency Key) is under closed beta. Idempotency Key support for booking PSC appointment.
+     * @return Idempotency key for booking a PSC appointment.
      */
     @JsonIgnore
     public Optional<String> getIdempotencyKey() {
@@ -114,7 +114,7 @@ public final class BookPscAppointmentLabTestsRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>[!] This feature (Idempotency Key) is under closed beta. Idempotency Key support for booking PSC appointment.</p>
+         * <p>Idempotency key for booking a PSC appointment.</p>
          */
         _FinalStage idempotencyKey(Optional<String> idempotencyKey);
 
@@ -196,7 +196,7 @@ public final class BookPscAppointmentLabTestsRequest {
         }
 
         /**
-         * <p>[!] This feature (Idempotency Key) is under closed beta. Idempotency Key support for booking PSC appointment.</p>
+         * <p>Idempotency key for booking a PSC appointment.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -212,7 +212,7 @@ public final class BookPscAppointmentLabTestsRequest {
         }
 
         /**
-         * <p>[!] This feature (Idempotency Key) is under closed beta. Idempotency Key support for booking PSC appointment.</p>
+         * <p>Idempotency key for booking a PSC appointment.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -222,7 +222,7 @@ public final class BookPscAppointmentLabTestsRequest {
         }
 
         /**
-         * <p>[!] This feature (Idempotency Key) is under closed beta. Idempotency Key support for booking PSC appointment.</p>
+         * <p>Idempotency key for booking a PSC appointment.</p>
          */
         @java.lang.Override
         public _FinalStage idempotencyKey(Optional<String> idempotencyKey) {

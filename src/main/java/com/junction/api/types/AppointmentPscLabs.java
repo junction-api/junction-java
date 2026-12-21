@@ -9,6 +9,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class AppointmentPscLabs {
     public static final AppointmentPscLabs QUEST = new AppointmentPscLabs(Value.QUEST, "quest");
 
+    public static final AppointmentPscLabs LABCORP = new AppointmentPscLabs(Value.LABCORP, "labcorp");
+
     public static final AppointmentPscLabs SONORA_QUEST = new AppointmentPscLabs(Value.SONORA_QUEST, "sonora_quest");
 
     private final Value value;
@@ -45,6 +47,8 @@ public final class AppointmentPscLabs {
         switch (value) {
             case QUEST:
                 return visitor.visitQuest();
+            case LABCORP:
+                return visitor.visitLabcorp();
             case SONORA_QUEST:
                 return visitor.visitSonoraQuest();
             case UNKNOWN:
@@ -58,6 +62,8 @@ public final class AppointmentPscLabs {
         switch (value) {
             case "quest":
                 return QUEST;
+            case "labcorp":
+                return LABCORP;
             case "sonora_quest":
                 return SONORA_QUEST;
             default:
@@ -70,6 +76,8 @@ public final class AppointmentPscLabs {
 
         SONORA_QUEST,
 
+        LABCORP,
+
         UNKNOWN
     }
 
@@ -77,6 +85,8 @@ public final class AppointmentPscLabs {
         T visitQuest();
 
         T visitSonoraQuest();
+
+        T visitLabcorp();
 
         T visitUnknown(String unknownType);
     }

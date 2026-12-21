@@ -5,23 +5,32 @@ package com.junction.api.resources.checkout.requests;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.junction.api.core.Nullable;
+import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
+import com.junction.api.resources.checkout.types.CreateCheckoutQuoteBodyOrderSet;
 import com.junction.api.types.LabTestCollectionMethod;
-import com.junction.api.types.OrderSetRequest;
+import com.junction.api.types.WalkInCollectionNetworkSlug;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CreateCheckoutQuoteBody.Builder.class)
 public final class CreateCheckoutQuoteBody {
-    private final OrderSetRequest orderSet;
+    private final CreateCheckoutQuoteBodyOrderSet orderSet;
+
+    private final Optional<String> labAccountId;
 
     private final LabTestCollectionMethod modality;
 
@@ -29,24 +38,42 @@ public final class CreateCheckoutQuoteBody {
 
     private final String usState;
 
+    private final Optional<String> checkoutAddendumId;
+
+    private final Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks;
+
     private final Map<String, Object> additionalProperties;
 
     private CreateCheckoutQuoteBody(
-            OrderSetRequest orderSet,
+            CreateCheckoutQuoteBodyOrderSet orderSet,
+            Optional<String> labAccountId,
             LabTestCollectionMethod modality,
             boolean priority,
             String usState,
+            Optional<String> checkoutAddendumId,
+            Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks,
             Map<String, Object> additionalProperties) {
         this.orderSet = orderSet;
+        this.labAccountId = labAccountId;
         this.modality = modality;
         this.priority = priority;
         this.usState = usState;
+        this.checkoutAddendumId = checkoutAddendumId;
+        this.walkInCollectionNetworks = walkInCollectionNetworks;
         this.additionalProperties = additionalProperties;
     }
 
     @JsonProperty("order_set")
-    public OrderSetRequest getOrderSet() {
+    public CreateCheckoutQuoteBodyOrderSet getOrderSet() {
         return orderSet;
+    }
+
+    @JsonIgnore
+    public Optional<String> getLabAccountId() {
+        if (labAccountId == null) {
+            return Optional.empty();
+        }
+        return labAccountId;
     }
 
     /**
@@ -67,6 +94,34 @@ public final class CreateCheckoutQuoteBody {
         return usState;
     }
 
+    @JsonIgnore
+    public Optional<String> getCheckoutAddendumId() {
+        if (checkoutAddendumId == null) {
+            return Optional.empty();
+        }
+        return checkoutAddendumId;
+    }
+
+    /**
+     * @return The collection network whose PSC the patient will visit, at most one. Required when the lab fee is paid to the lab or the customer, as for Labcorp orders in NY, NJ and RI and for orders on the customer's own lab account elsewhere, since the PSC then decides who is paid the draw fee. Without one, the draw is priced at the highest draw fee across the networks the team can book for the lab and state.
+     */
+    @JsonProperty("walk_in_collection_networks")
+    public Optional<List<WalkInCollectionNetworkSlug>> getWalkInCollectionNetworks() {
+        return walkInCollectionNetworks;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_account_id")
+    private Optional<String> _getLabAccountId() {
+        return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("checkout_addendum_id")
+    private Optional<String> _getCheckoutAddendumId() {
+        return checkoutAddendumId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -80,14 +135,24 @@ public final class CreateCheckoutQuoteBody {
 
     private boolean equalTo(CreateCheckoutQuoteBody other) {
         return orderSet.equals(other.orderSet)
+                && labAccountId.equals(other.labAccountId)
                 && modality.equals(other.modality)
                 && priority == other.priority
-                && usState.equals(other.usState);
+                && usState.equals(other.usState)
+                && checkoutAddendumId.equals(other.checkoutAddendumId)
+                && walkInCollectionNetworks.equals(other.walkInCollectionNetworks);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.orderSet, this.modality, this.priority, this.usState);
+        return Objects.hash(
+                this.orderSet,
+                this.labAccountId,
+                this.modality,
+                this.priority,
+                this.usState,
+                this.checkoutAddendumId,
+                this.walkInCollectionNetworks);
     }
 
     @java.lang.Override
@@ -100,7 +165,7 @@ public final class CreateCheckoutQuoteBody {
     }
 
     public interface OrderSetStage {
-        ModalityStage orderSet(@NotNull OrderSetRequest orderSet);
+        ModalityStage orderSet(@NotNull CreateCheckoutQuoteBodyOrderSet orderSet);
 
         Builder from(CreateCheckoutQuoteBody other);
     }
@@ -126,18 +191,43 @@ public final class CreateCheckoutQuoteBody {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage labAccountId(Optional<String> labAccountId);
+
+        _FinalStage labAccountId(String labAccountId);
+
+        _FinalStage labAccountId(Nullable<String> labAccountId);
+
+        _FinalStage checkoutAddendumId(Optional<String> checkoutAddendumId);
+
+        _FinalStage checkoutAddendumId(String checkoutAddendumId);
+
+        _FinalStage checkoutAddendumId(Nullable<String> checkoutAddendumId);
+
+        /**
+         * <p>The collection network whose PSC the patient will visit, at most one. Required when the lab fee is paid to the lab or the customer, as for Labcorp orders in NY, NJ and RI and for orders on the customer's own lab account elsewhere, since the PSC then decides who is paid the draw fee. Without one, the draw is priced at the highest draw fee across the networks the team can book for the lab and state.</p>
+         */
+        _FinalStage walkInCollectionNetworks(Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks);
+
+        _FinalStage walkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
             implements OrderSetStage, ModalityStage, PriorityStage, UsStateStage, _FinalStage {
-        private OrderSetRequest orderSet;
+        private CreateCheckoutQuoteBodyOrderSet orderSet;
 
         private LabTestCollectionMethod modality;
 
         private boolean priority;
 
         private String usState;
+
+        private Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks = Optional.empty();
+
+        private Optional<String> checkoutAddendumId = Optional.empty();
+
+        private Optional<String> labAccountId = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -147,15 +237,18 @@ public final class CreateCheckoutQuoteBody {
         @java.lang.Override
         public Builder from(CreateCheckoutQuoteBody other) {
             orderSet(other.getOrderSet());
+            labAccountId(other.getLabAccountId());
             modality(other.getModality());
             priority(other.getPriority());
             usState(other.getUsState());
+            checkoutAddendumId(other.getCheckoutAddendumId());
+            walkInCollectionNetworks(other.getWalkInCollectionNetworks());
             return this;
         }
 
         @java.lang.Override
         @JsonSetter("order_set")
-        public ModalityStage orderSet(@NotNull OrderSetRequest orderSet) {
+        public ModalityStage orderSet(@NotNull CreateCheckoutQuoteBodyOrderSet orderSet) {
             this.orderSet = Objects.requireNonNull(orderSet, "orderSet must not be null");
             return this;
         }
@@ -185,9 +278,88 @@ public final class CreateCheckoutQuoteBody {
             return this;
         }
 
+        /**
+         * <p>The collection network whose PSC the patient will visit, at most one. Required when the lab fee is paid to the lab or the customer, as for Labcorp orders in NY, NJ and RI and for orders on the customer's own lab account elsewhere, since the PSC then decides who is paid the draw fee. Without one, the draw is priced at the highest draw fee across the networks the team can book for the lab and state.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage walkInCollectionNetworks(List<WalkInCollectionNetworkSlug> walkInCollectionNetworks) {
+            this.walkInCollectionNetworks = Optional.ofNullable(walkInCollectionNetworks);
+            return this;
+        }
+
+        /**
+         * <p>The collection network whose PSC the patient will visit, at most one. Required when the lab fee is paid to the lab or the customer, as for Labcorp orders in NY, NJ and RI and for orders on the customer's own lab account elsewhere, since the PSC then decides who is paid the draw fee. Without one, the draw is priced at the highest draw fee across the networks the team can book for the lab and state.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "walk_in_collection_networks", nulls = Nulls.SKIP)
+        public _FinalStage walkInCollectionNetworks(
+                Optional<List<WalkInCollectionNetworkSlug>> walkInCollectionNetworks) {
+            this.walkInCollectionNetworks = walkInCollectionNetworks;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage checkoutAddendumId(Nullable<String> checkoutAddendumId) {
+            if (checkoutAddendumId.isNull()) {
+                this.checkoutAddendumId = null;
+            } else if (checkoutAddendumId.isEmpty()) {
+                this.checkoutAddendumId = Optional.empty();
+            } else {
+                this.checkoutAddendumId = Optional.of(checkoutAddendumId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage checkoutAddendumId(String checkoutAddendumId) {
+            this.checkoutAddendumId = Optional.ofNullable(checkoutAddendumId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "checkout_addendum_id", nulls = Nulls.SKIP)
+        public _FinalStage checkoutAddendumId(Optional<String> checkoutAddendumId) {
+            this.checkoutAddendumId = checkoutAddendumId;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage labAccountId(Nullable<String> labAccountId) {
+            if (labAccountId.isNull()) {
+                this.labAccountId = null;
+            } else if (labAccountId.isEmpty()) {
+                this.labAccountId = Optional.empty();
+            } else {
+                this.labAccountId = Optional.of(labAccountId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage labAccountId(String labAccountId) {
+            this.labAccountId = Optional.ofNullable(labAccountId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "lab_account_id", nulls = Nulls.SKIP)
+        public _FinalStage labAccountId(Optional<String> labAccountId) {
+            this.labAccountId = labAccountId;
+            return this;
+        }
+
         @java.lang.Override
         public CreateCheckoutQuoteBody build() {
-            return new CreateCheckoutQuoteBody(orderSet, modality, priority, usState, additionalProperties);
+            return new CreateCheckoutQuoteBody(
+                    orderSet,
+                    labAccountId,
+                    modality,
+                    priority,
+                    usState,
+                    checkoutAddendumId,
+                    walkInCollectionNetworks,
+                    additionalProperties);
         }
 
         @java.lang.Override
