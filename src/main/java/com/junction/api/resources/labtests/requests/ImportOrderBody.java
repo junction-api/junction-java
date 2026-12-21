@@ -19,6 +19,7 @@ import com.junction.api.types.Billing;
 import com.junction.api.types.LabTestCollectionMethod;
 import com.junction.api.types.OrderSetRequest;
 import com.junction.api.types.PatientAddress;
+import com.junction.api.types.PatientCommunicationOverride;
 import com.junction.api.types.PatientDetailsWithValidation;
 import com.junction.api.types.PhysicianCreateRequest;
 import java.util.HashMap;
@@ -48,6 +49,8 @@ public final class ImportOrderBody {
 
     private final Optional<String> labAccountId;
 
+    private final Optional<PatientCommunicationOverride> patientCommunicationOverride;
+
     private final Map<String, Object> additionalProperties;
 
     private ImportOrderBody(
@@ -60,6 +63,7 @@ public final class ImportOrderBody {
             PatientAddress patientAddress,
             String sampleId,
             Optional<String> labAccountId,
+            Optional<PatientCommunicationOverride> patientCommunicationOverride,
             Map<String, Object> additionalProperties) {
         this.userId = userId;
         this.billingType = billingType;
@@ -70,6 +74,7 @@ public final class ImportOrderBody {
         this.patientAddress = patientAddress;
         this.sampleId = sampleId;
         this.labAccountId = labAccountId;
+        this.patientCommunicationOverride = patientCommunicationOverride;
         this.additionalProperties = additionalProperties;
     }
 
@@ -130,6 +135,17 @@ public final class ImportOrderBody {
         return labAccountId;
     }
 
+    /**
+     * @return Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.
+     */
+    @JsonIgnore
+    public Optional<PatientCommunicationOverride> getPatientCommunicationOverride() {
+        if (patientCommunicationOverride == null) {
+            return Optional.empty();
+        }
+        return patientCommunicationOverride;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("physician")
     private Optional<PhysicianCreateRequest> _getPhysician() {
@@ -140,6 +156,12 @@ public final class ImportOrderBody {
     @JsonProperty("lab_account_id")
     private Optional<String> _getLabAccountId() {
         return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("patient_communication_override")
+    private Optional<PatientCommunicationOverride> _getPatientCommunicationOverride() {
+        return patientCommunicationOverride;
     }
 
     @java.lang.Override
@@ -162,7 +184,8 @@ public final class ImportOrderBody {
                 && patientDetails.equals(other.patientDetails)
                 && patientAddress.equals(other.patientAddress)
                 && sampleId.equals(other.sampleId)
-                && labAccountId.equals(other.labAccountId);
+                && labAccountId.equals(other.labAccountId)
+                && patientCommunicationOverride.equals(other.patientCommunicationOverride);
     }
 
     @java.lang.Override
@@ -176,7 +199,8 @@ public final class ImportOrderBody {
                 this.patientDetails,
                 this.patientAddress,
                 this.sampleId,
-                this.labAccountId);
+                this.labAccountId,
+                this.patientCommunicationOverride);
     }
 
     @java.lang.Override
@@ -242,6 +266,15 @@ public final class ImportOrderBody {
         _FinalStage labAccountId(String labAccountId);
 
         _FinalStage labAccountId(Nullable<String> labAccountId);
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         */
+        _FinalStage patientCommunicationOverride(Optional<PatientCommunicationOverride> patientCommunicationOverride);
+
+        _FinalStage patientCommunicationOverride(PatientCommunicationOverride patientCommunicationOverride);
+
+        _FinalStage patientCommunicationOverride(Nullable<PatientCommunicationOverride> patientCommunicationOverride);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -268,6 +301,8 @@ public final class ImportOrderBody {
 
         private String sampleId;
 
+        private Optional<PatientCommunicationOverride> patientCommunicationOverride = Optional.empty();
+
         private Optional<String> labAccountId = Optional.empty();
 
         private Optional<PhysicianCreateRequest> physician = Optional.empty();
@@ -288,6 +323,7 @@ public final class ImportOrderBody {
             patientAddress(other.getPatientAddress());
             sampleId(other.getSampleId());
             labAccountId(other.getLabAccountId());
+            patientCommunicationOverride(other.getPatientCommunicationOverride());
             return this;
         }
 
@@ -345,6 +381,44 @@ public final class ImportOrderBody {
         @JsonSetter("sample_id")
         public _FinalStage sampleId(@NotNull String sampleId) {
             this.sampleId = Objects.requireNonNull(sampleId, "sampleId must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage patientCommunicationOverride(
+                Nullable<PatientCommunicationOverride> patientCommunicationOverride) {
+            if (patientCommunicationOverride.isNull()) {
+                this.patientCommunicationOverride = null;
+            } else if (patientCommunicationOverride.isEmpty()) {
+                this.patientCommunicationOverride = Optional.empty();
+            } else {
+                this.patientCommunicationOverride = Optional.of(patientCommunicationOverride.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage patientCommunicationOverride(PatientCommunicationOverride patientCommunicationOverride) {
+            this.patientCommunicationOverride = Optional.ofNullable(patientCommunicationOverride);
+            return this;
+        }
+
+        /**
+         * <p>Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "patient_communication_override", nulls = Nulls.SKIP)
+        public _FinalStage patientCommunicationOverride(
+                Optional<PatientCommunicationOverride> patientCommunicationOverride) {
+            this.patientCommunicationOverride = patientCommunicationOverride;
             return this;
         }
 
@@ -410,6 +484,7 @@ public final class ImportOrderBody {
                     patientAddress,
                     sampleId,
                     labAccountId,
+                    patientCommunicationOverride,
                     additionalProperties);
         }
 

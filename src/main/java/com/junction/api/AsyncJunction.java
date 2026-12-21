@@ -29,6 +29,7 @@ import com.junction.api.resources.sleep.AsyncSleepClient;
 import com.junction.api.resources.sleepcycle.AsyncSleepCycleClient;
 import com.junction.api.resources.team.AsyncTeamClient;
 import com.junction.api.resources.testkit.AsyncTestkitClient;
+import com.junction.api.resources.testkitfulfillment.AsyncTestkitFulfillmentClient;
 import com.junction.api.resources.user.AsyncUserClient;
 import com.junction.api.resources.vitals.AsyncVitalsClient;
 import com.junction.api.resources.workouts.AsyncWorkoutsClient;
@@ -71,6 +72,8 @@ public class AsyncJunction {
 
     protected final Supplier<AsyncLabTestsClient> labTestsClient;
 
+    protected final Supplier<AsyncTestkitFulfillmentClient> testkitFulfillmentClient;
+
     protected final Supplier<AsyncCompendiumClient> compendiumClient;
 
     protected final Supplier<AsyncLabAccountClient> labAccountClient;
@@ -110,6 +113,7 @@ public class AsyncJunction {
         this.providersClient = Suppliers.memoize(() -> new AsyncProvidersClient(clientOptions));
         this.introspectClient = Suppliers.memoize(() -> new AsyncIntrospectClient(clientOptions));
         this.labTestsClient = Suppliers.memoize(() -> new AsyncLabTestsClient(clientOptions));
+        this.testkitFulfillmentClient = Suppliers.memoize(() -> new AsyncTestkitFulfillmentClient(clientOptions));
         this.compendiumClient = Suppliers.memoize(() -> new AsyncCompendiumClient(clientOptions));
         this.labAccountClient = Suppliers.memoize(() -> new AsyncLabAccountClient(clientOptions));
         this.orderTransactionClient = Suppliers.memoize(() -> new AsyncOrderTransactionClient(clientOptions));
@@ -188,6 +192,10 @@ public class AsyncJunction {
 
     public AsyncLabTestsClient labTests() {
         return this.labTestsClient.get();
+    }
+
+    public AsyncTestkitFulfillmentClient testkitFulfillment() {
+        return this.testkitFulfillmentClient.get();
     }
 
     public AsyncCompendiumClient compendium() {

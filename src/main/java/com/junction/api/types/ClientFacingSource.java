@@ -64,7 +64,7 @@ public final class ClientFacingSource {
     }
 
     /**
-     * @return The type of the data source (app or device) by which the summary or the timeseries data were recorded. This defaults to <code>unknown</code> when Vital cannot extract or infer that information
+     * @return The type of the data source (app or device) by which the summary or the timeseries data were recorded. This defaults to <code>unknown</code> when Junction cannot extract or infer that information
      */
     @JsonProperty("type")
     public Optional<String> getType() {
@@ -193,7 +193,7 @@ public final class ClientFacingSource {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The type of the data source (app or device) by which the summary or the timeseries data were recorded. This defaults to <code>unknown</code> when Vital cannot extract or infer that information</p>
+         * <p>The type of the data source (app or device) by which the summary or the timeseries data were recorded. This defaults to <code>unknown</code> when Junction cannot extract or infer that information</p>
          */
         _FinalStage type(Optional<String> type);
 
@@ -434,7 +434,7 @@ public final class ClientFacingSource {
         }
 
         /**
-         * <p>The type of the data source (app or device) by which the summary or the timeseries data were recorded. This defaults to <code>unknown</code> when Vital cannot extract or infer that information</p>
+         * <p>The type of the data source (app or device) by which the summary or the timeseries data were recorded. This defaults to <code>unknown</code> when Junction cannot extract or infer that information</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -444,7 +444,7 @@ public final class ClientFacingSource {
         }
 
         /**
-         * <p>The type of the data source (app or device) by which the summary or the timeseries data were recorded. This defaults to <code>unknown</code> when Vital cannot extract or infer that information</p>
+         * <p>The type of the data source (app or device) by which the summary or the timeseries data were recorded. This defaults to <code>unknown</code> when Junction cannot extract or infer that information</p>
          */
         @java.lang.Override
         @JsonSetter(value = "type", nulls = Nulls.SKIP)

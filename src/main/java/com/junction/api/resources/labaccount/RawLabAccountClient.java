@@ -57,6 +57,10 @@ public class RawLabAccountClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "status", request.getStatus().get(), false);
         }
+        if (request.getLabSlug().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "lab_slug", request.getLabSlug().get(), false);
+        }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                 httpUrl.addQueryParameter(_key, _value);

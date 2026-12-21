@@ -34,7 +34,7 @@ public final class DemoConnectionCreationPayload {
     }
 
     /**
-     * @return Vital user ID
+     * @return Junction user ID
      */
     @JsonProperty("user_id")
     public String getUserId() {
@@ -42,7 +42,7 @@ public final class DemoConnectionCreationPayload {
     }
 
     /**
-     * @return Demo provider. For more information, please check out our docs (https://docs.tryvital.io/wearables/providers/test_data) ℹ️ This enum is non-exhaustive.
+     * @return Demo provider. For more information, please check out our docs (https://docs.junction.com/wearables/providers/test_data) ℹ️ This enum is non-exhaustive.
      */
     @JsonProperty("provider")
     public DemoProviders getProvider() {
@@ -80,7 +80,7 @@ public final class DemoConnectionCreationPayload {
 
     public interface UserIdStage {
         /**
-         * <p>Vital user ID</p>
+         * <p>Junction user ID</p>
          */
         ProviderStage userId(@NotNull String userId);
 
@@ -89,7 +89,7 @@ public final class DemoConnectionCreationPayload {
 
     public interface ProviderStage {
         /**
-         * <p>Demo provider. For more information, please check out our docs (https://docs.tryvital.io/wearables/providers/test_data) ℹ️ This enum is non-exhaustive.</p>
+         * <p>Demo provider. For more information, please check out our docs (https://docs.junction.com/wearables/providers/test_data) ℹ️ This enum is non-exhaustive.</p>
          */
         _FinalStage provider(@NotNull DemoProviders provider);
     }
@@ -121,7 +121,7 @@ public final class DemoConnectionCreationPayload {
         }
 
         /**
-         * <p>Vital user ID</p>
+         * <p>Junction user ID</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -132,7 +132,7 @@ public final class DemoConnectionCreationPayload {
         }
 
         /**
-         * <p>Demo provider. For more information, please check out our docs (https://docs.tryvital.io/wearables/providers/test_data) ℹ️ This enum is non-exhaustive.</p>
+         * <p>Demo provider. For more information, please check out our docs (https://docs.junction.com/wearables/providers/test_data) ℹ️ This enum is non-exhaustive.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

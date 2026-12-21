@@ -5,15 +5,20 @@ package com.junction.api.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.junction.api.core.Nullable;
+import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -23,12 +28,18 @@ public final class CheckoutQuoteLineItem {
 
     private final int amountMinor;
 
+    private final Optional<CheckoutQuoteLinePayee> payee;
+
     private final Map<String, Object> additionalProperties;
 
     private CheckoutQuoteLineItem(
-            CheckoutQuoteLineItemCode code, int amountMinor, Map<String, Object> additionalProperties) {
+            CheckoutQuoteLineItemCode code,
+            int amountMinor,
+            Optional<CheckoutQuoteLinePayee> payee,
+            Map<String, Object> additionalProperties) {
         this.code = code;
         this.amountMinor = amountMinor;
+        this.payee = payee;
         this.additionalProperties = additionalProperties;
     }
 
@@ -50,6 +61,20 @@ public final class CheckoutQuoteLineItem {
         return "USD";
     }
 
+    @JsonIgnore
+    public Optional<CheckoutQuoteLinePayee> getPayee() {
+        if (payee == null) {
+            return Optional.empty();
+        }
+        return payee;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payee")
+    private Optional<CheckoutQuoteLinePayee> _getPayee() {
+        return payee;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -62,12 +87,12 @@ public final class CheckoutQuoteLineItem {
     }
 
     private boolean equalTo(CheckoutQuoteLineItem other) {
-        return code.equals(other.code) && amountMinor == other.amountMinor;
+        return code.equals(other.code) && amountMinor == other.amountMinor && payee.equals(other.payee);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.code, this.amountMinor);
+        return Objects.hash(this.code, this.amountMinor, this.payee);
     }
 
     @java.lang.Override
@@ -98,6 +123,12 @@ public final class CheckoutQuoteLineItem {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage payee(Optional<CheckoutQuoteLinePayee> payee);
+
+        _FinalStage payee(CheckoutQuoteLinePayee payee);
+
+        _FinalStage payee(Nullable<CheckoutQuoteLinePayee> payee);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -105,6 +136,8 @@ public final class CheckoutQuoteLineItem {
         private CheckoutQuoteLineItemCode code;
 
         private int amountMinor;
+
+        private Optional<CheckoutQuoteLinePayee> payee = Optional.empty();
 
         @JsonAnySetter
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -115,6 +148,7 @@ public final class CheckoutQuoteLineItem {
         public Builder from(CheckoutQuoteLineItem other) {
             code(other.getCode());
             amountMinor(other.getAmountMinor());
+            payee(other.getPayee());
             return this;
         }
 
@@ -137,8 +171,33 @@ public final class CheckoutQuoteLineItem {
         }
 
         @java.lang.Override
+        public _FinalStage payee(Nullable<CheckoutQuoteLinePayee> payee) {
+            if (payee.isNull()) {
+                this.payee = null;
+            } else if (payee.isEmpty()) {
+                this.payee = Optional.empty();
+            } else {
+                this.payee = Optional.of(payee.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage payee(CheckoutQuoteLinePayee payee) {
+            this.payee = Optional.ofNullable(payee);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "payee", nulls = Nulls.SKIP)
+        public _FinalStage payee(Optional<CheckoutQuoteLinePayee> payee) {
+            this.payee = payee;
+            return this;
+        }
+
+        @java.lang.Override
         public CheckoutQuoteLineItem build() {
-            return new CheckoutQuoteLineItem(code, amountMinor, additionalProperties);
+            return new CheckoutQuoteLineItem(code, amountMinor, payee, additionalProperties);
         }
 
         @java.lang.Override

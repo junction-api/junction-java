@@ -38,17 +38,21 @@ public final class UnmatchedResult {
 
     private final Optional<MatchReviewPatient> patient;
 
+    private final Optional<MatchReviewPhysician> physician;
+
     private final MatchReviewLab lab;
 
+    private final Optional<String> labAccountId;
+
     private final Optional<List<MatchReviewMarker>> markers;
+
+    private final Optional<CriticalMatchReviewDetails> critical;
 
     private final Optional<Interpretation> interpretation;
 
     private final Optional<ResultStatus> resultStatus;
 
     private final Optional<String> note;
-
-    private final Optional<Boolean> isStale;
 
     private final Optional<MatchReviewResolutionAction> resolutionAction;
 
@@ -66,6 +70,16 @@ public final class UnmatchedResult {
 
     private final Optional<OffsetDateTime> reviewedAt;
 
+    private final Optional<String> latestActivityActorId;
+
+    private final Optional<UnmatchedResultLatestActivityActorType> latestActivityActorType;
+
+    private final Optional<OffsetDateTime> latestActivityAt;
+
+    private final Optional<List<String>> accessionNumbers;
+
+    private final Optional<List<OffsetDateTime>> rawResultCollectionDates;
+
     private final Map<String, Object> additionalProperties;
 
     private UnmatchedResult(
@@ -75,12 +89,14 @@ public final class UnmatchedResult {
             Optional<List<String>> subReasonCodes,
             String reason,
             Optional<MatchReviewPatient> patient,
+            Optional<MatchReviewPhysician> physician,
             MatchReviewLab lab,
+            Optional<String> labAccountId,
             Optional<List<MatchReviewMarker>> markers,
+            Optional<CriticalMatchReviewDetails> critical,
             Optional<Interpretation> interpretation,
             Optional<ResultStatus> resultStatus,
             Optional<String> note,
-            Optional<Boolean> isStale,
             Optional<MatchReviewResolutionAction> resolutionAction,
             Optional<String> resolvedUserId,
             Optional<String> resolvedOrderId,
@@ -89,6 +105,11 @@ public final class UnmatchedResult {
             OffsetDateTime createdAt,
             OffsetDateTime updatedAt,
             Optional<OffsetDateTime> reviewedAt,
+            Optional<String> latestActivityActorId,
+            Optional<UnmatchedResultLatestActivityActorType> latestActivityActorType,
+            Optional<OffsetDateTime> latestActivityAt,
+            Optional<List<String>> accessionNumbers,
+            Optional<List<OffsetDateTime>> rawResultCollectionDates,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.status = status;
@@ -96,12 +117,14 @@ public final class UnmatchedResult {
         this.subReasonCodes = subReasonCodes;
         this.reason = reason;
         this.patient = patient;
+        this.physician = physician;
         this.lab = lab;
+        this.labAccountId = labAccountId;
         this.markers = markers;
+        this.critical = critical;
         this.interpretation = interpretation;
         this.resultStatus = resultStatus;
         this.note = note;
-        this.isStale = isStale;
         this.resolutionAction = resolutionAction;
         this.resolvedUserId = resolvedUserId;
         this.resolvedOrderId = resolvedOrderId;
@@ -110,6 +133,11 @@ public final class UnmatchedResult {
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.reviewedAt = reviewedAt;
+        this.latestActivityActorId = latestActivityActorId;
+        this.latestActivityActorType = latestActivityActorType;
+        this.latestActivityAt = latestActivityAt;
+        this.accessionNumbers = accessionNumbers;
+        this.rawResultCollectionDates = rawResultCollectionDates;
         this.additionalProperties = additionalProperties;
     }
 
@@ -152,14 +180,38 @@ public final class UnmatchedResult {
         return patient;
     }
 
+    @JsonIgnore
+    public Optional<MatchReviewPhysician> getPhysician() {
+        if (physician == null) {
+            return Optional.empty();
+        }
+        return physician;
+    }
+
     @JsonProperty("lab")
     public MatchReviewLab getLab() {
         return lab;
     }
 
+    @JsonIgnore
+    public Optional<String> getLabAccountId() {
+        if (labAccountId == null) {
+            return Optional.empty();
+        }
+        return labAccountId;
+    }
+
     @JsonProperty("markers")
     public Optional<List<MatchReviewMarker>> getMarkers() {
         return markers;
+    }
+
+    @JsonIgnore
+    public Optional<CriticalMatchReviewDetails> getCritical() {
+        if (critical == null) {
+            return Optional.empty();
+        }
+        return critical;
     }
 
     /**
@@ -190,11 +242,6 @@ public final class UnmatchedResult {
             return Optional.empty();
         }
         return note;
-    }
-
-    @JsonProperty("is_stale")
-    public Optional<Boolean> getIsStale() {
-        return isStale;
     }
 
     /**
@@ -252,10 +299,65 @@ public final class UnmatchedResult {
         return reviewedAt;
     }
 
+    @JsonIgnore
+    public Optional<String> getLatestActivityActorId() {
+        if (latestActivityActorId == null) {
+            return Optional.empty();
+        }
+        return latestActivityActorId;
+    }
+
+    /**
+     * @return ℹ️ This enum is non-exhaustive.
+     */
+    @JsonIgnore
+    public Optional<UnmatchedResultLatestActivityActorType> getLatestActivityActorType() {
+        if (latestActivityActorType == null) {
+            return Optional.empty();
+        }
+        return latestActivityActorType;
+    }
+
+    @JsonIgnore
+    public Optional<OffsetDateTime> getLatestActivityAt() {
+        if (latestActivityAt == null) {
+            return Optional.empty();
+        }
+        return latestActivityAt;
+    }
+
+    @JsonProperty("accession_numbers")
+    public Optional<List<String>> getAccessionNumbers() {
+        return accessionNumbers;
+    }
+
+    @JsonProperty("raw_result_collection_dates")
+    public Optional<List<OffsetDateTime>> getRawResultCollectionDates() {
+        return rawResultCollectionDates;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("patient")
     private Optional<MatchReviewPatient> _getPatient() {
         return patient;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("physician")
+    private Optional<MatchReviewPhysician> _getPhysician() {
+        return physician;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("lab_account_id")
+    private Optional<String> _getLabAccountId() {
+        return labAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("critical")
+    private Optional<CriticalMatchReviewDetails> _getCritical() {
+        return critical;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -300,6 +402,24 @@ public final class UnmatchedResult {
         return reviewedAt;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("latest_activity_actor_id")
+    private Optional<String> _getLatestActivityActorId() {
+        return latestActivityActorId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("latest_activity_actor_type")
+    private Optional<UnmatchedResultLatestActivityActorType> _getLatestActivityActorType() {
+        return latestActivityActorType;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("latest_activity_at")
+    private Optional<OffsetDateTime> _getLatestActivityAt() {
+        return latestActivityAt;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -318,12 +438,14 @@ public final class UnmatchedResult {
                 && subReasonCodes.equals(other.subReasonCodes)
                 && reason.equals(other.reason)
                 && patient.equals(other.patient)
+                && physician.equals(other.physician)
                 && lab.equals(other.lab)
+                && labAccountId.equals(other.labAccountId)
                 && markers.equals(other.markers)
+                && critical.equals(other.critical)
                 && interpretation.equals(other.interpretation)
                 && resultStatus.equals(other.resultStatus)
                 && note.equals(other.note)
-                && isStale.equals(other.isStale)
                 && resolutionAction.equals(other.resolutionAction)
                 && resolvedUserId.equals(other.resolvedUserId)
                 && resolvedOrderId.equals(other.resolvedOrderId)
@@ -331,7 +453,12 @@ public final class UnmatchedResult {
                 && candidateGroups.equals(other.candidateGroups)
                 && createdAt.equals(other.createdAt)
                 && updatedAt.equals(other.updatedAt)
-                && reviewedAt.equals(other.reviewedAt);
+                && reviewedAt.equals(other.reviewedAt)
+                && latestActivityActorId.equals(other.latestActivityActorId)
+                && latestActivityActorType.equals(other.latestActivityActorType)
+                && latestActivityAt.equals(other.latestActivityAt)
+                && accessionNumbers.equals(other.accessionNumbers)
+                && rawResultCollectionDates.equals(other.rawResultCollectionDates);
     }
 
     @java.lang.Override
@@ -343,12 +470,14 @@ public final class UnmatchedResult {
                 this.subReasonCodes,
                 this.reason,
                 this.patient,
+                this.physician,
                 this.lab,
+                this.labAccountId,
                 this.markers,
+                this.critical,
                 this.interpretation,
                 this.resultStatus,
                 this.note,
-                this.isStale,
                 this.resolutionAction,
                 this.resolvedUserId,
                 this.resolvedOrderId,
@@ -356,7 +485,12 @@ public final class UnmatchedResult {
                 this.candidateGroups,
                 this.createdAt,
                 this.updatedAt,
-                this.reviewedAt);
+                this.reviewedAt,
+                this.latestActivityActorId,
+                this.latestActivityActorType,
+                this.latestActivityAt,
+                this.accessionNumbers,
+                this.rawResultCollectionDates);
     }
 
     @java.lang.Override
@@ -421,9 +555,27 @@ public final class UnmatchedResult {
 
         _FinalStage patient(Nullable<MatchReviewPatient> patient);
 
+        _FinalStage physician(Optional<MatchReviewPhysician> physician);
+
+        _FinalStage physician(MatchReviewPhysician physician);
+
+        _FinalStage physician(Nullable<MatchReviewPhysician> physician);
+
+        _FinalStage labAccountId(Optional<String> labAccountId);
+
+        _FinalStage labAccountId(String labAccountId);
+
+        _FinalStage labAccountId(Nullable<String> labAccountId);
+
         _FinalStage markers(Optional<List<MatchReviewMarker>> markers);
 
         _FinalStage markers(List<MatchReviewMarker> markers);
+
+        _FinalStage critical(Optional<CriticalMatchReviewDetails> critical);
+
+        _FinalStage critical(CriticalMatchReviewDetails critical);
+
+        _FinalStage critical(Nullable<CriticalMatchReviewDetails> critical);
 
         /**
          * <p>ℹ️ This enum is non-exhaustive.</p>
@@ -448,10 +600,6 @@ public final class UnmatchedResult {
         _FinalStage note(String note);
 
         _FinalStage note(Nullable<String> note);
-
-        _FinalStage isStale(Optional<Boolean> isStale);
-
-        _FinalStage isStale(Boolean isStale);
 
         /**
          * <p>ℹ️ This enum is non-exhaustive.</p>
@@ -487,6 +635,35 @@ public final class UnmatchedResult {
         _FinalStage reviewedAt(OffsetDateTime reviewedAt);
 
         _FinalStage reviewedAt(Nullable<OffsetDateTime> reviewedAt);
+
+        _FinalStage latestActivityActorId(Optional<String> latestActivityActorId);
+
+        _FinalStage latestActivityActorId(String latestActivityActorId);
+
+        _FinalStage latestActivityActorId(Nullable<String> latestActivityActorId);
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage latestActivityActorType(Optional<UnmatchedResultLatestActivityActorType> latestActivityActorType);
+
+        _FinalStage latestActivityActorType(UnmatchedResultLatestActivityActorType latestActivityActorType);
+
+        _FinalStage latestActivityActorType(Nullable<UnmatchedResultLatestActivityActorType> latestActivityActorType);
+
+        _FinalStage latestActivityAt(Optional<OffsetDateTime> latestActivityAt);
+
+        _FinalStage latestActivityAt(OffsetDateTime latestActivityAt);
+
+        _FinalStage latestActivityAt(Nullable<OffsetDateTime> latestActivityAt);
+
+        _FinalStage accessionNumbers(Optional<List<String>> accessionNumbers);
+
+        _FinalStage accessionNumbers(List<String> accessionNumbers);
+
+        _FinalStage rawResultCollectionDates(Optional<List<OffsetDateTime>> rawResultCollectionDates);
+
+        _FinalStage rawResultCollectionDates(List<OffsetDateTime> rawResultCollectionDates);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -513,6 +690,16 @@ public final class UnmatchedResult {
 
         private OffsetDateTime updatedAt;
 
+        private Optional<List<OffsetDateTime>> rawResultCollectionDates = Optional.empty();
+
+        private Optional<List<String>> accessionNumbers = Optional.empty();
+
+        private Optional<OffsetDateTime> latestActivityAt = Optional.empty();
+
+        private Optional<UnmatchedResultLatestActivityActorType> latestActivityActorType = Optional.empty();
+
+        private Optional<String> latestActivityActorId = Optional.empty();
+
         private Optional<OffsetDateTime> reviewedAt = Optional.empty();
 
         private Optional<List<MatchReviewCandidateGroup>> candidateGroups = Optional.empty();
@@ -525,15 +712,19 @@ public final class UnmatchedResult {
 
         private Optional<MatchReviewResolutionAction> resolutionAction = Optional.empty();
 
-        private Optional<Boolean> isStale = Optional.empty();
-
         private Optional<String> note = Optional.empty();
 
         private Optional<ResultStatus> resultStatus = Optional.empty();
 
         private Optional<Interpretation> interpretation = Optional.empty();
 
+        private Optional<CriticalMatchReviewDetails> critical = Optional.empty();
+
         private Optional<List<MatchReviewMarker>> markers = Optional.empty();
+
+        private Optional<String> labAccountId = Optional.empty();
+
+        private Optional<MatchReviewPhysician> physician = Optional.empty();
 
         private Optional<MatchReviewPatient> patient = Optional.empty();
 
@@ -552,12 +743,14 @@ public final class UnmatchedResult {
             subReasonCodes(other.getSubReasonCodes());
             reason(other.getReason());
             patient(other.getPatient());
+            physician(other.getPhysician());
             lab(other.getLab());
+            labAccountId(other.getLabAccountId());
             markers(other.getMarkers());
+            critical(other.getCritical());
             interpretation(other.getInterpretation());
             resultStatus(other.getResultStatus());
             note(other.getNote());
-            isStale(other.getIsStale());
             resolutionAction(other.getResolutionAction());
             resolvedUserId(other.getResolvedUserId());
             resolvedOrderId(other.getResolvedOrderId());
@@ -566,6 +759,11 @@ public final class UnmatchedResult {
             createdAt(other.getCreatedAt());
             updatedAt(other.getUpdatedAt());
             reviewedAt(other.getReviewedAt());
+            latestActivityActorId(other.getLatestActivityActorId());
+            latestActivityActorType(other.getLatestActivityActorType());
+            latestActivityAt(other.getLatestActivityAt());
+            accessionNumbers(other.getAccessionNumbers());
+            rawResultCollectionDates(other.getRawResultCollectionDates());
             return this;
         }
 
@@ -623,6 +821,120 @@ public final class UnmatchedResult {
         @JsonSetter("updated_at")
         public _FinalStage updatedAt(@NotNull OffsetDateTime updatedAt) {
             this.updatedAt = Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage rawResultCollectionDates(List<OffsetDateTime> rawResultCollectionDates) {
+            this.rawResultCollectionDates = Optional.ofNullable(rawResultCollectionDates);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "raw_result_collection_dates", nulls = Nulls.SKIP)
+        public _FinalStage rawResultCollectionDates(Optional<List<OffsetDateTime>> rawResultCollectionDates) {
+            this.rawResultCollectionDates = rawResultCollectionDates;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage accessionNumbers(List<String> accessionNumbers) {
+            this.accessionNumbers = Optional.ofNullable(accessionNumbers);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "accession_numbers", nulls = Nulls.SKIP)
+        public _FinalStage accessionNumbers(Optional<List<String>> accessionNumbers) {
+            this.accessionNumbers = accessionNumbers;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage latestActivityAt(Nullable<OffsetDateTime> latestActivityAt) {
+            if (latestActivityAt.isNull()) {
+                this.latestActivityAt = null;
+            } else if (latestActivityAt.isEmpty()) {
+                this.latestActivityAt = Optional.empty();
+            } else {
+                this.latestActivityAt = Optional.of(latestActivityAt.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage latestActivityAt(OffsetDateTime latestActivityAt) {
+            this.latestActivityAt = Optional.ofNullable(latestActivityAt);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "latest_activity_at", nulls = Nulls.SKIP)
+        public _FinalStage latestActivityAt(Optional<OffsetDateTime> latestActivityAt) {
+            this.latestActivityAt = latestActivityAt;
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage latestActivityActorType(
+                Nullable<UnmatchedResultLatestActivityActorType> latestActivityActorType) {
+            if (latestActivityActorType.isNull()) {
+                this.latestActivityActorType = null;
+            } else if (latestActivityActorType.isEmpty()) {
+                this.latestActivityActorType = Optional.empty();
+            } else {
+                this.latestActivityActorType = Optional.of(latestActivityActorType.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage latestActivityActorType(UnmatchedResultLatestActivityActorType latestActivityActorType) {
+            this.latestActivityActorType = Optional.ofNullable(latestActivityActorType);
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "latest_activity_actor_type", nulls = Nulls.SKIP)
+        public _FinalStage latestActivityActorType(
+                Optional<UnmatchedResultLatestActivityActorType> latestActivityActorType) {
+            this.latestActivityActorType = latestActivityActorType;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage latestActivityActorId(Nullable<String> latestActivityActorId) {
+            if (latestActivityActorId.isNull()) {
+                this.latestActivityActorId = null;
+            } else if (latestActivityActorId.isEmpty()) {
+                this.latestActivityActorId = Optional.empty();
+            } else {
+                this.latestActivityActorId = Optional.of(latestActivityActorId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage latestActivityActorId(String latestActivityActorId) {
+            this.latestActivityActorId = Optional.ofNullable(latestActivityActorId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "latest_activity_actor_id", nulls = Nulls.SKIP)
+        public _FinalStage latestActivityActorId(Optional<String> latestActivityActorId) {
+            this.latestActivityActorId = latestActivityActorId;
             return this;
         }
 
@@ -764,19 +1076,6 @@ public final class UnmatchedResult {
         }
 
         @java.lang.Override
-        public _FinalStage isStale(Boolean isStale) {
-            this.isStale = Optional.ofNullable(isStale);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "is_stale", nulls = Nulls.SKIP)
-        public _FinalStage isStale(Optional<Boolean> isStale) {
-            this.isStale = isStale;
-            return this;
-        }
-
-        @java.lang.Override
         public _FinalStage note(Nullable<String> note) {
             if (note.isNull()) {
                 this.note = null;
@@ -874,6 +1173,31 @@ public final class UnmatchedResult {
         }
 
         @java.lang.Override
+        public _FinalStage critical(Nullable<CriticalMatchReviewDetails> critical) {
+            if (critical.isNull()) {
+                this.critical = null;
+            } else if (critical.isEmpty()) {
+                this.critical = Optional.empty();
+            } else {
+                this.critical = Optional.of(critical.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage critical(CriticalMatchReviewDetails critical) {
+            this.critical = Optional.ofNullable(critical);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "critical", nulls = Nulls.SKIP)
+        public _FinalStage critical(Optional<CriticalMatchReviewDetails> critical) {
+            this.critical = critical;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage markers(List<MatchReviewMarker> markers) {
             this.markers = Optional.ofNullable(markers);
             return this;
@@ -883,6 +1207,56 @@ public final class UnmatchedResult {
         @JsonSetter(value = "markers", nulls = Nulls.SKIP)
         public _FinalStage markers(Optional<List<MatchReviewMarker>> markers) {
             this.markers = markers;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage labAccountId(Nullable<String> labAccountId) {
+            if (labAccountId.isNull()) {
+                this.labAccountId = null;
+            } else if (labAccountId.isEmpty()) {
+                this.labAccountId = Optional.empty();
+            } else {
+                this.labAccountId = Optional.of(labAccountId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage labAccountId(String labAccountId) {
+            this.labAccountId = Optional.ofNullable(labAccountId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "lab_account_id", nulls = Nulls.SKIP)
+        public _FinalStage labAccountId(Optional<String> labAccountId) {
+            this.labAccountId = labAccountId;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage physician(Nullable<MatchReviewPhysician> physician) {
+            if (physician.isNull()) {
+                this.physician = null;
+            } else if (physician.isEmpty()) {
+                this.physician = Optional.empty();
+            } else {
+                this.physician = Optional.of(physician.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage physician(MatchReviewPhysician physician) {
+            this.physician = Optional.ofNullable(physician);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "physician", nulls = Nulls.SKIP)
+        public _FinalStage physician(Optional<MatchReviewPhysician> physician) {
+            this.physician = physician;
             return this;
         }
 
@@ -933,12 +1307,14 @@ public final class UnmatchedResult {
                     subReasonCodes,
                     reason,
                     patient,
+                    physician,
                     lab,
+                    labAccountId,
                     markers,
+                    critical,
                     interpretation,
                     resultStatus,
                     note,
-                    isStale,
                     resolutionAction,
                     resolvedUserId,
                     resolvedOrderId,
@@ -947,6 +1323,11 @@ public final class UnmatchedResult {
                     createdAt,
                     updatedAt,
                     reviewedAt,
+                    latestActivityActorId,
+                    latestActivityActorType,
+                    latestActivityAt,
+                    accessionNumbers,
+                    rawResultCollectionDates,
                     additionalProperties);
         }
 

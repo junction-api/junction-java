@@ -15,6 +15,7 @@ import com.junction.api.core.QueryStringMapper;
 import com.junction.api.core.RequestOptions;
 import com.junction.api.core.RetryInterceptor;
 import com.junction.api.errors.BadRequestError;
+import com.junction.api.errors.NotFoundError;
 import com.junction.api.errors.UnprocessableEntityError;
 import com.junction.api.resources.user.requests.CreateInsuranceRequest;
 import com.junction.api.resources.user.requests.CreateUserPortalUrlBody;
@@ -173,14 +174,14 @@ public class AsyncRawUserClient {
     }
 
     /**
-     * POST Create a Vital user given a client_user_id and returns the user_id.
+     * POST Create a Junction user given a client_user_id and returns the user_id.
      */
     public CompletableFuture<JunctionHttpResponse<ClientFacingUser>> create(UserCreateBody request) {
         return create(request, null);
     }
 
     /**
-     * POST Create a Vital user given a client_user_id and returns the user_id.
+     * POST Create a Junction user given a client_user_id and returns the user_id.
      */
     public CompletableFuture<JunctionHttpResponse<ClientFacingUser>> create(
             UserCreateBody request, RequestOptions requestOptions) {
@@ -501,11 +502,18 @@ public class AsyncRawUserClient {
                         return;
                     }
                     try {
-                        if (response.code() == 422) {
-                            future.completeExceptionally(new UnprocessableEntityError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HttpValidationError.class),
-                                    response));
-                            return;
+                        switch (response.code()) {
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 422:
+                                future.completeExceptionally(new UnprocessableEntityError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, HttpValidationError.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error

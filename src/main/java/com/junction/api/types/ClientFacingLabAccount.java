@@ -45,6 +45,8 @@ public final class ClientFacingLabAccount {
 
     private final Optional<List<String>> businessUnits;
 
+    private final LabAccountOwner owner;
+
     private final Map<String, List<UsState>> allowedBilling;
 
     private final List<String> teamIdAllowlist;
@@ -61,6 +63,7 @@ public final class ClientFacingLabAccount {
             Optional<String> accountName,
             Optional<String> defaultClinicalNotes,
             Optional<List<String>> businessUnits,
+            LabAccountOwner owner,
             Map<String, List<UsState>> allowedBilling,
             List<String> teamIdAllowlist,
             Map<String, Object> additionalProperties) {
@@ -73,6 +76,7 @@ public final class ClientFacingLabAccount {
         this.accountName = accountName;
         this.defaultClinicalNotes = defaultClinicalNotes;
         this.businessUnits = businessUnits;
+        this.owner = owner;
         this.allowedBilling = allowedBilling;
         this.teamIdAllowlist = teamIdAllowlist;
         this.additionalProperties = additionalProperties;
@@ -144,6 +148,14 @@ public final class ClientFacingLabAccount {
         return businessUnits;
     }
 
+    /**
+     * @return ℹ️ This enum is non-exhaustive.
+     */
+    @JsonProperty("owner")
+    public LabAccountOwner getOwner() {
+        return owner;
+    }
+
     @JsonProperty("allowed_billing")
     public Map<String, List<UsState>> getAllowedBilling() {
         return allowedBilling;
@@ -199,6 +211,7 @@ public final class ClientFacingLabAccount {
                 && accountName.equals(other.accountName)
                 && defaultClinicalNotes.equals(other.defaultClinicalNotes)
                 && businessUnits.equals(other.businessUnits)
+                && owner.equals(other.owner)
                 && allowedBilling.equals(other.allowedBilling)
                 && teamIdAllowlist.equals(other.teamIdAllowlist);
     }
@@ -215,6 +228,7 @@ public final class ClientFacingLabAccount {
                 this.accountName,
                 this.defaultClinicalNotes,
                 this.businessUnits,
+                this.owner,
                 this.allowedBilling,
                 this.teamIdAllowlist);
     }
@@ -256,7 +270,14 @@ public final class ClientFacingLabAccount {
     }
 
     public interface ProviderAccountIdStage {
-        _FinalStage providerAccountId(@NotNull String providerAccountId);
+        OwnerStage providerAccountId(@NotNull String providerAccountId);
+    }
+
+    public interface OwnerStage {
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         */
+        _FinalStage owner(@NotNull LabAccountOwner owner);
     }
 
     public interface _FinalStage {
@@ -305,7 +326,13 @@ public final class ClientFacingLabAccount {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements IdStage, LabStage, StatusStage, DelegatedFlowStage, ProviderAccountIdStage, _FinalStage {
+            implements IdStage,
+                    LabStage,
+                    StatusStage,
+                    DelegatedFlowStage,
+                    ProviderAccountIdStage,
+                    OwnerStage,
+                    _FinalStage {
         private String id;
 
         private Labs lab;
@@ -315,6 +342,8 @@ public final class ClientFacingLabAccount {
         private LabAccountDelegatedFlow delegatedFlow;
 
         private String providerAccountId;
+
+        private LabAccountOwner owner;
 
         private List<String> teamIdAllowlist = new ArrayList<>();
 
@@ -344,6 +373,7 @@ public final class ClientFacingLabAccount {
             accountName(other.getAccountName());
             defaultClinicalNotes(other.getDefaultClinicalNotes());
             businessUnits(other.getBusinessUnits());
+            owner(other.getOwner());
             allowedBilling(other.getAllowedBilling());
             teamIdAllowlist(other.getTeamIdAllowlist());
             return this;
@@ -391,8 +421,19 @@ public final class ClientFacingLabAccount {
 
         @java.lang.Override
         @JsonSetter("provider_account_id")
-        public _FinalStage providerAccountId(@NotNull String providerAccountId) {
+        public OwnerStage providerAccountId(@NotNull String providerAccountId) {
             this.providerAccountId = Objects.requireNonNull(providerAccountId, "providerAccountId must not be null");
+            return this;
+        }
+
+        /**
+         * <p>ℹ️ This enum is non-exhaustive.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("owner")
+        public _FinalStage owner(@NotNull LabAccountOwner owner) {
+            this.owner = Objects.requireNonNull(owner, "owner must not be null");
             return this;
         }
 
@@ -556,6 +597,7 @@ public final class ClientFacingLabAccount {
                     accountName,
                     defaultClinicalNotes,
                     businessUnits,
+                    owner,
                     allowedBilling,
                     teamIdAllowlist,
                     additionalProperties);
