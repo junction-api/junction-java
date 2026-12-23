@@ -1,3 +1,13 @@
+## 4.0.0 - 2026-12-23
+### Breaking Changes
+* **`CheckoutClient` and `RawCheckoutClient` addendum methods** — `createAddendum()`, `updateAddendum()`, `submitAddendum()`, and `archiveAddendum()` removed from both sync and async clients along with their request model classes (`CreateCheckoutAddendumBody`, `UpdateCheckoutAddendumBody`, `SubmitAddendumCheckoutRequest`, `ArchiveAddendumCheckoutRequest`); migrate to the replacement addendum APIs.
+* **`CheckoutSession.Builder`** — a new required `TaxAmountMinorStage` is inserted between `PayBeforeStage` and `_FinalStage` in the staged builder chain; add `.taxAmountMinor(value)` after `.payBefore(…)` before calling terminal build methods.
+### Added
+* **`CheckoutSession.getLineItems()` and `CheckoutSession.getTaxAmountMinor()`** — checkout sessions now expose an ordered list of quote line items and the sales-tax amount in minor units (cents).
+* **`IClientFacingOrder`** — new interface implemented by `ClientFacingOrder` and `ClientFacingUnassignedOrderChangedData`, enabling polymorphic handling of assigned and unassigned order types.
+* **`GetOrdersLabTestsRequest.sampleId`** — new optional filter field for exact, case-insensitive sample ID lookups when listing orders.
+* **`ClientFacingAppointment.requiresBookedAddress`** — new optional boolean field indicating whether a booked address is required; accessible via `getRequiresBookedAddress()` and three `requiresBookedAddress()` builder overloads.
+
 ## 3.0.0 - 2026-12-18
 
 ### Added

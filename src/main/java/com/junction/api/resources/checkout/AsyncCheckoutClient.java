@@ -5,9 +5,7 @@ package com.junction.api.resources.checkout;
 
 import com.junction.api.core.ClientOptions;
 import com.junction.api.core.RequestOptions;
-import com.junction.api.resources.checkout.requests.ArchiveAddendumCheckoutRequest;
 import com.junction.api.resources.checkout.requests.ConfirmCheckoutSessionCheckoutRequest;
-import com.junction.api.resources.checkout.requests.CreateCheckoutAddendumBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutQuoteBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutSessionBody;
 import com.junction.api.resources.checkout.requests.CreateCheckoutSessionReceiptUrlCheckoutRequest;
@@ -16,8 +14,6 @@ import com.junction.api.resources.checkout.requests.GetCheckoutSessionCheckoutRe
 import com.junction.api.resources.checkout.requests.GetQuoteCheckoutRequest;
 import com.junction.api.resources.checkout.requests.ListAddendaCheckoutRequest;
 import com.junction.api.resources.checkout.requests.RefineCheckoutQuoteBody;
-import com.junction.api.resources.checkout.requests.SubmitAddendumCheckoutRequest;
-import com.junction.api.resources.checkout.requests.UpdateCheckoutAddendumBody;
 import com.junction.api.types.CheckoutAddendum;
 import com.junction.api.types.CheckoutQuote;
 import com.junction.api.types.CheckoutSession;
@@ -231,15 +227,6 @@ public class AsyncCheckoutClient {
         return this.rawClient.listAddenda(request, requestOptions).thenApply(response -> response.body());
     }
 
-    public CompletableFuture<CheckoutAddendum> createAddendum(CreateCheckoutAddendumBody request) {
-        return this.rawClient.createAddendum(request).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> createAddendum(
-            CreateCheckoutAddendumBody request, RequestOptions requestOptions) {
-        return this.rawClient.createAddendum(request, requestOptions).thenApply(response -> response.body());
-    }
-
     public CompletableFuture<CheckoutAddendum> getAddendum(String addendumId) {
         return this.rawClient.getAddendum(addendumId).thenApply(response -> response.body());
     }
@@ -255,65 +242,6 @@ public class AsyncCheckoutClient {
     public CompletableFuture<CheckoutAddendum> getAddendum(
             String addendumId, GetAddendumCheckoutRequest request, RequestOptions requestOptions) {
         return this.rawClient.getAddendum(addendumId, request, requestOptions).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> updateAddendum(String addendumId) {
-        return this.rawClient.updateAddendum(addendumId).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> updateAddendum(String addendumId, RequestOptions requestOptions) {
-        return this.rawClient.updateAddendum(addendumId, requestOptions).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> updateAddendum(String addendumId, UpdateCheckoutAddendumBody request) {
-        return this.rawClient.updateAddendum(addendumId, request).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> updateAddendum(
-            String addendumId, UpdateCheckoutAddendumBody request, RequestOptions requestOptions) {
-        return this.rawClient
-                .updateAddendum(addendumId, request, requestOptions)
-                .thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> submitAddendum(String addendumId) {
-        return this.rawClient.submitAddendum(addendumId).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> submitAddendum(String addendumId, RequestOptions requestOptions) {
-        return this.rawClient.submitAddendum(addendumId, requestOptions).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> submitAddendum(
-            String addendumId, SubmitAddendumCheckoutRequest request) {
-        return this.rawClient.submitAddendum(addendumId, request).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> submitAddendum(
-            String addendumId, SubmitAddendumCheckoutRequest request, RequestOptions requestOptions) {
-        return this.rawClient
-                .submitAddendum(addendumId, request, requestOptions)
-                .thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> archiveAddendum(String addendumId) {
-        return this.rawClient.archiveAddendum(addendumId).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> archiveAddendum(String addendumId, RequestOptions requestOptions) {
-        return this.rawClient.archiveAddendum(addendumId, requestOptions).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> archiveAddendum(
-            String addendumId, ArchiveAddendumCheckoutRequest request) {
-        return this.rawClient.archiveAddendum(addendumId, request).thenApply(response -> response.body());
-    }
-
-    public CompletableFuture<CheckoutAddendum> archiveAddendum(
-            String addendumId, ArchiveAddendumCheckoutRequest request, RequestOptions requestOptions) {
-        return this.rawClient
-                .archiveAddendum(addendumId, request, requestOptions)
-                .thenApply(response -> response.body());
     }
 
     public CompletableFuture<CheckoutQuote> createQuote(CreateCheckoutQuoteBody request) {

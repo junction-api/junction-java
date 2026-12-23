@@ -46,6 +46,8 @@ public final class GetOrdersLabTestsRequest {
 
     private final Optional<String> searchInput;
 
+    private final Optional<String> sampleId;
+
     private final Optional<OffsetDateTime> startDate;
 
     private final Optional<OffsetDateTime> endDate;
@@ -86,6 +88,7 @@ public final class GetOrdersLabTestsRequest {
             Optional<List<Integer>> labIds,
             Optional<List<String>> labTestIds,
             Optional<String> searchInput,
+            Optional<String> sampleId,
             Optional<OffsetDateTime> startDate,
             Optional<OffsetDateTime> endDate,
             Optional<OffsetDateTime> updatedStartDate,
@@ -109,6 +112,7 @@ public final class GetOrdersLabTestsRequest {
         this.labIds = labIds;
         this.labTestIds = labTestIds;
         this.searchInput = searchInput;
+        this.sampleId = sampleId;
         this.startDate = startDate;
         this.endDate = endDate;
         this.updatedStartDate = updatedStartDate;
@@ -194,7 +198,7 @@ public final class GetOrdersLabTestsRequest {
     }
 
     /**
-     * @return Search by order id, user id, patient name, shipping dob, or shipping recipient name.
+     * @return Search by order id, user id, exact sample id (case-insensitive), patient name, shipping dob, or shipping recipient name.
      */
     @JsonIgnore
     public Optional<String> getSearchInput() {
@@ -202,6 +206,17 @@ public final class GetOrdersLabTestsRequest {
             return Optional.empty();
         }
         return searchInput;
+    }
+
+    /**
+     * @return Exact, case-insensitive sample ID.
+     */
+    @JsonIgnore
+    public Optional<String> getSampleId() {
+        if (sampleId == null) {
+            return Optional.empty();
+        }
+        return sampleId;
     }
 
     /**
@@ -406,6 +421,12 @@ public final class GetOrdersLabTestsRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("sample_id")
+    private Optional<String> _getSampleId() {
+        return sampleId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("start_date")
     private Optional<OffsetDateTime> _getStartDate() {
         return startDate;
@@ -514,6 +535,7 @@ public final class GetOrdersLabTestsRequest {
                 && labIds.equals(other.labIds)
                 && labTestIds.equals(other.labTestIds)
                 && searchInput.equals(other.searchInput)
+                && sampleId.equals(other.sampleId)
                 && startDate.equals(other.startDate)
                 && endDate.equals(other.endDate)
                 && updatedStartDate.equals(other.updatedStartDate)
@@ -541,6 +563,7 @@ public final class GetOrdersLabTestsRequest {
                 this.labIds,
                 this.labTestIds,
                 this.searchInput,
+                this.sampleId,
                 this.startDate,
                 this.endDate,
                 this.updatedStartDate,
@@ -582,6 +605,8 @@ public final class GetOrdersLabTestsRequest {
         private Optional<List<String>> labTestIds = Optional.empty();
 
         private Optional<String> searchInput = Optional.empty();
+
+        private Optional<String> sampleId = Optional.empty();
 
         private Optional<OffsetDateTime> startDate = Optional.empty();
 
@@ -626,6 +651,7 @@ public final class GetOrdersLabTestsRequest {
             labIds(other.getLabIds());
             labTestIds(other.getLabTestIds());
             searchInput(other.getSearchInput());
+            sampleId(other.getSampleId());
             startDate(other.getStartDate());
             endDate(other.getEndDate());
             updatedStartDate(other.getUpdatedStartDate());
@@ -825,7 +851,7 @@ public final class GetOrdersLabTestsRequest {
         }
 
         /**
-         * <p>Search by order id, user id, patient name, shipping dob, or shipping recipient name.</p>
+         * <p>Search by order id, user id, exact sample id (case-insensitive), patient name, shipping dob, or shipping recipient name.</p>
          */
         @JsonSetter(value = "search_input", nulls = Nulls.SKIP)
         public Builder searchInput(Optional<String> searchInput) {
@@ -845,6 +871,31 @@ public final class GetOrdersLabTestsRequest {
                 this.searchInput = Optional.empty();
             } else {
                 this.searchInput = Optional.of(searchInput.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Exact, case-insensitive sample ID.</p>
+         */
+        @JsonSetter(value = "sample_id", nulls = Nulls.SKIP)
+        public Builder sampleId(Optional<String> sampleId) {
+            this.sampleId = sampleId;
+            return this;
+        }
+
+        public Builder sampleId(String sampleId) {
+            this.sampleId = Optional.ofNullable(sampleId);
+            return this;
+        }
+
+        public Builder sampleId(Nullable<String> sampleId) {
+            if (sampleId.isNull()) {
+                this.sampleId = null;
+            } else if (sampleId.isEmpty()) {
+                this.sampleId = Optional.empty();
+            } else {
+                this.sampleId = Optional.of(sampleId.get());
             }
             return this;
         }
@@ -1227,6 +1278,7 @@ public final class GetOrdersLabTestsRequest {
                     labIds,
                     labTestIds,
                     searchInput,
+                    sampleId,
                     startDate,
                     endDate,
                     updatedStartDate,

@@ -59,6 +59,8 @@ public final class ClientFacingAppointment {
 
     private final boolean canReschedule;
 
+    private final Optional<Boolean> requiresBookedAddress;
+
     private final Optional<String> appointmentNotes;
 
     private final AppointmentEventStatus eventStatus;
@@ -86,6 +88,7 @@ public final class ClientFacingAppointment {
             String providerId,
             Optional<String> externalId,
             boolean canReschedule,
+            Optional<Boolean> requiresBookedAddress,
             Optional<String> appointmentNotes,
             AppointmentEventStatus eventStatus,
             Optional<Map<String, Object>> eventData,
@@ -107,6 +110,7 @@ public final class ClientFacingAppointment {
         this.providerId = providerId;
         this.externalId = externalId;
         this.canReschedule = canReschedule;
+        this.requiresBookedAddress = requiresBookedAddress;
         this.appointmentNotes = appointmentNotes;
         this.eventStatus = eventStatus;
         this.eventData = eventData;
@@ -228,6 +232,14 @@ public final class ClientFacingAppointment {
     }
 
     @JsonIgnore
+    public Optional<Boolean> getRequiresBookedAddress() {
+        if (requiresBookedAddress == null) {
+            return Optional.empty();
+        }
+        return requiresBookedAddress;
+    }
+
+    @JsonIgnore
     public Optional<String> getAppointmentNotes() {
         if (appointmentNotes == null) {
             return Optional.empty();
@@ -293,6 +305,12 @@ public final class ClientFacingAppointment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("requires_booked_address")
+    private Optional<Boolean> _getRequiresBookedAddress() {
+        return requiresBookedAddress;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("appointment_notes")
     private Optional<String> _getAppointmentNotes() {
         return appointmentNotes;
@@ -332,6 +350,7 @@ public final class ClientFacingAppointment {
                 && providerId.equals(other.providerId)
                 && externalId.equals(other.externalId)
                 && canReschedule == other.canReschedule
+                && requiresBookedAddress.equals(other.requiresBookedAddress)
                 && appointmentNotes.equals(other.appointmentNotes)
                 && eventStatus.equals(other.eventStatus)
                 && eventData.equals(other.eventData)
@@ -357,6 +376,7 @@ public final class ClientFacingAppointment {
                 this.providerId,
                 this.externalId,
                 this.canReschedule,
+                this.requiresBookedAddress,
                 this.appointmentNotes,
                 this.eventStatus,
                 this.eventData,
@@ -479,6 +499,12 @@ public final class ClientFacingAppointment {
 
         _FinalStage externalId(Nullable<String> externalId);
 
+        _FinalStage requiresBookedAddress(Optional<Boolean> requiresBookedAddress);
+
+        _FinalStage requiresBookedAddress(Boolean requiresBookedAddress);
+
+        _FinalStage requiresBookedAddress(Nullable<Boolean> requiresBookedAddress);
+
         _FinalStage appointmentNotes(Optional<String> appointmentNotes);
 
         _FinalStage appointmentNotes(String appointmentNotes);
@@ -540,6 +566,8 @@ public final class ClientFacingAppointment {
 
         private Optional<String> appointmentNotes = Optional.empty();
 
+        private Optional<Boolean> requiresBookedAddress = Optional.empty();
+
         private Optional<String> externalId = Optional.empty();
 
         private Optional<String> ianaTimezone = Optional.empty();
@@ -575,6 +603,7 @@ public final class ClientFacingAppointment {
             providerId(other.getProviderId());
             externalId(other.getExternalId());
             canReschedule(other.getCanReschedule());
+            requiresBookedAddress(other.getRequiresBookedAddress());
             appointmentNotes(other.getAppointmentNotes());
             eventStatus(other.getEventStatus());
             eventData(other.getEventData());
@@ -746,6 +775,31 @@ public final class ClientFacingAppointment {
         @JsonSetter(value = "appointment_notes", nulls = Nulls.SKIP)
         public _FinalStage appointmentNotes(Optional<String> appointmentNotes) {
             this.appointmentNotes = appointmentNotes;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage requiresBookedAddress(Nullable<Boolean> requiresBookedAddress) {
+            if (requiresBookedAddress.isNull()) {
+                this.requiresBookedAddress = null;
+            } else if (requiresBookedAddress.isEmpty()) {
+                this.requiresBookedAddress = Optional.empty();
+            } else {
+                this.requiresBookedAddress = Optional.of(requiresBookedAddress.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage requiresBookedAddress(Boolean requiresBookedAddress) {
+            this.requiresBookedAddress = Optional.ofNullable(requiresBookedAddress);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "requires_booked_address", nulls = Nulls.SKIP)
+        public _FinalStage requiresBookedAddress(Optional<Boolean> requiresBookedAddress) {
+            this.requiresBookedAddress = requiresBookedAddress;
             return this;
         }
 
@@ -940,6 +994,7 @@ public final class ClientFacingAppointment {
                     providerId,
                     externalId,
                     canReschedule,
+                    requiresBookedAddress,
                     appointmentNotes,
                     eventStatus,
                     eventData,

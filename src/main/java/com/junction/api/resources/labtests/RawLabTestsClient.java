@@ -1769,6 +1769,10 @@ public class RawLabTestsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "search_input", request.getSearchInput().get(), false);
         }
+        if (request.getSampleId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "sample_id", request.getSampleId().get(), false);
+        }
         if (request.getStartDate().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "start_date", request.getStartDate().get(), false);
