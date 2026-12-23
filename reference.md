@@ -10127,6 +10127,7 @@ client.labTests().getOrders(
             Arrays.asList("lab_test_ids")
         )
         .searchInput("search_input")
+        .sampleId("sample_id")
         .startDate(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
         .endDate(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
         .updatedStartDate(OffsetDateTime.parse("2024-01-15T09:30:00Z"))
@@ -10158,7 +10159,15 @@ client.labTests().getOrders(
 <dl>
 <dd>
 
-**searchInput:** `Optional<String>` — Search by order id, user id, patient name, shipping dob, or shipping recipient name.
+**searchInput:** `Optional<String>` — Search by order id, user id, exact sample id (case-insensitive), patient name, shipping dob, or shipping recipient name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sampleId:** `Optional<String>` — Exact, case-insensitive sample ID.
     
 </dd>
 </dl>
@@ -12577,6 +12586,9 @@ client.labTests().updateOrder(
     "order_id",
     UpdateOrderBody
         .builder()
+        .activateBy(
+            Nullable.ofNull()
+        )
         .build()
 );
 ```
@@ -15806,79 +15818,6 @@ client.checkout().listAddenda(
 </dl>
 </details>
 
-<details><summary><code>client.checkout.createAddendum(request) -> CheckoutAddendum</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.checkout().createAddendum(
-    CreateCheckoutAddendumBody
-        .builder()
-        .description("description")
-        .lineItems(
-            Arrays.asList(
-                CheckoutAddendumLineItem
-                    .builder()
-                    .publicLineItemCode(CheckoutAddendumLineItemPublicLineItemCode.ORDER)
-                    .code("code")
-                    .description("description")
-                    .calculationType(CheckoutAddendumCalculationType.FIXED)
-                    .taxCategory(TaxLineCategory.LAB)
-                    .build()
-            )
-        )
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**description:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**currency:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**lineItems:** `List<CheckoutAddendumLineItem>` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.checkout.getAddendum(addendumId) -> CheckoutAddendum</code></summary>
 <dl>
 <dd>
@@ -15895,165 +15834,6 @@ client.checkout().createAddendum(
 client.checkout().getAddendum(
     "addendum_id",
     GetAddendumCheckoutRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**addendumId:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.checkout.updateAddendum(addendumId, request) -> CheckoutAddendum</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.checkout().updateAddendum(
-    "addendum_id",
-    UpdateCheckoutAddendumBody
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**addendumId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**description:** `Optional<String>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**currency:** `Optional<String>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**lineItems:** `Optional<List<CheckoutAddendumLineItem>>` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.checkout.submitAddendum(addendumId) -> CheckoutAddendum</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.checkout().submitAddendum(
-    "addendum_id",
-    SubmitAddendumCheckoutRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**addendumId:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.checkout.archiveAddendum(addendumId) -> CheckoutAddendum</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.checkout().archiveAddendum(
-    "addendum_id",
-    ArchiveAddendumCheckoutRequest
         .builder()
         .build()
 );

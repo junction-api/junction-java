@@ -16,7 +16,9 @@ import com.junction.api.core.Nullable;
 import com.junction.api.core.NullableNonemptyFilter;
 import com.junction.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -43,6 +45,10 @@ public final class CheckoutSession {
 
     private final Optional<CheckoutSessionPaymentHandoff> payment;
 
+    private final List<CheckoutQuoteLineItem> lineItems;
+
+    private final int taxAmountMinor;
+
     private final Map<String, Object> additionalProperties;
 
     private CheckoutSession(
@@ -55,6 +61,8 @@ public final class CheckoutSession {
             Optional<String> appointmentId,
             Optional<CheckoutSptRedemption> sptRedemption,
             Optional<CheckoutSessionPaymentHandoff> payment,
+            List<CheckoutQuoteLineItem> lineItems,
+            int taxAmountMinor,
             Map<String, Object> additionalProperties) {
         this.checkoutSessionId = checkoutSessionId;
         this.status = status;
@@ -65,6 +73,8 @@ public final class CheckoutSession {
         this.appointmentId = appointmentId;
         this.sptRedemption = sptRedemption;
         this.payment = payment;
+        this.lineItems = lineItems;
+        this.taxAmountMinor = taxAmountMinor;
         this.additionalProperties = additionalProperties;
     }
 
@@ -140,6 +150,22 @@ public final class CheckoutSession {
         return payment;
     }
 
+    /**
+     * @return The quote's lines in display order, adding up to the amount before tax.
+     */
+    @JsonProperty("line_items")
+    public List<CheckoutQuoteLineItem> getLineItems() {
+        return lineItems;
+    }
+
+    /**
+     * @return Sales tax charged on top of <code>line_items</code>, in cents.
+     */
+    @JsonProperty("tax_amount_minor")
+    public int getTaxAmountMinor() {
+        return taxAmountMinor;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("order_id")
     private Optional<String> _getOrderId() {
@@ -196,7 +222,9 @@ public final class CheckoutSession {
                 && appointmentHoldStatus.equals(other.appointmentHoldStatus)
                 && appointmentId.equals(other.appointmentId)
                 && sptRedemption.equals(other.sptRedemption)
-                && payment.equals(other.payment);
+                && payment.equals(other.payment)
+                && lineItems.equals(other.lineItems)
+                && taxAmountMinor == other.taxAmountMinor;
     }
 
     @java.lang.Override
@@ -210,7 +238,9 @@ public final class CheckoutSession {
                 this.appointmentHoldStatus,
                 this.appointmentId,
                 this.sptRedemption,
-                this.payment);
+                this.payment,
+                this.lineItems,
+                this.taxAmountMinor);
     }
 
     @java.lang.Override
@@ -236,7 +266,14 @@ public final class CheckoutSession {
     }
 
     public interface PayBeforeStage {
-        _FinalStage payBefore(@NotNull OffsetDateTime payBefore);
+        TaxAmountMinorStage payBefore(@NotNull OffsetDateTime payBefore);
+    }
+
+    public interface TaxAmountMinorStage {
+        /**
+         * <p>Sales tax charged on top of <code>line_items</code>, in cents.</p>
+         */
+        _FinalStage taxAmountMinor(int taxAmountMinor);
     }
 
     public interface _FinalStage {
@@ -287,15 +324,29 @@ public final class CheckoutSession {
         _FinalStage payment(CheckoutSessionPaymentHandoff payment);
 
         _FinalStage payment(Nullable<CheckoutSessionPaymentHandoff> payment);
+
+        /**
+         * <p>The quote's lines in display order, adding up to the amount before tax.</p>
+         */
+        _FinalStage lineItems(List<CheckoutQuoteLineItem> lineItems);
+
+        _FinalStage addLineItems(CheckoutQuoteLineItem lineItems);
+
+        _FinalStage addAllLineItems(List<CheckoutQuoteLineItem> lineItems);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements CheckoutSessionIdStage, StatusStage, PayBeforeStage, _FinalStage {
+    public static final class Builder
+            implements CheckoutSessionIdStage, StatusStage, PayBeforeStage, TaxAmountMinorStage, _FinalStage {
         private String checkoutSessionId;
 
         private CheckoutSessionStatus status;
 
         private OffsetDateTime payBefore;
+
+        private int taxAmountMinor;
+
+        private List<CheckoutQuoteLineItem> lineItems = new ArrayList<>();
 
         private Optional<CheckoutSessionPaymentHandoff> payment = Optional.empty();
 
@@ -325,6 +376,8 @@ public final class CheckoutSession {
             appointmentId(other.getAppointmentId());
             sptRedemption(other.getSptRedemption());
             payment(other.getPayment());
+            lineItems(other.getLineItems());
+            taxAmountMinor(other.getTaxAmountMinor());
             return this;
         }
 
@@ -348,8 +401,54 @@ public final class CheckoutSession {
 
         @java.lang.Override
         @JsonSetter("pay_before")
-        public _FinalStage payBefore(@NotNull OffsetDateTime payBefore) {
+        public TaxAmountMinorStage payBefore(@NotNull OffsetDateTime payBefore) {
             this.payBefore = Objects.requireNonNull(payBefore, "payBefore must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Sales tax charged on top of <code>line_items</code>, in cents.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("tax_amount_minor")
+        public _FinalStage taxAmountMinor(int taxAmountMinor) {
+            this.taxAmountMinor = taxAmountMinor;
+            return this;
+        }
+
+        /**
+         * <p>The quote's lines in display order, adding up to the amount before tax.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllLineItems(List<CheckoutQuoteLineItem> lineItems) {
+            if (lineItems != null) {
+                this.lineItems.addAll(lineItems);
+            }
+            return this;
+        }
+
+        /**
+         * <p>The quote's lines in display order, adding up to the amount before tax.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addLineItems(CheckoutQuoteLineItem lineItems) {
+            this.lineItems.add(lineItems);
+            return this;
+        }
+
+        /**
+         * <p>The quote's lines in display order, adding up to the amount before tax.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "line_items", nulls = Nulls.SKIP)
+        public _FinalStage lineItems(List<CheckoutQuoteLineItem> lineItems) {
+            this.lineItems.clear();
+            if (lineItems != null) {
+                this.lineItems.addAll(lineItems);
+            }
             return this;
         }
 
@@ -537,6 +636,8 @@ public final class CheckoutSession {
                     appointmentId,
                     sptRedemption,
                     payment,
+                    lineItems,
+                    taxAmountMinor,
                     additionalProperties);
         }
 

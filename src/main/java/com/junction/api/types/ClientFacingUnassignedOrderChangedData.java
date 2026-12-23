@@ -26,7 +26,7 @@ import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ClientFacingUnassignedOrderChangedData.Builder.class)
-public final class ClientFacingUnassignedOrderChangedData {
+public final class ClientFacingUnassignedOrderChangedData implements IClientFacingOrder {
     private final Optional<String> userId;
 
     private final String id;
@@ -170,6 +170,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Junction user ID. Null for orders awaiting user assignment.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getUserId() {
         if (userId == null) {
             return Optional.empty();
@@ -181,6 +182,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return The Junction Order ID
      */
     @JsonProperty("id")
+    @java.lang.Override
     public String getId() {
         return id;
     }
@@ -189,11 +191,13 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Your team id.
      */
     @JsonProperty("team_id")
+    @java.lang.Override
     public String getTeamId() {
         return teamId;
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getLabAccountId() {
         if (labAccountId == null) {
             return Optional.empty();
@@ -205,6 +209,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Patient Details
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<ClientFacingPatientDetailsCompatible> getPatientDetails() {
         if (patientDetails == null) {
             return Optional.empty();
@@ -216,6 +221,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Patient Address
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<PatientAddressCompatible> getPatientAddress() {
         if (patientAddress == null) {
             return Optional.empty();
@@ -227,11 +233,13 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return The Junction Test associated with the order
      */
     @JsonProperty("lab_test")
+    @java.lang.Override
     public ClientFacingLabTest getLabTest() {
         return labTest;
     }
 
     @JsonProperty("details")
+    @java.lang.Override
     public ClientFacingOrderDetails getDetails() {
         return details;
     }
@@ -240,6 +248,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Sample ID
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getSampleId() {
         if (sampleId == null) {
             return Optional.empty();
@@ -251,6 +260,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Notes associated with the order
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getNotes() {
         if (notes == null) {
             return Optional.empty();
@@ -259,6 +269,7 @@ public final class ClientFacingUnassignedOrderChangedData {
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getClinicalNotes() {
         if (clinicalNotes == null) {
             return Optional.empty();
@@ -270,6 +281,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<PatientCommunicationOverride> getPatientCommunicationOverride() {
         if (patientCommunicationOverride == null) {
             return Optional.empty();
@@ -281,6 +293,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return When your order was created
      */
     @JsonProperty("created_at")
+    @java.lang.Override
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
@@ -289,11 +302,13 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return When your order was last updated.
      */
     @JsonProperty("updated_at")
+    @java.lang.Override
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
     @JsonProperty("events")
+    @java.lang.Override
     public List<ClientFacingOrderEvent> getEvents() {
         return events;
     }
@@ -302,6 +317,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return The top-level status of the latest event for this order. This field is deprecated. Please use <code>last_event</code> instead. ℹ️ This enum is non-exhaustive.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<OrderTopLevelStatus> getStatus() {
         if (status == null) {
             return Optional.empty();
@@ -313,11 +329,13 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return The latest event in the order's lifecycle.
      */
     @JsonProperty("last_event")
+    @java.lang.Override
     public ClientFacingOrderEvent getLastEvent() {
         return lastEvent;
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<ClientFacingPhysician> getPhysician() {
         if (physician == null) {
             return Optional.empty();
@@ -329,6 +347,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Junction ID of the health insurance.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getHealthInsuranceId() {
         if (healthInsuranceId == null) {
             return Optional.empty();
@@ -340,6 +359,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return DEPRECATED. Requistion form url.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getRequisitionFormUrl() {
         if (requisitionFormUrl == null) {
             return Optional.empty();
@@ -351,6 +371,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Defines whether order is priority or not. For some labs, this refers to a STAT order.
      */
     @JsonProperty("priority")
+    @java.lang.Override
     public Optional<Boolean> getPriority() {
         return priority;
     }
@@ -359,6 +380,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Shipping Details. For unregistered testkit orders.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<ShippingAddress> getShippingDetails() {
         if (shippingDetails == null) {
             return Optional.empty();
@@ -370,6 +392,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Schedule an Order to be processed in a future date.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getActivateBy() {
         if (activateBy == null) {
             return Optional.empty();
@@ -378,6 +401,7 @@ public final class ClientFacingUnassignedOrderChangedData {
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getPassthrough() {
         if (passthrough == null) {
             return Optional.empty();
@@ -389,11 +413,13 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return ℹ️ This enum is non-exhaustive.
      */
     @JsonProperty("billing_type")
+    @java.lang.Override
     public Optional<Billing> getBillingType() {
         return billingType;
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<List<String>> getIcdCodes() {
         if (icdCodes == null) {
             return Optional.empty();
@@ -405,6 +431,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Defines whether the order has an Advanced Beneficiary Notice (ABN) form or not.
      */
     @JsonProperty("has_abn")
+    @java.lang.Override
     public boolean getHasAbn() {
         return hasAbn;
     }
@@ -413,6 +440,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Interpretation of the order result. Can be one of (normal, abnormal, critical). ℹ️ This enum is non-exhaustive.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<Interpretation> getInterpretation() {
         if (interpretation == null) {
             return Optional.empty();
@@ -424,6 +452,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return Defines whether the order result has missing biomarkers.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<Boolean> getHasMissingResults() {
         if (hasMissingResults == null) {
             return Optional.empty();
@@ -435,6 +464,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return The common-case date by which the order result is expected to be available.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getExpectedResultByDate() {
         if (expectedResultByDate == null) {
             return Optional.empty();
@@ -446,6 +476,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return The latest date by which the order result is expected to be available.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<String> getWorstCaseResultByDate() {
         if (worstCaseResultByDate == null) {
             return Optional.empty();
@@ -457,6 +488,7 @@ public final class ClientFacingUnassignedOrderChangedData {
      * @return ℹ️ This enum is non-exhaustive.
      */
     @JsonIgnore
+    @java.lang.Override
     public Optional<OrderOrigin> getOrigin() {
         if (origin == null) {
             return Optional.empty();
@@ -465,6 +497,7 @@ public final class ClientFacingUnassignedOrderChangedData {
     }
 
     @JsonIgnore
+    @java.lang.Override
     public Optional<ClientFacingOrderTransaction> getOrderTransaction() {
         if (orderTransaction == null) {
             return Optional.empty();

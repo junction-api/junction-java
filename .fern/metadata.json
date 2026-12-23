@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.95.0",
+  "cliVersion": "5.258.0",
   "generatorName": "fernapi/fern-java-sdk",
   "generatorVersion": "4.18.1",
   "generatorConfig": {
@@ -9,9 +9,10 @@
     "client-class-name": "Junction",
     "enable-forward-compatible-enums": true
   },
-  "originGitCommit": "c260a9e44fb5bf4fa9604cb88c5ac0855311761b",
-  "originGitCommitIsDirty": false,
-  "invokedBy": "manual",
-  "requestedVersion": "3.0.0",
-  "sdkVersion": "3.0.0"
+  "originGitCommit": "4c1d408ca0141010cd7dfe7bdad969c78bb4ce2f",
+  "originGitCommitIsDirty": true,
+  "invokedBy": "ci",
+  "requestedVersion": "AUTO",
+  "ciProvider": "unknown",
+  "sdkVersion": "4.0.0"
 }
